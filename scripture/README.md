@@ -1,0 +1,33 @@
+# scripture
+
+A new Flutter project.
+
+## Getting Started
+
+This project is a starting point for a Flutter application.
+
+A few resources to get you started if this is your first Flutter project:
+
+- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
+- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+
+For help getting started with Flutter development, view the
+[online documentation](https://docs.flutter.dev/), which offers tutorials,
+samples, guidance on mobile development, and a full API reference.
+
+## Izvori za nove molitve, devetnice i litanije
+
+Novi sadržaj dostupan je izvan mreže na hrvatskom i engleskom. Uz
+tradicionalne molitve i prijevode litanija, knjižnica sadrži izvorne dnevne
+molitve nadahnute sljedećim izvorima.
+
+- Marijanske antifone i tradicionalni zazivi. [Kompendij Katekizma Katoličke Crkve](https://press.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html), [IKA](https://ika.hkm.hr/novosti/molitveno-slavlje-cvjetnice-u-obitelji/)
+- Blagoslovi Bogu i euharistijske molitve. [USCCB](https://www.usccb.org/prayer-and-worship/prayers-and-devotions/prayers/basic-prayers), [Direktorij o pučkoj pobožnosti i liturgiji](https://press.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html)
+- Litanije Gospi i svetom Josipu, uključujući novije zazive. [Lauretanske litanije](https://www.iubilaeum2025.va/content/dam/iubilaeum2025/programmi-eventi/locandine/spiritualita-mariana/libretto/ENG_VEGLIA.pdf), [Litanije svetom Josipu](https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/05/01/210501c.html), [IKA o hrvatskim nazivima](https://ika.hkm.hr/novosti/hrvatski-prijevod-novih-zaziva-u-lauretanskim-litanijama-i-litanijama-sv-josipa/)
+- Litanije i devetnica Presvetom Srcu Isusovu. [Latinski tekst, str. 191–192](https://www.vatican.va/archive/ass/documents/ASS-31-1898-99-ocr.pdf), [Dilexit nos](https://www.vatican.va/content/francesco/en/encyclicals/documents/20241024-enciclica-dilexit-nos.html)
+- Devetnica Gospi Fatimskoj. [Svetište u Fatimi](https://www.fatima.pt/en/pages/rosary), [Bitno.net](https://www.bitno.net/vjera/devetnice/devetnica-gospi-fatimskoj/)
+- Devetnica Gospi od Čudotvorne medaljice. [Hrvatska katolička mreža](https://hkm.hr/duhovnost/devetnica-gospi-od-cudotvorne-medaljice/)
+- Devetnica sv. Maloj Tereziji. [C’est la confiance](https://www.vatican.va/content/francesco/en/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html)
+- Devetnica sv. Franji Ksaverskom. [Isusovački institut](https://jesuitinstitute.uk/Pages/Xavier.htm), [Jesuits in Britain](https://www.jesuit.org.uk/events/novena-of-grace)
+- Pompejska devetnica Gospi od Svete Krunice (54 dana) i devetnice za duše u čistilištu, sv. Padre Piju, Djetetu Isusu, Gospi od Zdravlja i Velikoj Gospi. [Devetnica Gospi od Svete Krunice (PDF)](https://www.kofpb.org/wp-content/uploads/2021/08/Devetnica-Gospi-od-Svete-Krunice.pdf), [Bitno.net](https://www.bitno.net/vjera/devetnice/), [Bog je tu](https://bogjetu.com/category/duhovnost/litanije/)
+- Litanije Predragocjenoj Krvi, Presvetom Imenu Isusovu i Svim Svetima te litanije ugrađene u devetnice (sv. Josip, sv. Antun, sv. Juda Tadej, Dijete Isus, Gospa od Zdravlja, Velika Gospa). [EWTN javne litanije](https://www.ewtn.com/catholicism/devotions/public-litanies-81), [EWTN privatne litanije](https://www.ewtn.com/catholicism/devotions/private-litanies-82)

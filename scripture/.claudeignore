@@ -1,0 +1,31 @@
+# Build artifacts
+build/
+.dart_tool/
+.packages
+.pub/
+pubspec.lock
+
+# IDE files
+.idea/
+*.iml
+
+# Android (generated)
+android/.gradle/
+android/local.properties
+
+# iOS (generated)
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# Generated files
+*.g.dart
+*.freezed.dart
+
+# Assets (large binary files)
+assets/
+
+# VCS
+.git/
+.gitignore

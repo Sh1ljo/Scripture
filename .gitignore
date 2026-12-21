@@ -1,0 +1,19 @@
+# Release binaries (distribute through GitHub Releases, not git history)
+*.apk
+*.aab
+
+# Local backups and machine-specific settings
+.backup/
+.claude/settings.local.json
+
+# Preview output of _extract_fingerprint.py
+_fingerprint_preview*.png
+
+# Downloaded Bible sources (generate_db.py fetches them again when missing)
+.bible_cache/
+
+# Gradle build output
+scripture/android/build/
+
+# Stray .txt copies of Gradle/SDK config files
+scripture/android/**/*.properties.txt

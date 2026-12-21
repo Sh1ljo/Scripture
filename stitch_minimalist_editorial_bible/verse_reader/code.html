@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scripture - Reader</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Playfair+Display:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#b5b4ba",
+                        "on-primary-container": "#636565",
+                        "primary": "#ffffff",
+                        "surface-tint": "#c6c6c7",
+                        "on-background": "#e2e2e2",
+                        "surface-bright": "#393939",
+                        "inverse-primary": "#5d5f5f",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "on-primary": "#2f3131",
+                        "surface-container-highest": "#353535",
+                        "on-tertiary-container": "#656466",
+                        "on-tertiary": "#303032",
+                        "tertiary-container": "#e4e2e4",
+                        "secondary-container": "#46464b",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#c4c7c8",
+                        "on-surface": "#e2e2e2",
+                        "surface-container-lowest": "#0e0e0e",
+                        "primary-container": "#e2e2e2",
+                        "surface": "#131313",
+                        "tertiary": "#ffffff",
+                        "tertiary-fixed": "#e4e2e4",
+                        "error": "#ffb4ab",
+                        "secondary": "#c6c6cb",
+                        "on-secondary-fixed-variant": "#46464b",
+                        "inverse-surface": "#e2e2e2",
+                        "on-primary-fixed": "#1a1c1c",
+                        "inverse-on-surface": "#303030",
+                        "secondary-fixed-dim": "#c6c6cb",
+                        "outline-variant": "#444748",
+                        "surface-dim": "#131313",
+                        "on-primary-fixed-variant": "#454747",
+                        "on-secondary": "#2f3034",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "on-error-container": "#ffdad6",
+                        "background": "#131313",
+                        "surface-container": "#1f1f1f",
+                        "on-error": "#690005",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "surface-variant": "#353535",
+                        "outline": "#8e9192",
+                        "secondary-fixed": "#e3e2e7",
+                        "primary-fixed": "#e2e2e2",
+                        "on-secondary-fixed": "#1a1b1f",
+                        "surface-container-low": "#1b1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "2rem",
+                        "stack-xl": "5rem",
+                        "stack-sm": "1rem",
+                        "gutter-text": "2rem",
+                        "margin-page": "4rem",
+                        "margin-mobile": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "ui-button": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "scripture-text": ["Playfair Display"],
+                        "scripture-text-mobile": ["Playfair Display"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "ui-button": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "300" }],
+                        "scripture-text": ["22px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "scripture-text-mobile": ["20px", { "lineHeight": "36px", "fontWeight": "400" }],
+                        "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #000000; } /* Forcing pure black as requested, overriding theme background */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-primary min-h-screen flex flex-col font-ui-button antialiased selection:bg-surface-variant selection:text-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background dark:bg-background border-b border-secondary dark:border-secondary transition-all duration-200 ease-in-out">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-page h-16">
+<button aria-label="Menu" class="text-on-surface-variant dark:text-on-surface-variant hover:opacity-70 transition-opacity p-2 -ml-2 rounded-full focus:outline-none focus:ring-1 focus:ring-outline">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary dark:text-primary tracking-widest uppercase">Scripture</h1>
+<button aria-label="Settings" class="text-on-surface-variant dark:text-on-surface-variant hover:opacity-70 transition-opacity p-2 -mr-2 rounded-full focus:outline-none focus:ring-1 focus:ring-outline">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col justify-center items-center px-margin-mobile md:px-margin-page pt-24 pb-32">
+<article class="max-w-2xl w-full flex flex-col items-center text-center space-y-stack-md transition-opacity duration-1000 ease-in-out" id="verse-container">
+<p class="font-scripture-text-mobile text-scripture-text-mobile md:font-scripture-text md:text-scripture-text text-primary leading-relaxed text-left md:text-center w-full">
+                For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.
+            </p>
+<div class="flex items-center justify-center w-full mt-stack-md">
+<span class="w-8 h-[1px] bg-outline-variant mr-4"></span>
+<cite class="font-label-md text-label-md text-on-surface-variant uppercase tracking-[0.2em] not-italic">John 3:16</cite>
+<span class="w-8 h-[1px] bg-outline-variant ml-4"></span>
+</div>
+</article>
+</main>
+<!-- Bottom Control Bar (Minimalist Reader Controls) -->
+<!-- Suppressing BottomNavBar shell as this is a focused reading/transactional view per instructions -->
+<div class="fixed bottom-0 w-full bg-gradient-to-t from-background to-transparent z-40 pb-8 pt-12 px-margin-mobile md:px-margin-page flex justify-center">
+<div class="max-w-md w-full flex items-center justify-between">
+<button aria-label="Toggle Language" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest focus:outline-none">
+                EN | HR
+            </button>
+<button aria-label="Favorite" class="text-on-surface-variant hover:text-primary transition-colors p-3 rounded-full focus:outline-none">
+<span class="material-symbols-outlined text-2xl font-light" data-icon="favorite">favorite</span>
+</button>
+<button aria-label="Next Verse" class="font-label-md text-label-md text-primary hover:text-secondary transition-colors lowercase tracking-widest flex items-center focus:outline-none">
+                next <span class="material-symbols-outlined ml-2 text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple subtle entrance animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const verseContainer = document.getElementById('verse-container');
+            verseContainer.style.opacity = '0';
+            verseContainer.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+                verseContainer.style.transition = 'opacity 1.5s ease-out, transform 1.5s ease-out';
+                verseContainer.style.opacity = '1';
+                verseContainer.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body></html>

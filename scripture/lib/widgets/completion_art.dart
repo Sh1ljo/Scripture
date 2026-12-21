@@ -1,0 +1,254 @@
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show setEquals;
+import '../theme/app_theme.dart';
+
+enum CompletionMotif { candle, beads, beadsEntrance, cross, book }
+
+class CompletionArt extends StatelessWidget {
+  final CompletionMotif motif;
+  final Duration duration;
+  final bool animate;
+  final Set<int> completed;
+  final int dayCount;
+  final int? freshDay;
+  final double width;
+
+  const CompletionArt({
+    super.key,
+    required this.motif,
+    required this.duration,
+    this.animate = true,
+    this.completed = const {},
+    this.dayCount = 9,
+    this.freshDay,
+    this.width = 148,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final motion = animate && !MediaQuery.disableAnimationsOf(context);
+    final colors = context.colors;
+    return RepaintBoundary(
+      child: TweenAnimationBuilder<double>(
+        key: ValueKey((motif, freshDay, motion)),
+        duration: motion ? duration : Duration.zero,
+        tween: Tween(begin: motion ? 0.0 : 1.0, end: 1.0),
+        builder: (context, progress, _) => CustomPaint(
+          size: Size(width, width * .78),
+          painter: _MotifPainter(motif, progress, colors.ink, colors.bg,
+              completed, dayCount, freshDay),
+        ),
+      ),
+    );
+  }
+}
+
+class _MotifPainter extends CustomPainter {
+  final CompletionMotif motif;
+  final double progress;
+  final Color ink, paper;
+  final Set<int> completed;
+  final int count;
+  final int? fresh;
+  _MotifPainter(this.motif, this.progress, this.ink, this.paper, this.completed,
+      this.count, this.fresh);
+
+  double phase(double a, double b) =>
+      Curves.easeInOut.transform(((progress - a) / (b - a)).clamp(0.0, 1.0));
+  Paint pen([double width = 1.3]) => Paint()
+    ..color = ink
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = width
+    ..strokeJoin = StrokeJoin.round
+    ..strokeCap = StrokeCap.round;
+  Paint fill(Color color) => Paint()..color = color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.translate(size.width / 2, size.height / 2);
+    canvas.scale(size.width / 132);
+    switch (motif) {
+      case CompletionMotif.candle:
+        canvas.drawRRect(
+            RRect.fromRectAndRadius(
+                const Rect.fromLTWH(-10, -3, 20, 40), const Radius.circular(2)),
+            pen());
+        canvas.drawLine(const Offset(0, -3), const Offset(0, -9), pen());
+        final light = phase(0, .74);
+        canvas.translate(0, -9);
+        canvas.scale(.30 + .70 * light, .12 + .88 * light);
+        final flame = Path()
+          ..moveTo(0, 0)
+          ..cubicTo(-13, -5, -4, -17, 3, -24)
+          ..cubicTo(1, -15, 13, -5, 0, 0)
+          ..close();
+        canvas.drawPath(flame, fill(ink.withValues(alpha: light)));
+      case CompletionMotif.beads:
+      case CompletionMotif.beadsEntrance:
+      case CompletionMotif.cross:
+        drawBeads(canvas);
+      case CompletionMotif.book:
+        drawBook(canvas);
+    }
+    canvas.restore();
+  }
+
+  // Pair positions at equal fractions along each outline. The thread and the
+  // nine beads use the same positions throughout the transformation.
+  static const corners = [
+    Offset(0, -43),
+    Offset(3, -43),
+    Offset(3, -17),
+    Offset(27, -17),
+    Offset(27, -11),
+    Offset(3, -11),
+    Offset(3, 41),
+    Offset(-3, 41),
+    Offset(-3, -11),
+    Offset(-27, -11),
+    Offset(-27, -17),
+    Offset(-3, -17),
+    Offset(-3, -43),
+    Offset(0, -43)
+  ];
+  static final distances = _outlineDistances();
+  static List<double> _outlineDistances() {
+    final lengths = [0.0];
+    for (var i = 1; i < corners.length; i++) {
+      lengths.add(lengths.last + (corners[i] - corners[i - 1]).distance);
+    }
+    return lengths;
+  }
+
+  static final fractions = (<double>{
+    for (int i = 0; i <= 96; i++) i / 96,
+    for (final d in distances) d / distances.last
+  }.toList()
+    ..sort());
+  Offset point(double fraction, double fold) {
+    final angle = fraction * 2 * math.pi;
+    final circle = Offset(37 * math.sin(angle), -37 * math.cos(angle));
+    if (fold == 0) return circle;
+    final distance = fraction * distances.last;
+    var i = 0;
+    while (i < corners.length - 2 && distances[i + 1] < distance) {
+      i++;
+    }
+    final end = Offset.lerp(corners[i], corners[i + 1],
+        (distance - distances[i]) / (distances[i + 1] - distances[i]))!;
+    return Offset.lerp(circle, end, fold)!;
+  }
+
+  void drawBeads(Canvas canvas) {
+    const sweepEnd = .78;
+    final finale = motif == CompletionMotif.cross;
+    final entrance = motif == CompletionMotif.beadsEntrance;
+    final fold = finale ? phase(.2, .89) : 0.0;
+    if (entrance && progress < sweepEnd) {
+      if (progress > 0) {
+        canvas.drawArc(
+          Rect.fromCircle(center: Offset.zero, radius: 37),
+          -math.pi / 2,
+          2 * math.pi * progress / sweepEnd,
+          false,
+          pen(),
+        );
+      }
+    } else {
+      final thread = Path()
+        ..addPolygon([for (final f in fractions) point(f, fold)], true);
+      if (finale) {
+        canvas.drawPath(thread, fill(ink.withValues(alpha: phase(.70, .95))));
+      }
+      canvas.drawPath(thread, pen());
+    }
+    if (entrance) {
+      final ripple = phase(.58, 1);
+      if (ripple > 0 && ripple < 1) {
+        canvas.drawCircle(
+          Offset.zero,
+          39 + 10 * ripple,
+          pen(.85)
+            ..color = ink.withValues(alpha: .24 * math.sin(math.pi * ripple)),
+        );
+      }
+    }
+    final radius = 4.3 * (finale ? 1 - phase(.58, .93) : 1);
+    if (radius <= 0) return;
+    for (var i = 1; i <= count; i++) {
+      final fraction = (i - 1) / count;
+      final center = point(fraction, fold);
+      final arrive = fraction * sweepEnd;
+      final beadRadius =
+          entrance ? radius * phase(arrive, arrive + .19) : radius;
+      if (beadRadius <= 0) continue;
+      final amount = i == fresh ? phase(0, finale ? .2 : .85) : 1.0;
+      canvas.drawCircle(center, beadRadius, fill(paper));
+      if (finale || completed.contains(i)) {
+        canvas.drawCircle(center, beadRadius * amount, fill(ink));
+      }
+      canvas.drawCircle(center, beadRadius, pen());
+    }
+  }
+
+  void drawBook(Canvas canvas) {
+    void leaf(double edge, double lift, double offset, {bool lines = false}) {
+      canvas.save();
+      canvas.translate(0, offset);
+      final page = Path()
+        ..moveTo(0, -20)
+        ..cubicTo(
+            edge * .34, -32 - lift, edge * .69, -29 - lift, edge, -24 - lift)
+        ..lineTo(edge, 25 - lift)
+        ..cubicTo(edge * .66, 19 - lift, edge * .23, 21 - lift, 0, 31)
+        ..close();
+      canvas.drawPath(page, fill(paper));
+      canvas.drawPath(page, pen());
+      if (lines) {
+        final type = pen(.85)..color = ink.withValues(alpha: .53);
+        for (var j = 0; j < 4; j++) {
+          final y = -13.0 + j * 7;
+          final line = Path()
+            ..moveTo(edge * .18, y - 2 - lift * .44)
+            ..quadraticBezierTo(edge * .46, y - 8 - lift * .8,
+                edge * (j == 3 ? .57 : .8), y - 5 - lift);
+          canvas.drawPath(line, type);
+        }
+      }
+      canvas.restore();
+    }
+
+    for (final side in [-1.0, 1.0]) {
+      leaf(side * 55, 0, 5);
+      leaf(side * 53, 0, 2.5);
+      leaf(side * 51, 0, 0, lines: true);
+    }
+    final turn = phase(.04, .65);
+    leaf(51 * math.cos(math.pi * turn), 17 * math.sin(math.pi * turn), 0,
+        lines: true);
+    final placed = phase(.52, .96);
+    if (placed > 0) {
+      final tip = -25 + 63 * placed;
+      final ribbon = Path()
+        ..moveTo(27, -26)
+        ..lineTo(34, -26)
+        ..lineTo(34, tip)
+        ..lineTo(30.5, tip - math.min(4, 63 * placed))
+        ..lineTo(27, tip)
+        ..close();
+      canvas.drawPath(ribbon, fill(ink));
+    }
+  }
+
+  @override
+  bool shouldRepaint(_MotifPainter old) =>
+      old.progress != progress ||
+      old.motif != motif ||
+      old.ink != ink ||
+      old.paper != paper ||
+      old.count != count ||
+      old.fresh != fresh ||
+      !setEquals(old.completed, completed);
+}

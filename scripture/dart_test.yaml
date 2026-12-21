@@ -1,0 +1,4 @@
+tags:
+  # Screenshot generators with no committed goldens (see the file headers).
+  preview:
+    skip: "Design preview generator: flutter test --tags preview --run-skipped --update-goldens"
