@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/favorites_provider.dart';
 import '../providers/verse_provider.dart';
 import '../widgets/saved_verse_item.dart';
+import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import '../theme/app_theme.dart';
 
@@ -55,7 +56,7 @@ class _SavedScreenState extends State<SavedScreen> {
                     icon: Icon(Icons.arrow_back, color: context.colors.ink),
                     onPressed: () => Navigator.pop(context),
                   )
-                : null,
+                : JournalButton(hr: hr),
             automaticallyImplyLeading: false,
             title: Text(
               hr ? 'SPREMLJENO' : 'SAVED',

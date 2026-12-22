@@ -14,6 +14,7 @@ import '../widgets/focus_mode_button.dart';
 import '../widgets/plan_actions.dart';
 import '../widgets/plan_intro.dart';
 import '../widgets/reading_card.dart';
+import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import 'history_screen.dart';
 import 'reading_screen.dart';
@@ -339,6 +340,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         ),
         child: AppBar(
           elevation: 0,
+          leading: JournalButton(hr: hr),
           centerTitle: true,
           title: Row(
             mainAxisSize: MainAxisSize.min,

@@ -5,6 +5,7 @@ import '../providers/verse_provider.dart';
 import '../services/haptics.dart';
 import '../services/prayers_data.dart';
 import '../theme/app_theme.dart';
+import '../widgets/journal_button.dart';
 import 'novena_detail_screen.dart';
 import 'prayer_detail_screen.dart';
 
@@ -101,6 +102,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
           child: AppBar(
             backgroundColor: colors.bg,
             elevation: 0,
+            leading: JournalButton(hr: hr),
             centerTitle: true,
             title: Text(
               hr ? 'MOLITVE' : 'PRAYERS',

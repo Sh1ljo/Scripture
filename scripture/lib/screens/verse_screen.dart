@@ -5,6 +5,7 @@ import '../providers/favorites_provider.dart';
 import '../providers/settings_provider.dart';
 import '../widgets/verse_display.dart';
 import '../widgets/bottom_controls.dart';
+import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import '../theme/app_theme.dart';
 import 'share_verse_screen.dart';
@@ -57,6 +58,7 @@ class _VerseScreenState extends State<VerseScreen> {
             backgroundColor: context.colors.bg,
             elevation: 0,
             automaticallyImplyLeading: false,
+            leading: JournalButton(hr: hr),
             title: Text(
               'SCRIPTURE',
               style: theme.textTheme.headlineMedium?.copyWith(

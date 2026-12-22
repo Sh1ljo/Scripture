@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
 import 'providers/favorites_provider.dart';
+import 'providers/journal_provider.dart';
 import 'providers/prayers_provider.dart';
 import 'providers/reading_plan_provider.dart';
 import 'providers/settings_provider.dart';
@@ -33,6 +34,7 @@ class _BootstrapState extends State<Bootstrap> {
   final _favorites = FavoritesProvider();
   final _readingPlan = ReadingPlanProvider();
   final _prayers = PrayersProvider();
+  final _journal = JournalProvider();
   bool _ready = false;
 
   @override
@@ -54,6 +56,9 @@ class _BootstrapState extends State<Bootstrap> {
       await widget.settings.refreshSchedule(
         hr: _verses.currentLanguage == 'hr',
       );
+      // Last, so a storage problem here can't hold back anything else. The
+      // journal screen tries again if this fails.
+      await _journal.load();
     } catch (e, st) {
       // Better to open with whatever loaded than to sit on the splash forever.
       debugPrint('Start-up failed: $e\n$st');
@@ -80,6 +85,7 @@ class _BootstrapState extends State<Bootstrap> {
                 ChangeNotifierProvider<ReadingPlanProvider>.value(
                     value: _readingPlan),
                 ChangeNotifierProvider<PrayersProvider>.value(value: _prayers),
+                ChangeNotifierProvider<JournalProvider>.value(value: _journal),
                 ChangeNotifierProvider<SettingsProvider>.value(
                     value: widget.settings),
               ],

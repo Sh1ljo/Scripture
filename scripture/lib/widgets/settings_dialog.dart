@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../database/database_helper.dart';
 import '../providers/favorites_provider.dart';
+import '../providers/journal_provider.dart';
 import '../providers/reading_plan_provider.dart';
 import '../providers/settings_provider.dart';
+import '../screens/change_journal_pin_screen.dart';
 import '../screens/onboarding_screen.dart';
 import '../services/haptics.dart';
 import '../theme/app_theme.dart';
@@ -428,6 +430,7 @@ void showSettingsDialog(BuildContext context, bool hr) {
                       ),
                     ),
                     const SizedBox(height: 24),
+                    _JournalPasswordSection(hr: hr),
                     Text(
                       hr ? 'O APLIKACIJI' : 'ABOUT',
                       style: Theme.of(context)
@@ -458,8 +461,8 @@ void showSettingsDialog(BuildContext context, bool hr) {
                     const SizedBox(height: 8),
                     Text(
                       hr
-                          ? 'Izbriši sve podatke aplikacije (omiljene, napredak čitanja, postavke) i vrati se na uvodni zaslon.'
-                          : 'Clear all app data (favorites, reading progress, settings) and return to the welcome screen.',
+                          ? 'Izbriši sve podatke aplikacije (omiljene, dnevnik, napredak čitanja, postavke) i vrati se na uvodni zaslon.'
+                          : 'Clear all app data (favorites, journal, reading progress, settings) and return to the welcome screen.',
                       style: Theme.of(context).textTheme.labelMedium?.copyWith(
                             color: context.colors.muted,
                             height: 1.4,
@@ -639,8 +642,8 @@ Future<void> _confirmReset(
       ),
       content: Text(
         hr
-            ? 'Ovo će izbrisati sve omiljene stihove, napredak čitanja i postavke. Ne može se poništiti.'
-            : 'This will delete all favorites, reading progress, and settings. This action cannot be undone.',
+            ? 'Ovo će izbrisati sve omiljene stihove, dnevnik, napredak čitanja i postavke. Ne može se poništiti.'
+            : 'This will delete all favorites, your journal, reading progress, and settings. This action cannot be undone.',
         style: TextStyle(color: dialogContext.colors.muted, height: 1.4),
       ),
       actions: [
@@ -668,6 +671,7 @@ Future<void> _confirmReset(
   // Grab everything that must outlive the dialog before closing it.
   final plan = hostContext.read<ReadingPlanProvider>();
   final favorites = hostContext.read<FavoritesProvider>();
+  final journal = hostContext.read<JournalProvider>();
   final settings = hostContext.read<SettingsProvider>();
   final navigator = Navigator.of(hostContext);
 
@@ -682,6 +686,8 @@ Future<void> _confirmReset(
   await DatabaseHelper.instance.clearFavorites();
   await favorites.loadFavorites();
 
+  await journal.erase();
+
   // The in-memory plan state would otherwise stay stale (and still enabled).
   await plan.restartPlan();
   await plan.disablePlan();
@@ -691,4 +697,59 @@ Future<void> _confirmReset(
     MaterialPageRoute(builder: (_) => const OnboardingScreen()),
     (_) => false,
   );
+}
+
+/// Offers to change the journal password, once there is one.
+class _JournalPasswordSection extends StatelessWidget {
+  final bool hr;
+
+  const _JournalPasswordSection({required this.hr});
+
+  Future<void> _change(BuildContext context) async {
+    final changed = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => ChangeJournalPinScreen(hr: hr)),
+    );
+    if (changed != true || !context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        backgroundColor: context.colors.surface,
+        content: Text(
+          hr ? 'Lozinka dnevnika je promijenjena.' : 'Journal password changed.',
+          style: TextStyle(color: context.colors.ink),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!context.select<JournalProvider, bool>((j) => j.hasPassword)) {
+      return const SizedBox.shrink();
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          hr ? 'DNEVNIK' : 'JOURNAL',
+          style: Theme.of(context)
+              .textTheme
+              .labelMedium
+              ?.copyWith(fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: () => _change(context),
+            child: Text(
+              hr ? 'PROMIJENI LOZINKU' : 'CHANGE PASSWORD',
+              style: const TextStyle(letterSpacing: 3.0),
+            ),
+          ),
+        ),
+        const SizedBox(height: 24),
+      ],
+    );
+  }
 }

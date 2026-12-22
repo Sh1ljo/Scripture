@@ -4,6 +4,7 @@ import '../database/database_helper.dart';
 import '../database/models/verse.dart';
 import '../providers/verse_provider.dart';
 import '../theme/app_theme.dart';
+import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import 'chapter_picker_screen.dart';
 import 'reader_screen.dart';
@@ -135,6 +136,7 @@ class _BibleScreenState extends State<BibleScreen> {
             backgroundColor: context.colors.bg,
             elevation: 0,
             automaticallyImplyLeading: false,
+            leading: JournalButton(hr: hr),
             title: Text(
               hr ? 'BIBLIJA' : 'BIBLE',
               style: theme.textTheme.headlineMedium?.copyWith(

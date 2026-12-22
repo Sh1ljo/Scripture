@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:scripture/database/models/verse.dart';
 import 'package:scripture/providers/favorites_provider.dart';
+import 'package:scripture/providers/journal_provider.dart';
 import 'package:scripture/providers/prayers_provider.dart';
 import 'package:scripture/providers/reading_plan_provider.dart';
 import 'package:scripture/providers/settings_provider.dart';
@@ -60,6 +61,7 @@ Future<void> _open(WidgetTester tester,
         ChangeNotifierProvider(create: (_) => FavoritesProvider()),
         ChangeNotifierProvider(create: (_) => ReadingPlanProvider()),
         ChangeNotifierProvider(create: (_) => PrayersProvider()),
+        ChangeNotifierProvider(create: (_) => JournalProvider()),
       ],
       child: MaterialApp(
         theme: dark ? AppTheme.darkTheme : AppTheme.lightTheme,
