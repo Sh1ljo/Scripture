@@ -155,52 +155,58 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     };
   }
 
-  /// Field colors per step: vivid, iOS-setup-style tones. The earlier
-  /// pastels (light) and deep navies/browns (night) disappeared into the
-  /// base wash; these stay clearly visible while ink text keeps contrast.
+  /// Field colors per step, all from the app's warm paper family: blush and
+  /// sand (welcome), peach sunrise (daily), clay and dusty rose (reading).
+  /// Night uses deep rosewood and umber versions of the same tones. They are
+  /// strong enough to show against the base wash while text keeps contrast.
   static List<Color> _colorsFor(OnboardingScene scene, bool dark) {
     return switch (scene) {
       OnboardingScene.welcome => dark
           ? const [
-              Color(0xFF3563D8),
-              Color(0xFFC07A22),
-              Color(0xFF7A45CF),
-              Color(0xFF1E9467),
+              Color(0xFF783E38),
+              Color(0xFF684539),
+              Color(0xFF733A46),
+              Color(0xFF5A4235),
             ]
           : const [
-              Color(0xFF7AAEFF),
-              Color(0xFFFFC46B),
-              Color(0xFFC694FF),
-              Color(0xFF62DBA9),
+              Color(0xFFF0B8AE),
+              Color(0xFFF3DDBB),
+              Color(0xFFE8AFA6),
+              Color(0xFFF7D6CC),
             ],
       OnboardingScene.daily => dark
           ? const [
-              Color(0xFFD2691E),
-              Color(0xFFB0472A),
-              Color(0xFFE0952C),
-              Color(0xFF9A3F6A),
+              Color(0xFF7E4430),
+              Color(0xFF6A4636),
+              Color(0xFF743830),
+              Color(0xFF6B3D46),
             ]
           : const [
-              Color(0xFFFFA25A),
-              Color(0xFFFFD36E),
-              Color(0xFFFF8C7E),
-              Color(0xFFFFB3C4),
+              Color(0xFFF5C3A6),
+              Color(0xFFF6DFB6),
+              Color(0xFFEBAA9F),
+              Color(0xFFF6CCC8),
             ],
       OnboardingScene.reading => dark
           ? const [
-              Color(0xFF1F9459),
-              Color(0xFF3A5CC8),
-              Color(0xFF168A78),
-              Color(0xFF4E7F24),
+              Color(0xFF5E4638),
+              Color(0xFF6B3C42),
+              Color(0xFF604539),
+              Color(0xFF693A35),
             ]
           : const [
-              Color(0xFF5FD89B),
-              Color(0xFF90A9FF),
-              Color(0xFF5ED0C6),
-              Color(0xFFB2E27E),
+              Color(0xFFE6C3AC),
+              Color(0xFFF0C4C0),
+              Color(0xFFEAD5B8),
+              Color(0xFFE9BDB4),
             ],
     };
   }
+
+  /// Secondary text on the colored background. Plain [AppColors.muted] is
+  /// tuned for the page background and is too faint over the rose fields.
+  static Color _softInk(AppColors colors) =>
+      Color.lerp(colors.muted, colors.ink, 0.6)!;
 
   void _move(int offset) {
     FocusScope.of(context).unfocus();
@@ -585,7 +591,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     ),
                   ),
                   const SizedBox(width: 3),
-                  Icon(Icons.expand_more, size: 15, color: colors.muted),
+                  Icon(Icons.expand_more, size: 15, color: _softInk(colors)),
                 ],
               ),
             ),
@@ -601,8 +607,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       }
                     : () => _move(-1),
             style: TextButton.styleFrom(
-              foregroundColor: colors.muted,
-              disabledForegroundColor: colors.muted.withValues(alpha: 0.4),
+              foregroundColor: _softInk(colors),
+              disabledForegroundColor: _softInk(colors).withValues(alpha: 0.4),
               minimumSize: const Size(48, 44),
               padding: const EdgeInsets.symmetric(horizontal: 8),
               textStyle: theme.textTheme.labelLarge?.copyWith(
@@ -772,6 +778,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 textInputAction: TextInputAction.done,
                 keyboardType: TextInputType.name,
                 textAlign: TextAlign.center,
+                cursorColor: colors.accent,
                 style: theme.textTheme.labelLarge?.copyWith(fontSize: 16),
                 onSubmitted: (_) => _next(),
                 decoration: InputDecoration(
@@ -797,7 +804,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: const BorderRadius.all(Radius.circular(28)),
-                    borderSide: BorderSide(color: colors.ink, width: 1.2),
+                    borderSide: BorderSide(color: colors.accent, width: 1.2),
                   ),
                 ),
               ),
@@ -879,7 +886,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             hr ? 'PSALAM 119,105' : 'PSALM 119:105',
             textAlign: TextAlign.center,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: context.colors.muted,
+              color: _softInk(context.colors),
               fontSize: 12,
               fontWeight: FontWeight.w600,
               letterSpacing: 2.4,
@@ -998,7 +1005,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
-                    color: colors.line.withValues(alpha: 0.7),
+                    color: colors.ink.withValues(alpha: 0.16),
                     width: 0.8,
                   ),
                 ),
@@ -1013,7 +1020,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     child: Text(
                       rows[i].$1,
                       style: theme.textTheme.labelSmall?.copyWith(
-                        color: colors.muted,
+                        color: _softInk(colors),
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 1,
@@ -1051,7 +1058,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       text,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-            color: context.colors.muted,
+            color: _softInk(context.colors),
             fontSize: 11,
             fontWeight: FontWeight.w600,
             letterSpacing: 3.2,
@@ -1086,7 +1093,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         text,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: context.colors.muted,
+              color: _softInk(context.colors),
               fontSize: fontSize,
               height: 1.55,
             ),
@@ -1134,8 +1141,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(999),
                         color: scene == _scene
-                            ? colors.ink
-                            : colors.outline.withValues(alpha: 0.55),
+                            ? colors.accent
+                            : colors.ink.withValues(alpha: 0.22),
                       ),
                     ),
                 ],
@@ -1152,8 +1159,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 _hr
                     ? 'Spremanje nije uspjelo. Pokušaj ponovno.'
                     : 'Could not save your choices. Please try again.',
-                style:
-                    theme.textTheme.labelMedium?.copyWith(color: colors.danger),
+                // Blended towards ink: plain red is hard to read on rose.
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: Color.lerp(colors.danger, colors.ink, 0.35),
+                ),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -1305,23 +1314,26 @@ class _SunArc extends StatelessWidget {
     final colors = context.colors;
     return CustomPaint(
       size: const Size(76, 32),
-      painter: _SunArcPainter(colors.ink, colors.muted),
+      painter: _SunArcPainter(
+        colors.accent,
+        _OnboardingScreenState._softInk(colors),
+      ),
     );
   }
 }
 
 class _SunArcPainter extends CustomPainter {
-  final Color ink;
-  final Color muted;
+  final Color sun;
+  final Color horizon;
 
-  _SunArcPainter(this.ink, this.muted);
+  _SunArcPainter(this.sun, this.horizon);
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, 22);
     const radius = 15.0;
     final arcPaint = Paint()
-      ..color = ink
+      ..color = sun
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.4
       ..strokeCap = StrokeCap.round;
@@ -1333,7 +1345,7 @@ class _SunArcPainter extends CustomPainter {
       arcPaint,
     );
     final horizonPaint = Paint()
-      ..color = muted
+      ..color = horizon
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.1
       ..strokeCap = StrokeCap.round;
@@ -1353,5 +1365,5 @@ class _SunArcPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SunArcPainter oldDelegate) =>
-      ink != oldDelegate.ink || muted != oldDelegate.muted;
+      sun != oldDelegate.sun || horizon != oldDelegate.horizon;
 }
