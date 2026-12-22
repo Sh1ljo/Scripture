@@ -1,6 +1,7 @@
 # Release binaries (distribute through GitHub Releases, not git history)
 *.apk
 *.aab
+/dist/
 
 # Local backups and machine-specific settings
 .backup/

@@ -84,7 +84,7 @@ void main() {
     // A tall surface keeps both list sections built on screen: the search
     // bar costs some height, so the default 600px viewport would lazily
     // drop the novenas section below the fold.
-    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.physicalSize = const Size(800, 6000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 

@@ -231,6 +231,1170 @@ const _additionalPrayers = <PrayerTextData>[
           'Begin with me as well. Help me listen to someone I disagree with, restrain my anger and take the first step toward reconciliation. Amen.',
     ),
   ),
+  PrayerTextData(
+    id: 'rosary',
+    title: L10nText(
+      'Sveta krunica',
+      'The Holy Rosary',
+    ),
+    subtitle: L10nText(
+      'kako moliti, s otajstvima za svaki dan',
+      'how to pray it, with the mysteries for each day',
+    ),
+    body: L10nText(
+      'KAKO SE MOLI\n'
+          '\n'
+          'Na križu: Znak križa i Vjerovanje.\n'
+          'Na prvom velikom zrnu: Oče naš.\n'
+          'Na tri mala zrna: Zdravo Marijo, za vjeru, ufanje i ljubav.\n'
+          'Zatim: Slava Ocu.\n'
+          '\n'
+          'Na početku svake desetice navijesti otajstvo i kratko zastani u '
+          'tišini. Zatim izmoli jedan Oče naš, deset Zdravo Marijo i jedan '
+          'Slava Ocu. Nakon toga možeš dodati fatimsku molitvu „O moj Isuse”.\n'
+          '\n'
+          'Na kraju: Zdravo, Kraljice.\n'
+          '\n'
+          'RADOSNA OTAJSTVA\n'
+          'ponedjeljak i subota\n'
+          '\n'
+          '1. Anđeo navješćuje Mariji\n'
+          '2. Marija pohađa Elizabetu\n'
+          '3. Isus se rađa u Betlehemu\n'
+          '4. Isusa prikazuju u hramu\n'
+          '5. Isusa nalaze u hramu\n'
+          '\n'
+          'OTAJSTVA SVJETLA\n'
+          'četvrtak\n'
+          '\n'
+          '1. Isusovo krštenje na Jordanu\n'
+          '2. Isus se objavljuje na svadbi u Kani\n'
+          '3. Isus naviješta kraljevstvo Božje i poziva na obraćenje\n'
+          '4. Isus se preobražava na gori\n'
+          '5. Isus ustanovljuje euharistiju\n'
+          '\n'
+          'ŽALOSNA OTAJSTVA\n'
+          'utorak i petak\n'
+          '\n'
+          '1. Isus se u Getsemaniju znoji krvlju\n'
+          '2. Isusa bičuju\n'
+          '3. Isusa krune trnjem\n'
+          '4. Isus nosi križ\n'
+          '5. Isus umire na križu\n'
+          '\n'
+          'SLAVNA OTAJSTVA\n'
+          'srijeda i nedjelja\n'
+          '\n'
+          '1. Isus uskrsava od mrtvih\n'
+          '2. Isus uzlazi na nebo\n'
+          '3. Duh Sveti silazi na apostole\n'
+          '4. Marija je uznesena na nebo\n'
+          '5. Marija je okrunjena na nebu',
+      'HOW TO PRAY IT\n'
+          '\n'
+          'On the cross: the Sign of the Cross and the Creed.\n'
+          'On the first large bead: the Our Father.\n'
+          'On the three small beads: the Hail Mary, for faith, hope and '
+          'charity.\n'
+          'Then: the Glory Be.\n'
+          '\n'
+          'At the start of each decade, announce the mystery and pause briefly '
+          'in silence. Then pray one Our Father, ten Hail Marys and one Glory '
+          'Be. You may add the Fatima prayer, “O my Jesus”.\n'
+          '\n'
+          'At the end: the Hail, Holy Queen.\n'
+          '\n'
+          'THE JOYFUL MYSTERIES\n'
+          'Monday and Saturday\n'
+          '\n'
+          '1. The Annunciation to Mary\n'
+          '2. Mary visits Elizabeth\n'
+          '3. Jesus is born in Bethlehem\n'
+          '4. Jesus is presented in the Temple\n'
+          '5. Jesus is found in the Temple\n'
+          '\n'
+          'THE LUMINOUS MYSTERIES\n'
+          'Thursday\n'
+          '\n'
+          '1. The baptism of Jesus in the Jordan\n'
+          '2. Jesus reveals himself at the wedding in Cana\n'
+          '3. Jesus proclaims the Kingdom of God and calls to conversion\n'
+          '4. Jesus is transfigured on the mountain\n'
+          '5. Jesus institutes the Eucharist\n'
+          '\n'
+          'THE SORROWFUL MYSTERIES\n'
+          'Tuesday and Friday\n'
+          '\n'
+          '1. Jesus sweats blood in Gethsemane\n'
+          '2. Jesus is scourged\n'
+          '3. Jesus is crowned with thorns\n'
+          '4. Jesus carries the Cross\n'
+          '5. Jesus dies on the Cross\n'
+          '\n'
+          'THE GLORIOUS MYSTERIES\n'
+          'Wednesday and Sunday\n'
+          '\n'
+          '1. Jesus rises from the dead\n'
+          '2. Jesus ascends into heaven\n'
+          '3. The Holy Spirit descends upon the apostles\n'
+          '4. Mary is taken up into heaven\n'
+          '5. Mary is crowned in heaven',
+    ),
+  ),
+  PrayerTextData(
+    id: 'fatima_prayer',
+    title: L10nText(
+      'O moj Isuse',
+      'O My Jesus',
+    ),
+    subtitle: L10nText(
+      'fatimska molitva nakon svake desetice krunice',
+      'the Fatima prayer after each decade of the Rosary',
+    ),
+    body: L10nText(
+      'O moj Isuse, oprosti nam naše grijehe, očuvaj nas od paklenog ognja '
+          'i dovedi u raj sve duše, osobito one kojima je najpotrebnije tvoje '
+          'milosrđe. Amen.',
+      'O my Jesus, forgive us our sins, save us from the fires of hell and '
+          'lead all souls to heaven, especially those most in need of your '
+          'mercy. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'way_of_the_cross',
+    title: L10nText(
+      'Križni put',
+      'The Way of the Cross',
+    ),
+    subtitle: L10nText(
+      'četrnaest postaja s kratkim molitvama',
+      'fourteen stations with short prayers',
+    ),
+    body: L10nText(
+      'Uz svaku postaju izgovori:\n'
+          '\n'
+          'Klanjamo ti se, Kriste, i blagoslivljamo te,\n'
+          'jer si po svetom križu svojem otkupio svijet.\n'
+          '\n'
+          'Pročitaj molitvu, zadrži se u tišini i izmoli Oče naš.\n'
+          '\n'
+          'I. POSTAJA\n'
+          'Isusa osuđuju na smrt\n'
+          '\n'
+          'Isuse, šutiš pred nepravednom presudom. Oprosti mi svaku osudu koju '
+          'izrekoh prebrzo.\n'
+          '\n'
+          'II. POSTAJA\n'
+          'Isus prima križ\n'
+          '\n'
+          'Isuse, primaš križ koji nisi zaslužio. Pomozi mi danas ponijeti ono '
+          'od čega bih najradije pobjegao.\n'
+          '\n'
+          'III. POSTAJA\n'
+          'Isus pada prvi put pod križem\n'
+          '\n'
+          'Isuse, prašina ti je na licu, a ipak ustaješ. Podigni me kad me '
+          'obeshrabri prvi neuspjeh.\n'
+          '\n'
+          'IV. POSTAJA\n'
+          'Isus susreće svoju svetu Majku\n'
+          '\n'
+          'Isuse, u mnoštvu te pronalazi Majčin pogled. Budi blizu roditeljima '
+          'koji gledaju patnju svoje djece.\n'
+          '\n'
+          'V. POSTAJA\n'
+          'Šimun Cirenac pomaže Isusu nositi križ\n'
+          '\n'
+          'Isuse, primio si pomoć stranca. Nauči me pomoći bez odgađanja i '
+          'primiti pomoć bez srama.\n'
+          '\n'
+          'VI. POSTAJA\n'
+          'Veronika pruža Isusu rubac\n'
+          '\n'
+          'Isuse, jedna je žena smogla hrabrosti za malu nježnost. Daj da '
+          'tvoje lice prepoznam u onima koje drugi izbjegavaju.\n'
+          '\n'
+          'VII. POSTAJA\n'
+          'Isus pada drugi put\n'
+          '\n'
+          'Isuse, padaš ponovno na istom putu. Ne dopusti da povjerujem kako '
+          'me grijeh koji se vraća može odvojiti od tvoje milosti.\n'
+          '\n'
+          'VIII. POSTAJA\n'
+          'Isus tješi jeruzalemske žene\n'
+          '\n'
+          'Isuse, i u svojoj boli misliš na druge. Izvedi me iz zatvorenosti u '
+          'vlastite brige.\n'
+          '\n'
+          'IX. POSTAJA\n'
+          'Isus pada treći put\n'
+          '\n'
+          'Isuse, na izmaku si snaga, a ne odustaješ. Budi snaga onima koji '
+          'danas više ne mogu.\n'
+          '\n'
+          'X. POSTAJA\n'
+          'Isusa svlače\n'
+          '\n'
+          'Isuse, oduzimaju ti i posljednju zaštitu. Čuvaj dostojanstvo svih '
+          'poniženih i zlostavljanih.\n'
+          '\n'
+          'XI. POSTAJA\n'
+          'Isusa pribijaju na križ\n'
+          '\n'
+          'Isuse, ruke koje su liječile sada su pribijene. Moliš za one koji '
+          'ti to čine. Nauči me praštati.\n'
+          '\n'
+          'XII. POSTAJA\n'
+          'Isus umire na križu\n'
+          '\n'
+          'Isuse, u ruke Očeve predaješ svoj duh.\n'
+          '\n'
+          '(Kratka šutnja.)\n'
+          '\n'
+          'U tvoje ruke polažem svoj život i čas svoje smrti.\n'
+          '\n'
+          'XIII. POSTAJA\n'
+          'Isusa skidaju s križa\n'
+          '\n'
+          'Isuse, Majka te ponovno drži u naručju. Utješi sve koji su izgubili '
+          'nekoga koga ljube.\n'
+          '\n'
+          'XIV. POSTAJA\n'
+          'Isusa polažu u grob\n'
+          '\n'
+          'Isuse, kamen zatvara grob, ali ne i Božje obećanje. Daj mi '
+          'strpljivu nadu dok čekam tvoje jutro.\n'
+          '\n'
+          'ZAVRŠNA MOLITVA\n'
+          '\n'
+          'Gospodine Isuse, hvala ti što si me ljubio do kraja. Neka me tvoj '
+          'križ prati u danima koji dolaze i neka me dovede do radosti tvojega '
+          'uskrsnuća. Amen.',
+      'At each station say:\n'
+          '\n'
+          'We adore you, O Christ, and we bless you,\n'
+          'because by your holy Cross you have redeemed the world.\n'
+          '\n'
+          'Read the prayer, stay a while in silence and pray the Our Father.\n'
+          '\n'
+          'STATION I\n'
+          'Jesus is condemned to death\n'
+          '\n'
+          'Jesus, you are silent before an unjust sentence. Forgive me every '
+          'judgement I have passed too quickly.\n'
+          '\n'
+          'STATION II\n'
+          'Jesus takes up his Cross\n'
+          '\n'
+          'Jesus, you take up a cross you did not deserve. Help me carry today '
+          'what I would most like to flee.\n'
+          '\n'
+          'STATION III\n'
+          'Jesus falls the first time\n'
+          '\n'
+          'Jesus, there is dust on your face, and still you rise. Lift me when '
+          'the first failure discourages me.\n'
+          '\n'
+          'STATION IV\n'
+          'Jesus meets his Mother\n'
+          '\n'
+          'Jesus, in the crowd your Mother’s eyes find you. Be near to parents '
+          'who watch their children suffer.\n'
+          '\n'
+          'STATION V\n'
+          'Simon of Cyrene helps Jesus carry the Cross\n'
+          '\n'
+          'Jesus, you accepted a stranger’s help. Teach me to help without '
+          'delay and to receive help without shame.\n'
+          '\n'
+          'STATION VI\n'
+          'Veronica wipes the face of Jesus\n'
+          '\n'
+          'Jesus, one woman found the courage for a small kindness. Let me '
+          'recognise your face in those whom others avoid.\n'
+          '\n'
+          'STATION VII\n'
+          'Jesus falls the second time\n'
+          '\n'
+          'Jesus, you fall again on the same road. Do not let me believe that '
+          'a sin that returns can put me beyond your mercy.\n'
+          '\n'
+          'STATION VIII\n'
+          'Jesus comforts the women of Jerusalem\n'
+          '\n'
+          'Jesus, even in your pain you think of others. Draw me out of my own '
+          'worries.\n'
+          '\n'
+          'STATION IX\n'
+          'Jesus falls the third time\n'
+          '\n'
+          'Jesus, your strength is spent, yet you do not give up. Be the '
+          'strength of those who can go no further today.\n'
+          '\n'
+          'STATION X\n'
+          'Jesus is stripped of his garments\n'
+          '\n'
+          'Jesus, they take away your last protection. Guard the dignity of '
+          'all who are humiliated and abused.\n'
+          '\n'
+          'STATION XI\n'
+          'Jesus is nailed to the Cross\n'
+          '\n'
+          'Jesus, the hands that healed are now nailed down. You pray for '
+          'those who do this to you. Teach me to forgive.\n'
+          '\n'
+          'STATION XII\n'
+          'Jesus dies on the Cross\n'
+          '\n'
+          'Jesus, you commend your spirit into the Father’s hands.\n'
+          '\n'
+          '(A brief silence.)\n'
+          '\n'
+          'Into your hands I place my life and the hour of my death.\n'
+          '\n'
+          'STATION XIII\n'
+          'Jesus is taken down from the Cross\n'
+          '\n'
+          'Jesus, your Mother holds you in her arms once more. Comfort all who '
+          'have lost someone they love.\n'
+          '\n'
+          'STATION XIV\n'
+          'Jesus is laid in the tomb\n'
+          '\n'
+          'Jesus, the stone closes the tomb, but not God’s promise. Give me '
+          'patient hope while I wait for your morning.\n'
+          '\n'
+          'CLOSING PRAYER\n'
+          '\n'
+          'Lord Jesus, thank you for loving me to the end. May your Cross go '
+          'with me in the days ahead and lead me to the joy of your '
+          'Resurrection. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'magnificat',
+    title: L10nText(
+      'Veliča duša moja',
+      'Magnificat',
+    ),
+    subtitle: L10nText(
+      'Marijin hvalospjev (Lk 1, 46–55)',
+      'the Canticle of Mary (Luke 1:46–55)',
+    ),
+    body: L10nText(
+      'Veliča duša moja Gospodina,\n'
+          'i klikće duh moj u Bogu, mojemu Spasitelju,\n'
+          'jer pogleda na neznatnost službenice svoje.\n'
+          '\n'
+          'Evo, odsad će me zvati blaženom svi naraštaji,\n'
+          'jer velika mi djela učini Svesilni,\n'
+          'i sveto je ime njegovo.\n'
+          '\n'
+          'Od koljena do koljena njegova je milost\n'
+          'nad onima koji ga se boje.\n'
+          '\n'
+          'Pokaza snagu mišice svoje,\n'
+          'rasprši oholice umišljene.\n'
+          'Silne zbaci s prijestolja,\n'
+          'a uzvisi neznatne.\n'
+          '\n'
+          'Gladne napuni dobrima,\n'
+          'a bogate otpusti prazne.\n'
+          '\n'
+          'Prihvati Izraela, slugu svojega,\n'
+          'spomenuvši se svoje milosti,\n'
+          'kako obeća ocima našim,\n'
+          'Abrahamu i potomstvu njegovu dovijeka.\n'
+          '\n'
+          'Slava Ocu i Sinu i Duhu Svetomu,\n'
+          'kako bijaše na početku, tako i sada i vazda\n'
+          'i u vijeke vjekova. Amen.',
+      'My soul proclaims the greatness of the Lord,\n'
+          'and my spirit rejoices in God my Saviour,\n'
+          'for he has looked upon his servant in her lowliness.\n'
+          '\n'
+          'From now on all generations will call me blessed,\n'
+          'for the Mighty One has done great things for me,\n'
+          'and holy is his name.\n'
+          '\n'
+          'From age to age his mercy rests\n'
+          'on those who fear him.\n'
+          '\n'
+          'He has shown the strength of his arm\n'
+          'and scattered the proud in their conceit.\n'
+          'He has cast down the mighty from their thrones\n'
+          'and raised up the lowly.\n'
+          '\n'
+          'He has filled the hungry with good things\n'
+          'and sent the rich away empty.\n'
+          '\n'
+          'He has come to the help of Israel his servant,\n'
+          'remembering his mercy,\n'
+          'as he promised our fathers,\n'
+          'Abraham and his descendants for ever.\n'
+          '\n'
+          'Glory be to the Father and to the Son and to the Holy Spirit,\n'
+          'as it was in the beginning, is now and ever shall be,\n'
+          'world without end. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'benedictus',
+    title: L10nText(
+      'Blagoslovljen Gospodin',
+      'Benedictus',
+    ),
+    subtitle: L10nText(
+      'Zaharijin hvalospjev za jutro (Lk 1, 68–79)',
+      'the Canticle of Zechariah, for the morning (Luke 1:68–79)',
+    ),
+    body: L10nText(
+      'Blagoslovljen Gospodin, Bog Izraelov,\n'
+          'jer pohodi i otkupi narod svoj.\n'
+          '\n'
+          'Podiže nam snagu spasenja\n'
+          'u domu Davida, sluge svojega,\n'
+          'kako navijesti od davnine\n'
+          'ustima svetih proroka svojih:\n'
+          '\n'
+          'spasiti nas od naših neprijatelja\n'
+          'i od ruke sviju koji nas mrze,\n'
+          'iskazati milost ocima našim\n'
+          'i spomenuti se svetoga saveza svojega.\n'
+          '\n'
+          'Zakle se Abrahamu, ocu našemu,\n'
+          'da će nam dati te mu, izbavljeni iz ruku neprijatelja,\n'
+          'služimo bez straha\n'
+          'u svetosti i pravednosti pred njim\n'
+          'sve dane svoje.\n'
+          '\n'
+          'A ti, dijete, prorok ćeš se Svevišnjega zvati,\n'
+          'jer ćeš ići pred Gospodinom da mu pripraviš putove,\n'
+          'da pružiš spoznaju spasenja narodu njegovu\n'
+          'po otpuštenju grijeha njihovih,\n'
+          '\n'
+          'po dubokom milosrđu Boga našega,\n'
+          'kojim će nas pohoditi Mlado sunce s visine\n'
+          'da obasja one što sjede u tmini i sjeni smrtnoj\n'
+          'i upravi noge naše na put mira.\n'
+          '\n'
+          'Slava Ocu i Sinu i Duhu Svetomu. Amen.',
+      'Blessed be the Lord, the God of Israel,\n'
+          'for he has visited his people and redeemed them.\n'
+          '\n'
+          'He has raised up for us a mighty Saviour\n'
+          'in the house of David his servant,\n'
+          'as he promised long ago\n'
+          'through the mouths of his holy prophets:\n'
+          '\n'
+          'to save us from our enemies\n'
+          'and from the hand of all who hate us,\n'
+          'to show mercy to our fathers\n'
+          'and remember his holy covenant.\n'
+          '\n'
+          'He swore to Abraham our father\n'
+          'that he would free us from the hand of our enemies,\n'
+          'to serve him without fear,\n'
+          'holy and just in his sight,\n'
+          'all the days of our life.\n'
+          '\n'
+          'And you, child, will be called the prophet of the Most High,\n'
+          'for you will go before the Lord to prepare his ways,\n'
+          'to give his people knowledge of salvation\n'
+          'by the forgiveness of their sins,\n'
+          '\n'
+          'through the tender mercy of our God,\n'
+          'by which the Dawn from on high will visit us,\n'
+          'to shine on those who sit in darkness and the shadow of death\n'
+          'and guide our feet into the way of peace.\n'
+          '\n'
+          'Glory be to the Father and to the Son and to the Holy Spirit. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'nunc_dimittis',
+    title: L10nText(
+      'Sad otpuštaš slugu svojega',
+      'Nunc Dimittis',
+    ),
+    subtitle: L10nText(
+      'Šimunov hvalospjev za večer (Lk 2, 29–32)',
+      'the Canticle of Simeon, for the night (Luke 2:29–32)',
+    ),
+    body: L10nText(
+      'Sad otpuštaš slugu svojega, Gospodaru,\n'
+          'po riječi svojoj, u miru,\n'
+          'jer vidješe oči moje spasenje tvoje,\n'
+          'koje si pripravio pred licem svih naroda:\n'
+          'svjetlost na prosvjetljenje naroda\n'
+          'i slavu puka svojega izraelskoga.\n'
+          '\n'
+          'Slava Ocu i Sinu i Duhu Svetomu. Amen.',
+      'Now, Master, you let your servant go in peace,\n'
+          'according to your word,\n'
+          'for my eyes have seen your salvation,\n'
+          'which you have prepared in the sight of all peoples:\n'
+          'a light to enlighten the nations\n'
+          'and the glory of your people Israel.\n'
+          '\n'
+          'Glory be to the Father and to the Son and to the Holy Spirit. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'faith_hope_charity',
+    title: L10nText(
+      'Čini vjere, ufanja i ljubavi',
+      'Acts of Faith, Hope and Charity',
+    ),
+    subtitle: L10nText(
+      'tri kratke molitve za svaki dan',
+      'three short prayers for every day',
+    ),
+    body: L10nText(
+      'ČIN VJERE\n'
+          '\n'
+          'Bože moj, tvrdo vjerujem sve što si nam objavio i što nam po svojoj '
+          'Crkvi predlažeš vjerovati, jer si ti vječna istina i ne možeš nas '
+          'prevariti. U toj vjeri želim živjeti i umrijeti.\n'
+          '\n'
+          'ČIN UFANJA\n'
+          '\n'
+          'Bože moj, ufam se da ćeš mi po zaslugama Isusa Krista oprostiti '
+          'grijehe, dati mi svoju milost i dovesti me u život vječni, jer si '
+          'dobar, svemoguć i vjeran u obećanjima.\n'
+          '\n'
+          'ČIN LJUBAVI\n'
+          '\n'
+          'Bože moj, ljubim te svim srcem i iznad svega, jer si najveće dobro '
+          'i dostojan sve ljubavi. Iz ljubavi prema tebi ljubim bližnjega kao '
+          'sebe samoga. Opraštam svima koji su me uvrijedili i molim '
+          'oproštenje od svih koje sam uvrijedio. Amen.',
+      'ACT OF FAITH\n'
+          '\n'
+          'My God, I firmly believe all that you have revealed and that you '
+          'teach us through your Church, for you are eternal truth and cannot '
+          'deceive us. In this faith I wish to live and die.\n'
+          '\n'
+          'ACT OF HOPE\n'
+          '\n'
+          'My God, I hope that through the merits of Jesus Christ you will '
+          'forgive my sins, give me your grace and bring me to eternal life, '
+          'for you are good, almighty and faithful to your promises.\n'
+          '\n'
+          'ACT OF CHARITY\n'
+          '\n'
+          'My God, I love you with all my heart and above all things, for you '
+          'are the highest good and worthy of all love. For love of you I love '
+          'my neighbour as myself. I forgive all who have offended me and ask '
+          'pardon of all whom I have offended. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'te_deum',
+    title: L10nText(
+      'Tebe Boga hvalimo',
+      'Te Deum',
+    ),
+    subtitle: L10nText(
+      'drevni himan zahvale',
+      'an ancient hymn of thanksgiving',
+    ),
+    body: L10nText(
+      'Tebe Boga hvalimo, tebe Gospodinom priznajemo.\n'
+          'Tebe, vječnoga Oca, sva zemlja štuje.\n'
+          '\n'
+          'Tebi svi anđeli, tebi nebesa i sve sile,\n'
+          'tebi kerubini i serafini bez prestanka kliču:\n'
+          'Svet, svet, svet Gospodin, Bog nad vojskama!\n'
+          'Puna su nebesa i zemlja veličanstva slave tvoje.\n'
+          '\n'
+          'Tebe slavi zbor apostola,\n'
+          'tebe hvali mnoštvo proroka,\n'
+          'tebe veliča bijela vojska mučenika.\n'
+          'Tebe po svem svijetu ispovijeda sveta Crkva:\n'
+          'Oca neizmjernoga veličanstva,\n'
+          'pravoga i jedinoga Sina tvojega\n'
+          'i Duha Svetoga, Tješitelja.\n'
+          '\n'
+          'Ti si, Kriste, Kralj slave.\n'
+          'Ti si Očev vječni Sin.\n'
+          'Da spasiš čovjeka, nisi prezreo krila Djevice.\n'
+          'Svladao si žalac smrti\n'
+          'i vjernicima otvorio kraljevstvo nebesko.\n'
+          'Ti sjediš zdesna Bogu u slavi Očevoj\n'
+          'i vjerujemo da ćeš doći kao sudac.\n'
+          '\n'
+          'Tebe stoga molimo: pomozi slugama svojim\n'
+          'koje si otkupio dragocjenom krvlju.\n'
+          'Ubroji nas među svece svoje u vječnoj slavi.\n'
+          '\n'
+          'Spasi narod svoj, Gospodine, i blagoslovi baštinu svoju.\n'
+          'Vladaj njima i uzdiži ih dovijeka.\n'
+          'Iz dana u dan blagoslivljamo te\n'
+          'i hvalimo ime tvoje uvijeke.\n'
+          '\n'
+          'Udostoj se, Gospodine, danas nas od grijeha sačuvati.\n'
+          'Smiluj nam se, Gospodine, smiluj nam se.\n'
+          'Neka bude milosrđe tvoje nad nama, Gospodine,\n'
+          'kako se uzdamo u tebe.\n'
+          'U tebe se, Gospodine, uzdam:\n'
+          'neću se postidjeti dovijeka. Amen.',
+      'We praise you, O God; we acknowledge you as Lord.\n'
+          'All the earth reveres you, eternal Father.\n'
+          '\n'
+          'To you all angels, the heavens and all the powers,\n'
+          'to you cherubim and seraphim cry without ceasing:\n'
+          'Holy, holy, holy Lord, God of hosts!\n'
+          'Heaven and earth are full of the majesty of your glory.\n'
+          '\n'
+          'The company of the apostles glorifies you,\n'
+          'the assembly of the prophets praises you,\n'
+          'the white-robed army of martyrs exalts you.\n'
+          'Throughout the world the holy Church confesses you:\n'
+          'the Father of boundless majesty,\n'
+          'your true and only Son,\n'
+          'and the Holy Spirit, the Consoler.\n'
+          '\n'
+          'You, O Christ, are the King of glory.\n'
+          'You are the eternal Son of the Father.\n'
+          'To save humankind you did not shun the Virgin’s womb.\n'
+          'You overcame the sting of death\n'
+          'and opened the kingdom of heaven to believers.\n'
+          'You sit at God’s right hand in the glory of the Father,\n'
+          'and we believe that you will come as judge.\n'
+          '\n'
+          'We pray you, then: help your servants,\n'
+          'whom you redeemed with your precious blood.\n'
+          'Number us among your saints in everlasting glory.\n'
+          '\n'
+          'Save your people, Lord, and bless your inheritance.\n'
+          'Govern them and uphold them for ever.\n'
+          'Day by day we bless you\n'
+          'and praise your name for ever.\n'
+          '\n'
+          'Be pleased, Lord, to keep us from sin today.\n'
+          'Have mercy on us, Lord, have mercy on us.\n'
+          'Let your mercy be upon us, Lord,\n'
+          'as we place our trust in you.\n'
+          'In you, Lord, I trust:\n'
+          'let me never be put to shame. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'veni_creator',
+    title: L10nText(
+      'O dođi, Duše Stvoritelju',
+      'Come, Creator Spirit',
+    ),
+    subtitle: L10nText(
+      'Veni Creator, himan Duhu Svetomu',
+      'Veni Creator, a hymn to the Holy Spirit',
+    ),
+    body: L10nText(
+      'O dođi, Duše Stvoritelju,\n'
+          'pohodi srca svojih vjernih.\n'
+          'Ispuni milošću s visine\n'
+          'grudi koje si stvorio.\n'
+          '\n'
+          'Zoveš se Tješitelj,\n'
+          'dar Boga Svevišnjega,\n'
+          'živo vrelo, oganj, ljubav\n'
+          'i pomazanje duhovno.\n'
+          '\n'
+          'Sedmerostruk si u darovima,\n'
+          'prst si desnice Očeve,\n'
+          'pravo obećanje Očevo\n'
+          'koje usnama daje riječ.\n'
+          '\n'
+          'Upali svjetlo u našem umu,\n'
+          'ulij ljubav u srca,\n'
+          'a slabost našega tijela\n'
+          'okrijepi trajnom snagom.\n'
+          '\n'
+          'Neprijatelja odbij daleko\n'
+          'i brzo nam podaj mir,\n'
+          'da pod tvojim vodstvom\n'
+          'izbjegnemo svako zlo.\n'
+          '\n'
+          'Daj da po tebi upoznamo Oca\n'
+          'i spoznamo Sina,\n'
+          'i da u tebe, Duha obojice,\n'
+          'vjerujemo u svako vrijeme.\n'
+          '\n'
+          'Slava Bogu Ocu\n'
+          'i Sinu koji od mrtvih uskrsnu\n'
+          'i Tješitelju\n'
+          'u vijeke vjekova. Amen.',
+      'Come, Creator Spirit,\n'
+          'visit the hearts of your faithful.\n'
+          'Fill with grace from on high\n'
+          'the souls that you have made.\n'
+          '\n'
+          'You are called the Consoler,\n'
+          'the gift of God Most High,\n'
+          'living spring and fire and love\n'
+          'and anointing of the soul.\n'
+          '\n'
+          'Sevenfold in your gifts,\n'
+          'finger of the Father’s right hand,\n'
+          'you are the Father’s true promise,\n'
+          'giving speech to our lips.\n'
+          '\n'
+          'Kindle a light in our minds,\n'
+          'pour love into our hearts,\n'
+          'and strengthen our body’s weakness\n'
+          'with a power that endures.\n'
+          '\n'
+          'Drive the enemy far away\n'
+          'and give us peace without delay,\n'
+          'that with you to lead us\n'
+          'we may avoid all harm.\n'
+          '\n'
+          'Through you may we know the Father\n'
+          'and come to know the Son,\n'
+          'and in you, the Spirit of them both,\n'
+          'believe at all times.\n'
+          '\n'
+          'Glory be to God the Father\n'
+          'and to the Son who rose from the dead\n'
+          'and to the Consoler\n'
+          'for ever and ever. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'alma_redemptoris',
+    title: L10nText(
+      'Slavna Majko Spasitelja',
+      'Alma Redemptoris Mater',
+    ),
+    subtitle: L10nText(
+      'marijanska antifona za došašće i Božić',
+      'a Marian antiphon for Advent and Christmas',
+    ),
+    body: L10nText(
+      'Slavna Majko Otkupiteljeva,\n'
+          'otvorena vrata neba i zvijezdo mora,\n'
+          'pomozi narodu koji pada, a želi ustati.\n'
+          '\n'
+          'Ti si, na divljenje svemu stvorenju,\n'
+          'rodila svetoga Stvoritelja svojega:\n'
+          'djevica prije i poslije,\n'
+          'primivši Gabrijelov pozdrav.\n'
+          'Smiluj se grešnicima.',
+      'Gracious Mother of the Redeemer,\n'
+          'open gate of heaven and star of the sea,\n'
+          'help a people that falls but longs to rise.\n'
+          '\n'
+          'To the wonder of all creation\n'
+          'you bore your own holy Creator,\n'
+          'a virgin before and after,\n'
+          'receiving Gabriel’s greeting.\n'
+          'Have mercy on sinners.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'ave_regina',
+    title: L10nText(
+      'Zdravo, Kraljice nebeska',
+      'Ave Regina Caelorum',
+    ),
+    subtitle: L10nText(
+      'marijanska antifona za korizmu',
+      'a Marian antiphon for Lent',
+    ),
+    body: L10nText(
+      'Zdravo, nebeska Kraljice,\n'
+          'zdravo, Gospodarice anđela.\n'
+          'Zdravo, korijene, zdravo, vrata\n'
+          'iz kojih svijetu svjetlo izađe.\n'
+          '\n'
+          'Raduj se, Djevice slavna,\n'
+          'ljepša od svih.\n'
+          'Zdravo, o prelijepa,\n'
+          'i za nas moli Krista.',
+      'Hail, Queen of heaven,\n'
+          'hail, Lady of the angels.\n'
+          'Hail, root, and hail, gate\n'
+          'from which light came forth upon the world.\n'
+          '\n'
+          'Rejoice, glorious Virgin,\n'
+          'lovely above all others.\n'
+          'Hail, most beautiful,\n'
+          'and pray to Christ for us.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'adoro_te',
+    title: L10nText(
+      'Klanjam ti se smjerno',
+      'Adoro Te Devote',
+    ),
+    subtitle: L10nText(
+      'euharistijski himan sv. Tome Akvinskoga',
+      'a Eucharistic hymn of St. Thomas Aquinas',
+    ),
+    body: L10nText(
+      'Klanjam ti se smjerno, skriveni Bože,\n'
+          'koji si pod ovim znakovima uistinu nazočan.\n'
+          'Srce ti se moje cijelo predaje,\n'
+          'jer pred tobom svako moje shvaćanje zastaje.\n'
+          '\n'
+          'Vid, dodir i okus u tebi se varaju,\n'
+          'samo se sluhu sigurno vjeruje.\n'
+          'Vjerujem sve što Sin Božji reče:\n'
+          'ništa nije istinitije od Riječi istine.\n'
+          '\n'
+          'Na križu bijaše skriveno samo božanstvo,\n'
+          'a ovdje je skriveno i čovještvo.\n'
+          'Oboje vjerujem i ispovijedam\n'
+          'i molim što je molio raskajani razbojnik.\n'
+          '\n'
+          'Rane tvoje ne gledam kao Toma,\n'
+          'a ipak te Bogom svojim priznajem.\n'
+          'Daj da ti sve više vjerujem,\n'
+          'da se u te uzdam i da te ljubim.\n'
+          '\n'
+          'O spomene smrti Gospodnje,\n'
+          'kruše živi, koji čovjeku život daješ,\n'
+          'daj da duša moja od tebe živi\n'
+          'i da joj uvijek budeš slatkoća.\n'
+          '\n'
+          'Dobri Pelikane, Gospodine Isuse,\n'
+          'mene nečista očisti krvlju svojom.\n'
+          'Jedna njezina kap može spasiti\n'
+          'cijeli svijet od svake krivnje.\n'
+          '\n'
+          'Isuse, kojega sada gledam pod koprenom,\n'
+          'molim te, ispuni ono za čim toliko žeđam:\n'
+          'da ti jednom gledam lice otkriveno\n'
+          'i budem blažen u viđenju tvoje slave. Amen.',
+      'I adore you devoutly, hidden God,\n'
+          'truly present beneath these signs.\n'
+          'My whole heart gives itself to you,\n'
+          'for before you all my understanding falls short.\n'
+          '\n'
+          'Sight, touch and taste are deceived in you;\n'
+          'hearing alone can safely be believed.\n'
+          'I believe all that the Son of God has said:\n'
+          'nothing is truer than the Word of truth.\n'
+          '\n'
+          'On the Cross only your divinity was hidden;\n'
+          'here your humanity is hidden too.\n'
+          'I believe and profess them both,\n'
+          'and ask what the repentant thief asked.\n'
+          '\n'
+          'I do not see your wounds as Thomas did,\n'
+          'yet I confess you as my God.\n'
+          'Make me believe you ever more,\n'
+          'hope in you and love you.\n'
+          '\n'
+          'O memorial of the Lord’s death,\n'
+          'living bread that gives life to us,\n'
+          'grant that my soul may live by you\n'
+          'and always find you sweet.\n'
+          '\n'
+          'Good Pelican, Lord Jesus,\n'
+          'cleanse me, unclean, with your blood.\n'
+          'A single drop of it can save\n'
+          'the whole world from all guilt.\n'
+          '\n'
+          'Jesus, whom I now see veiled,\n'
+          'grant, I pray, what I so thirst for:\n'
+          'to see your face unveiled at last\n'
+          'and be blessed in the sight of your glory. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'aquinas_communion',
+    title: L10nText(
+      'Molitva prije pričesti',
+      'Prayer Before Communion',
+    ),
+    subtitle: L10nText(
+      'prema molitvi sv. Tome Akvinskoga',
+      'after a prayer of St. Thomas Aquinas',
+    ),
+    body: L10nText(
+      'Svemogući vječni Bože, evo pristupam sakramentu tvojega '
+          'jedinorođenog Sina, našega Gospodina Isusa Krista.\n'
+          '\n'
+          'Pristupam kao bolesnik liječniku života, kao nečist izvoru '
+          'milosrđa, kao slijep svjetlu vječne jasnoće, kao siromah i potrebit '
+          'Gospodaru neba i zemlje.\n'
+          '\n'
+          'Molim te, po obilju svoje darežljivosti ozdravi moju bolest, operi '
+          'moju nečistoću, prosvijetli moju sljepoću i obogati moje '
+          'siromaštvo, da primim Kruh anđeoski s poštovanjem i poniznošću, s '
+          'kajanjem i pobožnošću, s čistoćom i vjerom.\n'
+          '\n'
+          'Preblagi Oče, daj da ljubljenoga Sina tvojega, kojega sada na putu '
+          'primam skrivena, jednom zauvijek gledam licem u lice. Koji s tobom '
+          'živi i kraljuje u vijeke vjekova. Amen.',
+      'Almighty and eternal God, I come to the sacrament of your '
+          'only-begotten Son, our Lord Jesus Christ.\n'
+          '\n'
+          'I come as one who is sick to the physician of life, as one unclean '
+          'to the fountain of mercy, as one blind to the light of eternal '
+          'brightness, as one poor and needy to the Lord of heaven and earth.\n'
+          '\n'
+          'In your abundant generosity, heal my sickness, wash away my '
+          'uncleanness, enlighten my blindness and enrich my poverty, that I '
+          'may receive the Bread of angels with reverence and humility, with '
+          'sorrow and devotion, with purity and faith.\n'
+          '\n'
+          'Most loving Father, grant that I may one day see face to face for '
+          'ever your beloved Son, whom I now receive hidden on the way. He '
+          'lives and reigns with you for ever and ever. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'before_crucifix',
+    title: L10nText(
+      'Molitva pred raspelom',
+      'Prayer Before a Crucifix',
+    ),
+    subtitle: L10nText(
+      'En ego, o bone Iesu',
+      'En ego, O bone Iesu',
+    ),
+    body: L10nText(
+      'Evo me, dobri i preslatki Isuse! Pred tvojim licem padam na koljena '
+          'i molim te sa svim žarom duše: utisni u moje srce živu vjeru, '
+          'ufanje i ljubav, istinsko kajanje za moje grijehe i čvrstu odluku '
+          'da ih popravim.\n'
+          '\n'
+          'S velikom ljubavlju i boli u duhu promatram tvojih pet rana i imam '
+          'pred očima ono što je već prorok David o tebi rekao: „Probodoše '
+          'ruke moje i noge moje, izbrojiše sve kosti moje.” Amen.',
+      'Here I am, good and most gentle Jesus. I kneel before your face and '
+          'pray with all the fervour of my soul: impress upon my heart a '
+          'living faith, hope and charity, true sorrow for my sins and a firm '
+          'resolve to amend them.\n'
+          '\n'
+          'With great love and grief I contemplate in spirit your five wounds, '
+          'and I keep before my eyes what the prophet David said of you long '
+          'ago: “They have pierced my hands and my feet; they have numbered '
+          'all my bones.” Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'st_teresa_bookmark',
+    title: L10nText(
+      'Neka te ništa ne uznemiruje',
+      'Let Nothing Disturb You',
+    ),
+    subtitle: L10nText(
+      'zapis sv. Terezije Avilske',
+      'the bookmark of St. Teresa of Ávila',
+    ),
+    body: L10nText(
+      'Neka te ništa ne uznemiruje,\n'
+          'neka te ništa ne plaši.\n'
+          'Sve prolazi,\n'
+          'Bog se ne mijenja.\n'
+          '\n'
+          'Strpljivost\n'
+          'sve postiže.\n'
+          'Tko Boga ima,\n'
+          'ništa mu ne nedostaje:\n'
+          'sam Bog dostaje.',
+      'Let nothing disturb you,\n'
+          'let nothing frighten you.\n'
+          'All things pass;\n'
+          'God does not change.\n'
+          '\n'
+          'Patience\n'
+          'gains everything.\n'
+          'Whoever has God\n'
+          'lacks nothing:\n'
+          'God alone is enough.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'st_augustine_late',
+    title: L10nText(
+      'Kasno sam te uzljubio',
+      'Late Have I Loved You',
+    ),
+    subtitle: L10nText(
+      'sv. Augustin, Ispovijesti X, 27',
+      'St. Augustine, Confessions X, 27',
+    ),
+    body: L10nText(
+      'Kasno sam te uzljubio, Ljepoto tako stara i tako nova, kasno sam te '
+          'uzljubio!\n'
+          '\n'
+          'A gle, ti si bio u meni, a ja vani. Ondje sam te tražio i, nelijep, '
+          'srljao za lijepim stvarima koje si stvorio. Ti si bio sa mnom, ali '
+          'ja nisam bio s tobom. Daleko su me od tebe držale stvari kojih ne '
+          'bi bilo da nisu u tebi.\n'
+          '\n'
+          'Zvao si i vikao i probio moju gluhoću. Zabljesnuo si i zasjao i '
+          'rastjerao moju sljepoću. Zamirisao si, a ja sam udahnuo i sada za '
+          'tobom čeznem. Okusio sam te pa gladujem i žeđam. Dotaknuo si me i '
+          'zapalio sam se za tvojim mirom.',
+      'Late have I loved you, Beauty so ancient and so new, late have I '
+          'loved you!\n'
+          '\n'
+          'You were within me, and I was outside. There I searched for you, '
+          'and in my unloveliness I rushed towards the lovely things you made. '
+          'You were with me, but I was not with you. Things held me far from '
+          'you that would not exist at all were they not in you.\n'
+          '\n'
+          'You called and cried out and broke through my deafness. You flashed '
+          'and shone and scattered my blindness. You breathed your fragrance; '
+          'I drew in my breath and now I long for you. I tasted you, and I '
+          'hunger and thirst. You touched me, and I burned for your peace.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'st_patrick',
+    title: L10nText(
+      'Štit svetog Patrika',
+      'Saint Patrick’s Breastplate',
+    ),
+    subtitle: L10nText(
+      'ulomak drevne irske molitve za zaštitu',
+      'from an ancient Irish prayer for protection',
+    ),
+    body: L10nText(
+      'Danas ustajem\n'
+          'snagom Božjom koja me vodi,\n'
+          'moći Božjom koja me drži,\n'
+          'mudrošću Božjom koja me upućuje,\n'
+          'okom Božjim koje gleda preda me,\n'
+          'uhom Božjim koje me sluša,\n'
+          'riječju Božjom koja za me govori,\n'
+          'rukom Božjom koja me čuva.\n'
+          '\n'
+          'Krist sa mnom, Krist preda mnom,\n'
+          'Krist iza mene, Krist u meni,\n'
+          'Krist poda mnom, Krist nada mnom,\n'
+          'Krist meni zdesna, Krist meni slijeva,\n'
+          'Krist kad liježem, Krist kad sjedim,\n'
+          'Krist kad ustajem.\n'
+          '\n'
+          'Krist u srcu svakoga tko na me misli,\n'
+          'Krist na usnama svakoga tko o meni govori,\n'
+          'Krist u svakom oku koje me vidi,\n'
+          'Krist u svakom uhu koje me čuje. Amen.',
+      'I rise today\n'
+          'by God’s strength to guide me,\n'
+          'God’s might to uphold me,\n'
+          'God’s wisdom to direct me,\n'
+          'God’s eye to look before me,\n'
+          'God’s ear to hear me,\n'
+          'God’s word to speak for me,\n'
+          'God’s hand to guard me.\n'
+          '\n'
+          'Christ with me, Christ before me,\n'
+          'Christ behind me, Christ within me,\n'
+          'Christ beneath me, Christ above me,\n'
+          'Christ at my right, Christ at my left,\n'
+          'Christ when I lie down, Christ when I sit,\n'
+          'Christ when I arise.\n'
+          '\n'
+          'Christ in the heart of everyone who thinks of me,\n'
+          'Christ on the lips of everyone who speaks of me,\n'
+          'Christ in every eye that sees me,\n'
+          'Christ in every ear that hears me. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'before_work',
+    title: L10nText(
+      'Molitva prije rada i učenja',
+      'Prayer Before Work or Study',
+    ),
+    subtitle: L10nText(
+      'Actiones nostras, drevna rimska molitva',
+      'Actiones nostras, an ancient Roman prayer',
+    ),
+    body: L10nText(
+      'Molimo te, Gospodine, pretječi naša djela svojim nadahnućem i prati '
+          'ih svojom pomoću, da svaka naša molitva i svako naše djelo uvijek '
+          'od tebe započne i po tebi se dovrši. Po Kristu Gospodinu našemu. '
+          'Amen.',
+      'Lord, go before our actions with your inspiration and accompany '
+          'them with your help, that every prayer and work of ours may always '
+          'begin from you and through you be brought to completion. Through '
+          'Christ our Lord. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'for_family',
+    title: L10nText(
+      'Molitva za obitelj',
+      'Prayer for the Family',
+    ),
+    subtitle: L10nText(
+      'za mir, strpljivost i zajedništvo u domu',
+      'for peace, patience and unity at home',
+    ),
+    body: L10nText(
+      'Gospodine Isuse, ti si odrastao u nazaretskom domu, uz Mariju i '
+          'Josipa. Uđi i u naš dom.\n'
+          '\n'
+          'Blagoslovi one s kojima dijelim stol i svakodnevicu. Daj nam '
+          'strpljenja kad smo umorni, blage riječi kad se ne slažemo i '
+          'hrabrosti da prvi zatražimo oproštenje.\n'
+          '\n'
+          'Čuvaj djecu, podupri roditelje, utješi starije i bolesne. Budi '
+          'blizu onima koji su daleko i onima s kojima smo izgubili mir.\n'
+          '\n'
+          'Neka se u našoj kući tvoje ime spominje s ljubavlju i neka u njoj '
+          'svatko nađe mjesto. Amen.',
+      'Lord Jesus, you grew up in the home at Nazareth with Mary and '
+          'Joseph. Come into our home too.\n'
+          '\n'
+          'Bless those with whom I share my table and my days. Give us '
+          'patience when we are tired, gentle words when we disagree and the '
+          'courage to be first to ask forgiveness.\n'
+          '\n'
+          'Watch over the children, support the parents, comfort the elderly '
+          'and the sick. Be near those who are far away and those with whom we '
+          'have lost our peace.\n'
+          '\n'
+          'May your name be spoken with love in our house, and may everyone '
+          'find a place in it. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'for_the_sick',
+    title: L10nText(
+      'Molitva za bolesnika',
+      'Prayer for the Sick',
+    ),
+    subtitle: L10nText(
+      'za ozdravljenje, snagu i mir',
+      'for healing, strength and peace',
+    ),
+    body: L10nText(
+      'Gospodine Isuse, prilazio si bolesnima i doticao ih s ljubavlju. '
+          'Povjeravam ti (ime) i sve što sada proživljava.\n'
+          '\n'
+          'Ako je volja tvoja, vrati zdravlje tijelu. Ublaži bol, odagnaj '
+          'strah i daruj miran san. Vodi ruke i odluke liječnika, a onima koji '
+          'njeguju daj snage i nježnosti.\n'
+          '\n'
+          'U satima kad je teško moliti, ti moli u nama. Neka nitko ne trpi '
+          'bez utjehe tvoje blizine.\n'
+          '\n'
+          'Marijo, Zdravlje bolesnih, moli za nas. Amen.',
+      'Lord Jesus, you drew near to the sick and touched them with love. I '
+          'entrust to you (name) and everything they are living through now.\n'
+          '\n'
+          'If it is your will, restore health to the body. Ease the pain, '
+          'drive away fear and grant restful sleep. Guide the hands and '
+          'decisions of the doctors, and give strength and tenderness to those '
+          'who care for the sick.\n'
+          '\n'
+          'In the hours when prayer is hard, pray within us. Let no one suffer '
+          'without the comfort of your presence.\n'
+          '\n'
+          'Mary, Health of the Sick, pray for us. Amen.',
+    ),
+  ),
 ];
 
 const _litanyOpeningHr = 'Gospodine, smiluj se.\n'
@@ -1235,6 +2399,705 @@ const _litanies = <PrayerTextData>[
           'Christ, graciously hear us.\n'
           'Lord Jesus, hear our prayer.\n'
           'Lord Jesus, hear our prayer.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'litany_holy_spirit',
+    title: L10nText(
+      'Litanije Duhu Svetomu',
+      'Litany of the Holy Spirit',
+    ),
+    subtitle: L10nText(
+      'zazivi Tješitelju i njegovim darovima',
+      'invocations of the Consoler and his gifts',
+    ),
+    body: L10nText(
+      '$_litanyOpeningHr'
+          'Duše Sveti, koji izlaziš od Oca i Sina, smiluj nam se.\n'
+          'Duše Sveti, jednaki Ocu i Sinu, smiluj nam se.\n'
+          'Obećanje Boga Oca, smiluj nam se.\n'
+          'Zrako nebeske svjetlosti, smiluj nam se.\n'
+          'Začetniče svakoga dobra, smiluj nam se.\n'
+          'Izvore nebeske vode, smiluj nam se.\n'
+          'Ognju koji spaljuješ, smiluj nam se.\n'
+          'Žarka ljubavi, smiluj nam se.\n'
+          'Duhovno pomazanje, smiluj nam se.\n'
+          '\n'
+          'Duše ljubavi i istine, smiluj nam se.\n'
+          'Duše mudrosti i razuma, smiluj nam se.\n'
+          'Duše savjeta i jakosti, smiluj nam se.\n'
+          'Duše znanja i pobožnosti, smiluj nam se.\n'
+          'Duše straha Gospodnjega, smiluj nam se.\n'
+          'Duše milosti i molitve, smiluj nam se.\n'
+          'Duše mira i blagosti, smiluj nam se.\n'
+          'Duše čednosti i nevinosti, smiluj nam se.\n'
+          'Duše Sveti, Tješitelju, smiluj nam se.\n'
+          'Duše Sveti, Posvetitelju, smiluj nam se.\n'
+          'Duše Sveti, koji upravljaš Crkvom, smiluj nam se.\n'
+          'Dare Boga Svevišnjega, smiluj nam se.\n'
+          'Duše, koji ispunjaš svemir, smiluj nam se.\n'
+          'Duše posinstva djece Božje, smiluj nam se.\n'
+          '\n'
+          'Duše Sveti, nadahni nas da zamrzimo grijeh.\n'
+          'Duše Sveti, dođi i obnovi lice zemlje.\n'
+          'Duše Sveti, izlij svoje svjetlo u naše duše.\n'
+          'Duše Sveti, upiši svoj zakon u naša srca.\n'
+          'Duše Sveti, zapali nas ognjem svoje ljubavi.\n'
+          'Duše Sveti, otvori nam riznice svojih milosti.\n'
+          'Duše Sveti, nauči nas dobro moliti.\n'
+          'Duše Sveti, vodi nas putem spasenja.\n'
+          'Duše Sveti, daj nam jedino potrebno znanje.\n'
+          'Duše Sveti, potakni nas na dobro.\n'
+          'Duše Sveti, podaj nam ustrajnost u pravednosti.\n'
+          'Duše Sveti, budi naša vječna nagrada.\n'
+          '\n'
+          'Jaganjče Božji, koji oduzimaš grijehe svijeta, pošalji nam Duha '
+          'Svetoga.\n'
+          'Jaganjče Božji, koji oduzimaš grijehe svijeta, izlij u naše duše '
+          'darove Duha Svetoga.\n'
+          'Jaganjče Božji, koji oduzimaš grijehe svijeta, daj nam Duha '
+          'mudrosti i pobožnosti.\n'
+          '\n'
+          'Dođi, Duše Sveti, napuni srca svojih vjernih\n'
+          'i užezi u njima oganj svoje ljubavi.\n'
+          '\n'
+          'Pomolimo se. Milosrdni Oče, daj da nas tvoj božanski Duh '
+          'prosvijetli, zapali i očisti, da nas prožme svojom nebeskom rosom i '
+          'učini plodnima u dobrim djelima. Po Gospodinu našemu Isusu Kristu. '
+          'Amen.',
+      '$_litanyOpeningEn'
+          'Holy Spirit, who proceed from the Father and the Son, have mercy on '
+          'us.\n'
+          'Holy Spirit, equal to the Father and the Son, have mercy on us.\n'
+          'Promise of God the Father, have mercy on us.\n'
+          'Ray of heavenly light, have mercy on us.\n'
+          'Author of all good, have mercy on us.\n'
+          'Source of heavenly water, have mercy on us.\n'
+          'Consuming fire, have mercy on us.\n'
+          'Ardent love, have mercy on us.\n'
+          'Anointing of the soul, have mercy on us.\n'
+          '\n'
+          'Spirit of love and truth, have mercy on us.\n'
+          'Spirit of wisdom and understanding, have mercy on us.\n'
+          'Spirit of counsel and fortitude, have mercy on us.\n'
+          'Spirit of knowledge and piety, have mercy on us.\n'
+          'Spirit of the fear of the Lord, have mercy on us.\n'
+          'Spirit of grace and prayer, have mercy on us.\n'
+          'Spirit of peace and gentleness, have mercy on us.\n'
+          'Spirit of modesty and innocence, have mercy on us.\n'
+          'Holy Spirit, the Consoler, have mercy on us.\n'
+          'Holy Spirit, the Sanctifier, have mercy on us.\n'
+          'Holy Spirit, who govern the Church, have mercy on us.\n'
+          'Gift of God Most High, have mercy on us.\n'
+          'Spirit who fill the universe, have mercy on us.\n'
+          'Spirit of adoption of the children of God, have mercy on us.\n'
+          '\n'
+          'Holy Spirit, inspire in us a horror of sin.\n'
+          'Holy Spirit, come and renew the face of the earth.\n'
+          'Holy Spirit, shed your light in our souls.\n'
+          'Holy Spirit, write your law in our hearts.\n'
+          'Holy Spirit, set us aflame with the fire of your love.\n'
+          'Holy Spirit, open to us the treasures of your graces.\n'
+          'Holy Spirit, teach us to pray well.\n'
+          'Holy Spirit, lead us in the way of salvation.\n'
+          'Holy Spirit, grant us the one knowledge we need.\n'
+          'Holy Spirit, prompt us to do good.\n'
+          'Holy Spirit, make us persevere in justice.\n'
+          'Holy Spirit, be our everlasting reward.\n'
+          '\n'
+          'Lamb of God, you take away the sins of the world, send us your Holy '
+          'Spirit.\n'
+          'Lamb of God, you take away the sins of the world, pour into our '
+          'souls the gifts of the Holy Spirit.\n'
+          'Lamb of God, you take away the sins of the world, grant us the '
+          'Spirit of wisdom and piety.\n'
+          '\n'
+          'Come, Holy Spirit, fill the hearts of your faithful\n'
+          'and kindle in them the fire of your love.\n'
+          '\n'
+          'Let us pray. Merciful Father, grant that your divine Spirit may '
+          'enlighten, inflame and purify us, that he may steep us in his '
+          'heavenly dew and make us fruitful in good works. Through our Lord '
+          'Jesus Christ. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'litany_blessed_sacrament',
+    title: L10nText(
+      'Litanije Presvetom Oltarskom Sakramentu',
+      'Litany of the Most Blessed Sacrament',
+    ),
+    subtitle: L10nText(
+      'zazivi za klanjanje i zahvalu nakon pričesti',
+      'for adoration and thanksgiving after Communion',
+    ),
+    body: L10nText(
+      '$_litanyOpeningHr'
+          'Živi Kruše, koji si s neba sišao, smiluj nam se.\n'
+          'Skriveni Bože i Spasitelju, smiluj nam se.\n'
+          'Pšenico izabranih, smiluj nam se.\n'
+          'Trajna Žrtvo, smiluj nam se.\n'
+          'Čisti Prinose, smiluj nam se.\n'
+          'Jaganjče bez mane, smiluj nam se.\n'
+          'Prečista Gozbo, smiluj nam se.\n'
+          'Hrano anđela, smiluj nam se.\n'
+          'Skrivena Mano, smiluj nam se.\n'
+          'Spomene čudesa Božjih, smiluj nam se.\n'
+          'Riječi tijelom postala, koja prebivaš među nama, smiluj nam se.\n'
+          'Sveta Hostijo, smiluj nam se.\n'
+          'Kaleže blagoslovni, smiluj nam se.\n'
+          'Otajstvo vjere, smiluj nam se.\n'
+          'Uzvišeni i poklona dostojni Sakramente, smiluj nam se.\n'
+          '\n'
+          'Žrtvo od svih najsvetija, smiluj nam se.\n'
+          'Istinska pomirnice za žive i mrtve, smiluj nam se.\n'
+          'Nebeski lijeku protiv otrova grijeha, smiluj nam se.\n'
+          'Čudo nad čudesima, smiluj nam se.\n'
+          'Presveti spomene muke Kristove, smiluj nam se.\n'
+          'Osobiti spomene Božje ljubavi, smiluj nam se.\n'
+          'Izobilje Božje darežljivosti, smiluj nam se.\n'
+          'Lijeku besmrtnosti, smiluj nam se.\n'
+          'Strahopoštovanja vrijedni i životvorni Sakramente, smiluj nam se.\n'
+          'Nekrvna Žrtvo, smiluj nam se.\n'
+          'Preslatka Gozbo, kojoj anđeli služe, smiluj nam se.\n'
+          'Znače dobrote, smiluj nam se.\n'
+          'Vezo ljubavi, smiluj nam se.\n'
+          'Svećeniče i Žrtvo, smiluj nam se.\n'
+          'Okrepo svetih duša, smiluj nam se.\n'
+          'Popudbino onih koji umiru u Gospodinu, smiluj nam se.\n'
+          'Založe buduće slave, smiluj nam se.\n'
+          '\n'
+          'Od nedostojna primanja tvojega Tijela i Krvi, oslobodi nas, '
+          'Gospodine.\n'
+          'Od požude tijela, oslobodi nas, Gospodine.\n'
+          'Od požude očiju, oslobodi nas, Gospodine.\n'
+          'Od oholosti života, oslobodi nas, Gospodine.\n'
+          'Od svake prigode na grijeh, oslobodi nas, Gospodine.\n'
+          'Po čežnji kojom si želio blagovati Pashu sa svojim učenicima, '
+          'oslobodi nas, Gospodine.\n'
+          'Po dubokoj poniznosti kojom si im noge oprao, oslobodi nas, '
+          'Gospodine.\n'
+          'Po žarkoj ljubavi kojom si ovaj Sakrament ustanovio, oslobodi nas, '
+          'Gospodine.\n'
+          'Po predragocjenoj Krvi koju si nam ostavio na oltaru, oslobodi nas, '
+          'Gospodine.\n'
+          '\n'
+          'Da u nama čuvaš i umnažaš vjeru, poštovanje i pobožnost prema ovom '
+          'Sakramentu, tebe molimo, usliši nas.\n'
+          'Da nas po iskrenoj ispovijedi privedeš čestoj pričesti, tebe '
+          'molimo, usliši nas.\n'
+          'Da nas oslobodiš svake zablude i sljepoće srca, tebe molimo, usliši '
+          'nas.\n'
+          'Da nam udijeliš nebeske plodove ovoga Sakramenta, tebe molimo, '
+          'usliši nas.\n'
+          'Da nas u času smrti okrijepiš ovom nebeskom popudbinom, tebe '
+          'molimo, usliši nas.\n'
+          '\n'
+          '$_lambOfGodHr'
+          'Pomolimo se. Bože, ti si nam u ovom divnom Sakramentu ostavio '
+          'spomen svoje muke. Daj nam tako častiti sveta otajstva tvojega '
+          'Tijela i Krvi da u sebi trajno osjećamo plod tvojega otkupljenja. '
+          'Koji živiš i kraljuješ u vijeke vjekova. Amen.',
+      '$_litanyOpeningEn'
+          'Living Bread come down from heaven, have mercy on us.\n'
+          'Hidden God and Saviour, have mercy on us.\n'
+          'Wheat of the elect, have mercy on us.\n'
+          'Perpetual Sacrifice, have mercy on us.\n'
+          'Pure Offering, have mercy on us.\n'
+          'Lamb without blemish, have mercy on us.\n'
+          'Most pure Feast, have mercy on us.\n'
+          'Food of angels, have mercy on us.\n'
+          'Hidden Manna, have mercy on us.\n'
+          'Memorial of the wonders of God, have mercy on us.\n'
+          'Word made flesh, dwelling among us, have mercy on us.\n'
+          'Sacred Host, have mercy on us.\n'
+          'Cup of blessing, have mercy on us.\n'
+          'Mystery of faith, have mercy on us.\n'
+          'Most high and adorable Sacrament, have mercy on us.\n'
+          '\n'
+          'Most holy of all sacrifices, have mercy on us.\n'
+          'True atonement for the living and the dead, have mercy on us.\n'
+          'Heavenly remedy against the poison of sin, have mercy on us.\n'
+          'Most wonderful of all miracles, have mercy on us.\n'
+          'Most holy memorial of the Passion of Christ, have mercy on us.\n'
+          'Special memorial of divine love, have mercy on us.\n'
+          'Abundance of divine generosity, have mercy on us.\n'
+          'Medicine of immortality, have mercy on us.\n'
+          'Awesome and life-giving Sacrament, have mercy on us.\n'
+          'Unbloody Sacrifice, have mercy on us.\n'
+          'Sweetest Banquet, at which angels serve, have mercy on us.\n'
+          'Sign of goodness, have mercy on us.\n'
+          'Bond of charity, have mercy on us.\n'
+          'Priest and Victim, have mercy on us.\n'
+          'Refreshment of holy souls, have mercy on us.\n'
+          'Viaticum of those who die in the Lord, have mercy on us.\n'
+          'Pledge of future glory, have mercy on us.\n'
+          '\n'
+          'From an unworthy reception of your Body and Blood, deliver us, O '
+          'Lord.\n'
+          'From the lust of the flesh, deliver us, O Lord.\n'
+          'From the lust of the eyes, deliver us, O Lord.\n'
+          'From the pride of life, deliver us, O Lord.\n'
+          'From every occasion of sin, deliver us, O Lord.\n'
+          'Through your longing to eat the Passover with your disciples, '
+          'deliver us, O Lord.\n'
+          'Through the deep humility with which you washed their feet, deliver '
+          'us, O Lord.\n'
+          'Through the burning love with which you instituted this Sacrament, '
+          'deliver us, O Lord.\n'
+          'Through the precious Blood you have left us on the altar, deliver '
+          'us, O Lord.\n'
+          '\n'
+          'That you would preserve and increase our faith, reverence and '
+          'devotion toward this Sacrament, we ask you, hear us.\n'
+          'That through a sincere confession you would lead us to frequent '
+          'Communion, we ask you, hear us.\n'
+          'That you would free us from all error and blindness of heart, we '
+          'ask you, hear us.\n'
+          'That you would grant us the heavenly fruits of this Sacrament, we '
+          'ask you, hear us.\n'
+          'That at the hour of death you would strengthen us with this '
+          'heavenly food, we ask you, hear us.\n'
+          '\n'
+          '$_lambOfGodEn'
+          'Let us pray. O God, in this wonderful Sacrament you have left us a '
+          'memorial of your Passion. Grant us so to venerate the sacred '
+          'mysteries of your Body and Blood that we may always feel within us '
+          'the fruit of your redemption. You live and reign for ever and ever. '
+          'Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'litany_passion',
+    title: L10nText(
+      'Litanije Muci Isusovoj',
+      'Litany of the Passion',
+    ),
+    subtitle: L10nText(
+      'od Getsemanija do groba i uskrsnuća',
+      'from Gethsemane to the tomb and the Resurrection',
+    ),
+    body: L10nText(
+      '$_litanyOpeningHr'
+          'Isuse, vječna Mudrosti, smiluj nam se.\n'
+          'Isuse, prodan za trideset srebrnjaka, smiluj nam se.\n'
+          'Isuse, u molitvi prostrt na zemlji, smiluj nam se.\n'
+          'Isuse, od anđela ohrabren, smiluj nam se.\n'
+          'Isuse, u smrtnoj tjeskobi krvavim znojem obliven, smiluj nam se.\n'
+          'Isuse, od Jude poljupcem izdan, smiluj nam se.\n'
+          'Isuse, od vojnika svezan, smiluj nam se.\n'
+          'Isuse, od svojih učenika napušten, smiluj nam se.\n'
+          'Isuse, pred Anu i Kajfu izveden, smiluj nam se.\n'
+          'Isuse, od sluge po licu udaren, smiluj nam se.\n'
+          'Isuse, lažnim svjedočanstvom optužen, smiluj nam se.\n'
+          'Isuse, popljuvan i ismijan, smiluj nam se.\n'
+          'Isuse, od Petra triput zanijekan, smiluj nam se.\n'
+          '\n'
+          'Isuse, Pilatu predan, smiluj nam se.\n'
+          'Isuse, od Heroda prezren, smiluj nam se.\n'
+          'Isuse, za Barabu zamijenjen, smiluj nam se.\n'
+          'Isuse, bičevima izranjen, smiluj nam se.\n'
+          'Isuse, satrt zbog naših grijeha, smiluj nam se.\n'
+          'Isuse, grimizom zaogrnut, smiluj nam se.\n'
+          'Isuse, trnjem okrunjen, smiluj nam se.\n'
+          'Isuse, na sramotnu smrt osuđen, smiluj nam se.\n'
+          'Isuse, teškim križem opterećen, smiluj nam se.\n'
+          'Isuse, kao janje na klanje vođen, smiluj nam se.\n'
+          'Isuse, svojih haljina lišen, smiluj nam se.\n'
+          'Isuse, čavlima na križ pribijen, smiluj nam se.\n'
+          '\n'
+          'Isuse, koji si molio za svoje mučitelje, smiluj nam se.\n'
+          'Isuse, koji si pokajanom razbojniku obećao raj, smiluj nam se.\n'
+          'Isuse, koji si Ivana predao svojoj Majci za sina, smiluj nam se.\n'
+          'Isuse, koji si u žeđi octom napojen, smiluj nam se.\n'
+          'Isuse, koji si svoj duh predao u ruke Očeve, smiluj nam se.\n'
+          'Isuse, poslušan do smrti na križu, smiluj nam se.\n'
+          'Isuse, kopljem proboden, smiluj nam se.\n'
+          'Isuse, s križa skinut, smiluj nam se.\n'
+          'Isuse, u grob položen, smiluj nam se.\n'
+          'Isuse, slavno od mrtvih uskrsli, smiluj nam se.\n'
+          'Isuse, naš zagovorniče kod Oca, smiluj nam se.\n'
+          'Isuse, koji ćeš doći suditi žive i mrtve, smiluj nam se.\n'
+          '\n'
+          'Od svakoga zla, oslobodi nas, Isuse.\n'
+          'Od svakoga grijeha, oslobodi nas, Isuse.\n'
+          'Od srdžbe, mržnje i svake zle volje, oslobodi nas, Isuse.\n'
+          'Od rata, gladi i bolesti, oslobodi nas, Isuse.\n'
+          'Od vječne smrti, oslobodi nas, Isuse.\n'
+          'Po svojem bičevanju i trnovoj kruni, oslobodi nas, Isuse.\n'
+          'Po svojoj žeđi, suzama i golotinji, oslobodi nas, Isuse.\n'
+          'Po svojoj dragocjenoj smrti i križu, oslobodi nas, Isuse.\n'
+          'Po svojem slavnom uskrsnuću, oslobodi nas, Isuse.\n'
+          '\n'
+          '$_lambOfGodHr'
+          'Klanjamo ti se, Kriste, i blagoslivljamo te,\n'
+          'jer si po svetom križu svojem otkupio svijet.\n'
+          '\n'
+          'Pomolimo se. Gospodine Isuse Kriste, radi otkupljenja svijeta htio '
+          'si biti izdan, svezan, bičevan, trnjem okrunjen i na križ pribijen. '
+          'Po svojim svetim mukama, po križu i smrti svojoj izbavi nas od '
+          'vječne propasti i dovedi nas kamo si doveo raskajanoga razbojnika. '
+          'Koji živiš i kraljuješ u vijeke vjekova. Amen.',
+      '$_litanyOpeningEn'
+          'Jesus, eternal Wisdom, have mercy on us.\n'
+          'Jesus, sold for thirty pieces of silver, have mercy on us.\n'
+          'Jesus, prostrate on the ground in prayer, have mercy on us.\n'
+          'Jesus, strengthened by an angel, have mercy on us.\n'
+          'Jesus, bathed in a sweat of blood in your agony, have mercy on us.\n'
+          'Jesus, betrayed by Judas with a kiss, have mercy on us.\n'
+          'Jesus, bound by the soldiers, have mercy on us.\n'
+          'Jesus, forsaken by your disciples, have mercy on us.\n'
+          'Jesus, brought before Annas and Caiaphas, have mercy on us.\n'
+          'Jesus, struck in the face by a servant, have mercy on us.\n'
+          'Jesus, accused by false witnesses, have mercy on us.\n'
+          'Jesus, spat upon and mocked, have mercy on us.\n'
+          'Jesus, three times denied by Peter, have mercy on us.\n'
+          '\n'
+          'Jesus, handed over to Pilate, have mercy on us.\n'
+          'Jesus, despised by Herod, have mercy on us.\n'
+          'Jesus, rejected for Barabbas, have mercy on us.\n'
+          'Jesus, torn by scourges, have mercy on us.\n'
+          'Jesus, crushed for our sins, have mercy on us.\n'
+          'Jesus, robed in purple, have mercy on us.\n'
+          'Jesus, crowned with thorns, have mercy on us.\n'
+          'Jesus, condemned to a shameful death, have mercy on us.\n'
+          'Jesus, burdened with the heavy Cross, have mercy on us.\n'
+          'Jesus, led like a lamb to the slaughter, have mercy on us.\n'
+          'Jesus, stripped of your garments, have mercy on us.\n'
+          'Jesus, fastened with nails to the Cross, have mercy on us.\n'
+          '\n'
+          'Jesus, who prayed for your executioners, have mercy on us.\n'
+          'Jesus, who promised paradise to the repentant thief, have mercy on '
+          'us.\n'
+          'Jesus, who gave John to your Mother as her son, have mercy on us.\n'
+          'Jesus, given vinegar in your thirst, have mercy on us.\n'
+          'Jesus, who commended your spirit into the Father’s hands, have '
+          'mercy on us.\n'
+          'Jesus, obedient even to death on the Cross, have mercy on us.\n'
+          'Jesus, pierced with a lance, have mercy on us.\n'
+          'Jesus, taken down from the Cross, have mercy on us.\n'
+          'Jesus, laid in the tomb, have mercy on us.\n'
+          'Jesus, gloriously risen from the dead, have mercy on us.\n'
+          'Jesus, our advocate with the Father, have mercy on us.\n'
+          'Jesus, who will come to judge the living and the dead, have mercy '
+          'on us.\n'
+          '\n'
+          'From all evil, deliver us, Jesus.\n'
+          'From all sin, deliver us, Jesus.\n'
+          'From anger, hatred and all ill will, deliver us, Jesus.\n'
+          'From war, famine and disease, deliver us, Jesus.\n'
+          'From everlasting death, deliver us, Jesus.\n'
+          'Through your scourging and crown of thorns, deliver us, Jesus.\n'
+          'Through your thirst, tears and nakedness, deliver us, Jesus.\n'
+          'Through your precious death and Cross, deliver us, Jesus.\n'
+          'Through your glorious Resurrection, deliver us, Jesus.\n'
+          '\n'
+          '$_lambOfGodEn'
+          'We adore you, O Christ, and we bless you,\n'
+          'because by your holy Cross you have redeemed the world.\n'
+          '\n'
+          'Let us pray. Lord Jesus Christ, to redeem the world you willed to '
+          'be betrayed, bound, scourged, crowned with thorns and nailed to the '
+          'Cross. By your holy sufferings, by your Cross and death, deliver us '
+          'from eternal loss and bring us where you brought the repentant '
+          'thief. You live and reign for ever and ever. Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'litany_seven_sorrows',
+    title: L10nText(
+      'Litanije Gospi Žalosnoj',
+      'Litany of Our Lady of Sorrows',
+    ),
+    subtitle: L10nText(
+      'po predaji ih je sastavio papa Pio VII.',
+      'traditionally attributed to Pope Pius VII',
+    ),
+    body: L10nText(
+      '$_litanyOpeningHr'
+          'Sveta Marijo, Majko Božja, moli za nas.\n'
+          'Sveta Djevice nad djevicama, moli za nas.\n'
+          'Majko Raspetoga, moli za nas.\n'
+          'Majko bolna, moli za nas.\n'
+          'Majko uplakana, moli za nas.\n'
+          'Majko ucviljena, moli za nas.\n'
+          'Majko ostavljena, moli za nas.\n'
+          'Majko tjeskobom okružena, moli za nas.\n'
+          'Majko tugom shrvana, moli za nas.\n'
+          'Majko mačem probodena, moli za nas.\n'
+          'Majko u srcu raspeta, moli za nas.\n'
+          'Majko Sina lišena, moli za nas.\n'
+          '\n'
+          'Izvore suza, moli za nas.\n'
+          'More gorčine, moli za nas.\n'
+          'Zrcalo strpljivosti, moli za nas.\n'
+          'Stijeno postojanosti, moli za nas.\n'
+          'Pomoćnice u nedoumici, moli za nas.\n'
+          'Radosti žalosnih, moli za nas.\n'
+          'Utočište napuštenih, moli za nas.\n'
+          'Štite potlačenih, moli za nas.\n'
+          'Utjeho bijednih, moli za nas.\n'
+          'Lijeku bolesnih, moli za nas.\n'
+          'Snago slabih, moli za nas.\n'
+          'Luko brodolomaca, moli za nas.\n'
+          'Smirenje oluja, moli za nas.\n'
+          'Družice tužnih, moli za nas.\n'
+          '\n'
+          'Stjegonošo mučenika, moli za nas.\n'
+          'Blago vjernika, moli za nas.\n'
+          'Svjetlo priznavalaca, moli za nas.\n'
+          'Biseru djevica, moli za nas.\n'
+          'Utjeho udovica, moli za nas.\n'
+          'Radosti svih svetih, moli za nas.\n'
+          'Kraljice svojih slugu, moli za nas.\n'
+          '\n'
+          '$_lambOfGodHr'
+          'Moli za nas, Djevice prežalosna,\n'
+          'da dostojni postanemo obećanja Kristovih.\n'
+          '\n'
+          'Pomolimo se. Bože, u tvojoj je muci, po Šimunovu proroštvu, mač '
+          'boli probo dušu slavne Djevice i Majke Marije. Daj da nama, koji se '
+          'spominjemo njezinih sedam žalosti, na spasenje bude plod tvoje '
+          'muke. Koji živiš i kraljuješ u vijeke vjekova. Amen.\n'
+          '\n'
+          'SEDAM ŽALOSTI\n'
+          '\n'
+          '1. Šimunovo proroštvo\n'
+          '2. Bijeg u Egipat\n'
+          '3. Isus izgubljen u hramu\n'
+          '4. Susret na križnom putu\n'
+          '5. Isusova smrt na križu\n'
+          '6. Isusovo tijelo u Majčinu krilu\n'
+          '7. Isusov ukop',
+      '$_litanyOpeningEn'
+          'Holy Mary, Mother of God, pray for us.\n'
+          'Holy Virgin of virgins, pray for us.\n'
+          'Mother of the Crucified, pray for us.\n'
+          'Sorrowful Mother, pray for us.\n'
+          'Weeping Mother, pray for us.\n'
+          'Afflicted Mother, pray for us.\n'
+          'Forsaken Mother, pray for us.\n'
+          'Mother surrounded by anguish, pray for us.\n'
+          'Mother overwhelmed by grief, pray for us.\n'
+          'Mother pierced by a sword, pray for us.\n'
+          'Mother crucified in your heart, pray for us.\n'
+          'Mother bereft of your Son, pray for us.\n'
+          '\n'
+          'Fount of tears, pray for us.\n'
+          'Sea of bitterness, pray for us.\n'
+          'Mirror of patience, pray for us.\n'
+          'Rock of constancy, pray for us.\n'
+          'Help in perplexity, pray for us.\n'
+          'Joy of the afflicted, pray for us.\n'
+          'Refuge of the abandoned, pray for us.\n'
+          'Shield of the oppressed, pray for us.\n'
+          'Solace of the wretched, pray for us.\n'
+          'Healing of the sick, pray for us.\n'
+          'Strength of the weak, pray for us.\n'
+          'Harbour of the shipwrecked, pray for us.\n'
+          'Calmer of storms, pray for us.\n'
+          'Companion of the sorrowful, pray for us.\n'
+          '\n'
+          'Standard-bearer of martyrs, pray for us.\n'
+          'Treasure of the faithful, pray for us.\n'
+          'Light of confessors, pray for us.\n'
+          'Pearl of virgins, pray for us.\n'
+          'Comfort of widows, pray for us.\n'
+          'Joy of all saints, pray for us.\n'
+          'Queen of your servants, pray for us.\n'
+          '\n'
+          '$_lambOfGodEn'
+          'Pray for us, most sorrowful Virgin,\n'
+          'that we may be made worthy of the promises of Christ.\n'
+          '\n'
+          'Let us pray. O God, in your Passion, as Simeon foretold, a sword of '
+          'sorrow pierced the soul of the glorious Virgin Mother Mary. Grant '
+          'that we who remember her seven sorrows may receive the saving fruit '
+          'of your Passion. You live and reign for ever and ever. Amen.\n'
+          '\n'
+          'THE SEVEN SORROWS\n'
+          '\n'
+          '1. The prophecy of Simeon\n'
+          '2. The flight into Egypt\n'
+          '3. Jesus lost in the Temple\n'
+          '4. The meeting on the way of the Cross\n'
+          '5. The death of Jesus on the Cross\n'
+          '6. The body of Jesus in his Mother’s arms\n'
+          '7. The burial of Jesus',
+    ),
+  ),
+  PrayerTextData(
+    id: 'litany_humility',
+    title: L10nText(
+      'Litanije poniznosti',
+      'Litany of Humility',
+    ),
+    subtitle: L10nText(
+      'molitva koja se pripisuje kard. Merry del Valu',
+      'a prayer attributed to Cardinal Merry del Val',
+    ),
+    body: L10nText(
+      'Isuse, blaga i ponizna srca, usliši me.\n'
+          '\n'
+          'Od želje da me cijene, oslobodi me, Isuse.\n'
+          'Od želje da me vole, oslobodi me, Isuse.\n'
+          'Od želje da me uzdižu, oslobodi me, Isuse.\n'
+          'Od želje da mi iskazuju čast, oslobodi me, Isuse.\n'
+          'Od želje da me hvale, oslobodi me, Isuse.\n'
+          'Od želje da budem ispred drugih, oslobodi me, Isuse.\n'
+          'Od želje da traže moj savjet, oslobodi me, Isuse.\n'
+          'Od želje da mi odobravaju, oslobodi me, Isuse.\n'
+          '\n'
+          'Od straha da ću biti ponižen, oslobodi me, Isuse.\n'
+          'Od straha da ću biti prezren, oslobodi me, Isuse.\n'
+          'Od straha od ukora, oslobodi me, Isuse.\n'
+          'Od straha od klevete, oslobodi me, Isuse.\n'
+          'Od straha da ću biti zaboravljen, oslobodi me, Isuse.\n'
+          'Od straha da ću biti ismijan, oslobodi me, Isuse.\n'
+          'Od straha da ću pretrpjeti nepravdu, oslobodi me, Isuse.\n'
+          'Od straha da će u mene sumnjati, oslobodi me, Isuse.\n'
+          '\n'
+          'Da druge vole više nego mene, Isuse, daj mi milost da to želim.\n'
+          'Da druge cijene više nego mene, Isuse, daj mi milost da to želim.\n'
+          'Da u očima svijeta drugi rastu, a ja se umanjujem, Isuse, daj mi '
+          'milost da to želim.\n'
+          'Da druge odaberu, a mene ostave po strani, Isuse, daj mi milost da '
+          'to želim.\n'
+          'Da druge hvale, a mene ne primijete, Isuse, daj mi milost da to '
+          'želim.\n'
+          'Da drugima u svemu dadu prednost, Isuse, daj mi milost da to želim.\n'
+          'Da drugi budu svetiji od mene, samo da ja budem svet koliko trebam, '
+          'Isuse, daj mi milost da to želim.\n'
+          '\n'
+          'Amen.',
+      'Jesus, meek and humble of heart, hear me.\n'
+          '\n'
+          'From the desire to be esteemed, deliver me, Jesus.\n'
+          'From the desire to be loved, deliver me, Jesus.\n'
+          'From the desire to be extolled, deliver me, Jesus.\n'
+          'From the desire to be honoured, deliver me, Jesus.\n'
+          'From the desire to be praised, deliver me, Jesus.\n'
+          'From the desire to be preferred to others, deliver me, Jesus.\n'
+          'From the desire to be consulted, deliver me, Jesus.\n'
+          'From the desire to be approved, deliver me, Jesus.\n'
+          '\n'
+          'From the fear of being humiliated, deliver me, Jesus.\n'
+          'From the fear of being despised, deliver me, Jesus.\n'
+          'From the fear of being rebuked, deliver me, Jesus.\n'
+          'From the fear of being slandered, deliver me, Jesus.\n'
+          'From the fear of being forgotten, deliver me, Jesus.\n'
+          'From the fear of being ridiculed, deliver me, Jesus.\n'
+          'From the fear of being wronged, deliver me, Jesus.\n'
+          'From the fear of being suspected, deliver me, Jesus.\n'
+          '\n'
+          'That others may be loved more than I, Jesus, grant me the grace to '
+          'desire it.\n'
+          'That others may be esteemed more than I, Jesus, grant me the grace '
+          'to desire it.\n'
+          'That in the eyes of the world others may increase and I decrease, '
+          'Jesus, grant me the grace to desire it.\n'
+          'That others may be chosen and I set aside, Jesus, grant me the '
+          'grace to desire it.\n'
+          'That others may be praised and I go unnoticed, Jesus, grant me the '
+          'grace to desire it.\n'
+          'That others may be preferred to me in everything, Jesus, grant me '
+          'the grace to desire it.\n'
+          'That others may become holier than I, provided I become as holy as '
+          'I should, Jesus, grant me the grace to desire it.\n'
+          '\n'
+          'Amen.',
+    ),
+  ),
+  PrayerTextData(
+    id: 'litany_love_of_god',
+    title: L10nText(
+      'Litanije ljubavi prema Bogu',
+      'Litany of the Love of God',
+    ),
+    subtitle: L10nText(
+      'pripisuju se papi Piju VI.',
+      'attributed to Pope Pius VI',
+    ),
+    body: L10nText(
+      '$_litanyOpeningHr'
+          'Ti koji si beskrajna Ljubav, ljubim te, Bože moj.\n'
+          'Ti koji si me prvi ljubio, ljubim te, Bože moj.\n'
+          'Ti koji mi zapovijedaš da te ljubim, ljubim te, Bože moj.\n'
+          'Svim srcem svojim, ljubim te, Bože moj.\n'
+          'Svom dušom svojom, ljubim te, Bože moj.\n'
+          'Svim umom svojim, ljubim te, Bože moj.\n'
+          'Svom snagom svojom, ljubim te, Bože moj.\n'
+          '\n'
+          'Više od svih dobara i časti, ljubim te, Bože moj.\n'
+          'Više od svih užitaka i radosti, ljubim te, Bože moj.\n'
+          'Više od sebe i svega što je moje, ljubim te, Bože moj.\n'
+          'Više od svih rođaka i prijatelja, ljubim te, Bože moj.\n'
+          'Više od svih ljudi i anđela, ljubim te, Bože moj.\n'
+          'Više od svega stvorenoga na nebu i na zemlji, ljubim te, Bože moj.\n'
+          '\n'
+          'Samo radi tebe samoga, ljubim te, Bože moj.\n'
+          'Jer si najveće Dobro, ljubim te, Bože moj.\n'
+          'Jer si beskrajno dostojan ljubavi, ljubim te, Bože moj.\n'
+          'Jer si beskrajno savršen, ljubim te, Bože moj.\n'
+          'Kad mi i ne bi obećao raj, ljubim te, Bože moj.\n'
+          'Kad mi i ne bi zaprijetio paklom, ljubim te, Bože moj.\n'
+          'Kad me i kušaš oskudicom i nesrećom, ljubim te, Bože moj.\n'
+          '\n'
+          'U bogatstvu i u siromaštvu, ljubim te, Bože moj.\n'
+          'U sreći i u nesreći, ljubim te, Bože moj.\n'
+          'U zdravlju i u bolesti, ljubim te, Bože moj.\n'
+          'U životu i u smrti, ljubim te, Bože moj.\n'
+          'U vremenu i u vječnosti, ljubim te, Bože moj.\n'
+          'Zajedno s ljubavlju svih svetih i anđela, ljubim te, Bože moj.\n'
+          'Zajedno s ljubavlju Blažene Djevice Marije, ljubim te, Bože moj.\n'
+          'Zajedno s beskrajnom ljubavlju kojom ti sebe vječno ljubiš, ljubim '
+          'te, Bože moj.\n'
+          '\n'
+          'Pomolimo se. Bože, ti si onima koji te ljube pripravio neizreciva '
+          'dobra. Ulij u naša srca takvu ljubav prema sebi da te ljubimo u '
+          'svemu i iznad svega te postignemo tvoja obećanja, koja nadilaze '
+          'svaku želju. Po Kristu Gospodinu našemu. Amen.',
+      '$_litanyOpeningEn'
+          'You who are infinite Love, I love you, my God.\n'
+          'You who loved me first, I love you, my God.\n'
+          'You who command me to love you, I love you, my God.\n'
+          'With all my heart, I love you, my God.\n'
+          'With all my soul, I love you, my God.\n'
+          'With all my mind, I love you, my God.\n'
+          'With all my strength, I love you, my God.\n'
+          '\n'
+          'Above all possessions and honours, I love you, my God.\n'
+          'Above all pleasures and joys, I love you, my God.\n'
+          'More than myself and all that is mine, I love you, my God.\n'
+          'More than all my relatives and friends, I love you, my God.\n'
+          'More than all people and angels, I love you, my God.\n'
+          'Above all created things in heaven and on earth, I love you, my God.\n'
+          '\n'
+          'Only for your own sake, I love you, my God.\n'
+          'Because you are the highest Good, I love you, my God.\n'
+          'Because you are infinitely worthy of love, I love you, my God.\n'
+          'Because you are infinitely perfect, I love you, my God.\n'
+          'Even had you not promised me heaven, I love you, my God.\n'
+          'Even had you not warned me of hell, I love you, my God.\n'
+          'Even when you try me with want and misfortune, I love you, my God.\n'
+          '\n'
+          'In wealth and in poverty, I love you, my God.\n'
+          'In prosperity and in adversity, I love you, my God.\n'
+          'In health and in sickness, I love you, my God.\n'
+          'In life and in death, I love you, my God.\n'
+          'In time and in eternity, I love you, my God.\n'
+          'In union with the love of all the saints and angels, I love you, my '
+          'God.\n'
+          'In union with the love of the Blessed Virgin Mary, I love you, my '
+          'God.\n'
+          'In union with the infinite love with which you love yourself '
+          'eternally, I love you, my God.\n'
+          '\n'
+          'Let us pray. O God, you have prepared for those who love you good '
+          'things beyond all telling. Pour into our hearts such love for you '
+          'that, loving you in all things and above all things, we may obtain '
+          'your promises, which surpass every desire. Through Christ our Lord. '
+          'Amen.',
     ),
   ),
 ];

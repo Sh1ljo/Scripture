@@ -1884,4 +1884,1319 @@ const _additionalNovenas = <NovenaData>[
       ),
     ],
   ),
+  NovenaData(
+    id: 'christmas',
+    title: L10nText(
+      'Božićna devetnica',
+      'Christmas Novena',
+    ),
+    subtitle: L10nText(
+      'od 16. do 24. prosinca, s velikim „O” antifonama',
+      'from 16 to 24 December, with the great “O” antiphons',
+    ),
+    description: L10nText(
+      'Devet dana priprave za Božić. Od 17. do 23. prosinca moli se jedna '
+          'od drevnih velikih antifona kojima Crkva zaziva Krista na '
+          'večernjoj. Počni 16. prosinca da devetnicu završiš na Badnji dan.',
+      'Nine days of preparation for Christmas. From 17 to 23 December we '
+          'pray one of the ancient great antiphons with which the Church calls '
+          'upon Christ at Vespers. Begin on 16 December to finish on Christmas '
+          'Eve.',
+    ),
+    opening: L10nText(
+      'Dođi, Gospodine Isuse. Pripravi moje srce kao što se pripravlja dom '
+          'za dragoga gosta. Povjeravam ti svoju nakanu (navedi je u tišini).',
+      'Come, Lord Jesus. Prepare my heart as a home is prepared for a '
+          'beloved guest. I entrust my intention to you (name it in silence).',
+    ),
+    closing: L10nText(
+      'Oče naš. Zdravo Marijo. Slava Ocu.\n'
+          '\n'
+          'Marijo, koja si pod srcem nosila Spasitelja, i Josipe, koji si mu '
+          'tražio krov, pratite nas do Betlehema. Dođi, Gospodine, i ne kasni. '
+          'Amen.',
+      'Our Father. Hail Mary. Glory Be.\n'
+          '\n'
+          'Mary, who carried the Saviour beneath your heart, and Joseph, who '
+          'sought a roof for him, go with us to Bethlehem. Come, Lord, and do '
+          'not delay. Amen.',
+    ),
+    days: [
+      NovenaDayData(
+        theme: L10nText(
+          'Pripravite put',
+          'Prepare the way',
+        ),
+        body: L10nText(
+          'Gospodine, glas u pustinji poziva nas da ti poravnamo put. '
+              'Pokaži mi što je u meni krivudavo i neravno. Daj mi ovih dana '
+              'vremena za iskrenu ispovijed, pomirenje i tišinu.',
+          'Lord, a voice in the wilderness calls us to make your path '
+              'straight. Show me what is crooked and rough in me. In these '
+              'days give me time for an honest confession, for reconciliation '
+              'and for silence.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'O Mudrosti',
+          'O Wisdom',
+        ),
+        body: L10nText(
+          'O Mudrosti, koja si izišla iz usta Svevišnjega, od kraja do '
+              'kraja dosežeš i sve snažno i blago uređuješ: dođi i nauči nas '
+              'putu razboritosti!\n'
+              '\n'
+              'Isuse, Mudrosti Božja, vodi moje odluke. Nauči me razlikovati '
+              'važno od hitnoga i dobro od onoga što samo blista.',
+          'O Wisdom, who came forth from the mouth of the Most High, '
+              'reaching from end to end and ordering all things with strength '
+              'and gentleness: come and teach us the way of prudence!\n'
+              '\n'
+              'Jesus, Wisdom of God, guide my decisions. Teach me to tell what '
+              'matters from what is merely urgent, and what is good from what '
+              'only glitters.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'O Adonai',
+          'O Adonai',
+        ),
+        body: L10nText(
+          'O Adonai, Vođo doma Izraelova, koji si se Mojsiju ukazao u '
+              'plamenu gorućega grma i na Sinaju mu dao Zakon: dođi i otkupi '
+              'nas ispruženom rukom!\n'
+              '\n'
+              'Isuse, Gospodaru, približi mi se i u mojim pustinjama. Daj da '
+              'tvoje zapovijedi ne primam kao teret, nego kao put u slobodu.',
+          'O Adonai, Leader of the house of Israel, who appeared to Moses '
+              'in the flame of the burning bush and gave him the Law on Sinai: '
+              'come and redeem us with outstretched arm!\n'
+              '\n'
+              'Jesus, Lord, draw near to me in my deserts too. Let me receive '
+              'your commandments not as a burden but as a way to freedom.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'O Korijene Jišajev',
+          'O Root of Jesse',
+        ),
+        body: L10nText(
+          'O Korijene Jišajev, koji stojiš kao znak narodima, pred kojim '
+              'će kraljevi zašutjeti i kojega će puci zazivati: dođi i '
+              'oslobodi nas, nemoj više kasniti!\n'
+              '\n'
+              'Isuse, iz panja koji se činio mrtvim iznikla je mladica. '
+              'Probudi nadu ondje gdje sam je već pokopao.',
+          'O Root of Jesse, who stand as a sign for the peoples, before '
+              'whom kings will fall silent and on whom the nations will call: '
+              'come and deliver us, delay no longer!\n'
+              '\n'
+              'Jesus, from a stump that seemed dead a shoot sprang up. Awaken '
+              'hope where I have already buried it.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'O Ključu Davidov',
+          'O Key of David',
+        ),
+        body: L10nText(
+          'O Ključu Davidov i žezlo doma Izraelova, što otvoriš, nitko ne '
+              'zatvara, a što zatvoriš, nitko ne otvara: dođi i izvedi iz '
+              'tamnice sužnja koji sjedi u tmini i sjeni smrtnoj!\n'
+              '\n'
+              'Isuse, otvori vrata koja iznutra držim zaključanima. Oslobodi '
+              'sve koji su zarobljeni ovisnošću, strahom ili krivnjom.',
+          'O Key of David and Sceptre of the house of Israel, who open and '
+              'no one closes, who close and no one opens: come and lead from '
+              'prison the captive who sits in darkness and the shadow of death!\n'
+              '\n'
+              'Jesus, open the doors I keep locked from within. Set free all '
+              'who are held captive by addiction, fear or guilt.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'O Istoče',
+          'O Rising Dawn',
+        ),
+        body: L10nText(
+          'O Istoče, sjaju vječnoga svjetla i Sunce pravde: dođi i obasjaj '
+              'one koji sjede u tmini i sjeni smrtnoj!\n'
+              '\n'
+              'Isuse, dolaziš kad su noći najdulje. Budi svjetlo onima kojima '
+              'su blagdani teški: ožalošćenima, bolesnima i osamljenima.',
+          'O Rising Dawn, splendour of eternal light and Sun of justice: '
+              'come and shine on those who sit in darkness and the shadow of '
+              'death!\n'
+              '\n'
+              'Jesus, you come when the nights are longest. Be light to those '
+              'for whom the holidays are hard: the grieving, the sick and the '
+              'lonely.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'O Kralju naroda',
+          'O King of the Nations',
+        ),
+        body: L10nText(
+          'O Kralju naroda, kojega svi žele, Kamene ugaoni, koji od dvoga '
+              'činiš jedno: dođi i spasi čovjeka, kojega si od praha načinio!\n'
+              '\n'
+              'Isuse, spoji što je među nama razdvojeno. Daj mir narodima u '
+              'ratu i obiteljima u svađi, a meni pokaži prvi korak prema '
+              'pomirenju.',
+          'O King of the nations, whom all desire, Cornerstone who make '
+              'the two one: come and save the human creature you formed from '
+              'dust!\n'
+              '\n'
+              'Jesus, join what is divided among us. Give peace to nations at '
+              'war and to families in conflict, and show me the first step '
+              'towards reconciliation.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'O Emanuele',
+          'O Emmanuel',
+        ),
+        body: L10nText(
+          'O Emanuele, Kralju i Zakonodavče naš, iščekivanje naroda i '
+              'njihov Spasitelju: dođi i spasi nas, Gospodine, Bože naš!\n'
+              '\n'
+              'Isuse, ti si Bog s nama. Ostani uza me u običnim danima i uz '
+              'sve koji misle da su sami.',
+          'O Emmanuel, our King and Lawgiver, the hope of the nations and '
+              'their Saviour: come and save us, Lord our God!\n'
+              '\n'
+              'Jesus, you are God with us. Stay with me in ordinary days, and '
+              'stay with all who think they are alone.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Badnja večer',
+          'Christmas Eve',
+        ),
+        body: L10nText(
+          'Isuse, noćas te nije bilo gdje primiti, a ti si ipak došao. '
+              'Siđi i u moju neurednu štalicu. Blagoslovi naš stol, sjeti se '
+              'onih kojih više nema za njim i učini nas darom jedne drugima.',
+          'Jesus, tonight there was no room to receive you, and still you '
+              'came. Come down into my untidy stable too. Bless our table, '
+              'remember those who are no longer at it, and make us a gift to '
+              'one another.',
+        ),
+      ),
+    ],
+  ),
+  NovenaData(
+    id: 'immaculate_conception',
+    title: L10nText(
+      'Devetnica Bezgrješnom Začeću',
+      'Novena to the Immaculate Conception',
+    ),
+    subtitle: L10nText(
+      'priprava za 8. prosinca, od 29. studenoga',
+      'preparing for 8 December, from 29 November',
+    ),
+    description: L10nText(
+      'Devet dana uz Mariju, milosti punu, koju je Bog po zaslugama '
+          'svojega Sina očuvao od istočnoga grijeha. Za blagdan 8. prosinca '
+          'počni 29. studenoga, a možeš je moliti i u svako drugo doba.',
+      'Nine days with Mary, full of grace, whom God preserved from '
+          'original sin through the merits of her Son. For the feast on 8 '
+          'December begin on 29 November, or pray it at any other time.',
+    ),
+    opening: L10nText(
+      'Bezgrješna Djevice Marijo, Bog te od prvoga trenutka ispunio svojom '
+          'milošću. Primi moju nakanu (navedi je u tišini) i prikaži je '
+          'svojemu Sinu.',
+      'Immaculate Virgin Mary, from the first moment God filled you with '
+          'his grace. Receive my intention (name it in silence) and present it '
+          'to your Son.',
+    ),
+    closing: L10nText(
+      'Oče naš. Zdravo Marijo. Slava Ocu.\n'
+          '\n'
+          'O Marijo, bez grijeha začeta, moli za nas koji se tebi utječemo. '
+          'Amen.',
+      'Our Father. Hail Mary. Glory Be.\n'
+          '\n'
+          'O Mary, conceived without sin, pray for us who have recourse to '
+          'you. Amen.',
+    ),
+    days: [
+      NovenaDayData(
+        theme: L10nText(
+          'Božji naum',
+          'God’s plan',
+        ),
+        body: L10nText(
+          'Marijo, Bog je mislio na tebe prije nego što si išta učinila. '
+              'Izmoli mi vjeru da ni moj život nije slučajan i da me Bog zove '
+              'po imenu.',
+          'Mary, God thought of you before you had done anything. Obtain '
+              'for me the faith that my life too is no accident and that God '
+              'calls me by name.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Milosti puna',
+          'Full of grace',
+        ),
+        body: L10nText(
+          'Marijo, anđeo te pozdravio kao milosti punu. Pomozi mi da '
+              'milost ne pokušavam zaslužiti, nego da je primim zahvalno i '
+              'podijelim dalje.',
+          'Mary, the angel greeted you as full of grace. Help me not to '
+              'try to earn grace, but to receive it gratefully and pass it on.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Nova Eva',
+          'The new Eve',
+        ),
+        body: L10nText(
+          'Marijo, ondje gdje je Eva posumnjala, ti si povjerovala. Kad me '
+              'napast uvjerava da mi Bog nešto uskraćuje, podsjeti me na '
+              'njegovu dobrotu.',
+          'Mary, where Eve doubted, you believed. When temptation '
+              'persuades me that God is withholding something from me, remind '
+              'me of his goodness.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Slobodno „da”',
+          'A free “yes”',
+        ),
+        body: L10nText(
+          'Marijo, tvoje „neka mi bude” izgovoreno je u slobodi. Izmoli mi '
+              'hrabrosti da Bogu odgovorim i onda kad ne vidim cijeli put.',
+          'Mary, your “let it be done to me” was spoken in freedom. Obtain '
+              'for me the courage to answer God even when I cannot see the '
+              'whole road.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Čisto srce',
+          'A pure heart',
+        ),
+        body: L10nText(
+          'Marijo, tvoje je srce bilo cijelo Božje. Moli da se moje '
+              'oslobodi dvoličnosti, zavisti i pogleda koji druge pretvara u '
+              'predmet.',
+          'Mary, your heart belonged wholly to God. Pray that mine may be '
+              'freed from duplicity, from envy and from the gaze that turns '
+              'others into objects.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'U borbi protiv zla',
+          'In the struggle against evil',
+        ),
+        body: L10nText(
+          'Marijo, tvoj Sin slama moć zla. Budi uza me u kušnji koja se '
+              'stalno vraća i vodi me sakramentu pomirenja bez odgađanja.',
+          'Mary, your Son breaks the power of evil. Be with me in the '
+              'temptation that keeps returning and lead me to the sacrament of '
+              'reconciliation without delay.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Majka Crkve',
+          'Mother of the Church',
+        ),
+        body: L10nText(
+          'Marijo, pod križem si nam postala majkom. Moli za Crkvu da bude '
+              'sveta, ponizna i bliska ranjenima, a za njezine pastire da budu '
+              'vjerni.',
+          'Mary, beneath the Cross you became our mother. Pray that the '
+              'Church may be holy, humble and close to the wounded, and that '
+              'her pastors may be faithful.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Utočište grješnika',
+          'Refuge of sinners',
+        ),
+        body: L10nText(
+          'Marijo, ti si bez grijeha, a grješnika se ne gnušaš. Prati one '
+              'koji misle da za njih više nema povratka i dovedi ih svojemu '
+              'Sinu.',
+          'Mary, you are without sin, yet you do not recoil from sinners. '
+              'Go with those who think there is no way back for them and bring '
+              'them to your Son.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Posveta Mariji',
+          'Entrustment to Mary',
+        ),
+        body: L10nText(
+          'Marijo, tebi povjeravam svoje misli, svoj rad, svoje najbliže i '
+              'čas svoje smrti. Vodi me Isusu i čuvaj u meni milost krštenja.',
+          'Mary, to you I entrust my thoughts, my work, those closest to '
+              'me and the hour of my death. Lead me to Jesus and guard in me '
+              'the grace of Baptism.',
+        ),
+      ),
+    ],
+  ),
+  NovenaData(
+    id: 'undoer_of_knots',
+    title: L10nText(
+      'Devetnica Mariji koja razvezuje čvorove',
+      'Novena to Mary, Undoer of Knots',
+    ),
+    subtitle: L10nText(
+      'za zamršene odnose i teške okolnosti',
+      'for tangled relationships and hard circumstances',
+    ),
+    description: L10nText(
+      'Pobožnost je povezana sa slikom iz crkve sv. Petra u Augsburgu, '
+          'nastalom oko 1700. godine. Misao je drevna: sv. Irenej piše da je '
+          'Marija svojom poslušnošću razvezala čvor Evine neposlušnosti. '
+          'Svakoga dana Mariji predaj jedan čvor.',
+      'This devotion is linked to a painting from about 1700 in the church '
+          'of St. Peter in Augsburg. The idea is ancient: St. Irenaeus writes '
+          'that Mary’s obedience untied the knot of Eve’s disobedience. Each '
+          'day give Mary one knot.',
+    ),
+    opening: L10nText(
+      'Marijo, koja razvezuješ čvorove, stavljam u tvoje ruke čvor koji ne '
+          'mogu sam razriješiti (imenuj ga). Pogledaj ga s ljubavlju i odnesi '
+          'svojemu Sinu.',
+      'Mary, Undoer of Knots, I place in your hands the knot I cannot '
+          'untie alone (name it). Look on it with love and carry it to your '
+          'Son.',
+    ),
+    closing: L10nText(
+      'Oče naš. Zdravo Marijo. Slava Ocu.\n'
+          '\n'
+          'Marijo, koja razvezuješ čvorove, moli za nas. Izmoli nam strpljenje '
+          'dok čekamo i pouzdanje da Bogu ništa nije nemoguće. Amen.',
+      'Our Father. Hail Mary. Glory Be.\n'
+          '\n'
+          'Mary, Undoer of Knots, pray for us. Obtain for us patience while we '
+          'wait and trust that nothing is impossible for God. Amen.',
+    ),
+    days: [
+      NovenaDayData(
+        theme: L10nText(
+          'Čvor u obitelji',
+          'The knot in the family',
+        ),
+        body: L10nText(
+          'Marijo, znaš koliko bole riječi izgovorene među najbližima. '
+              'Uzmi čvor naših starih zamjeranja i pokaži nam gdje počinje nit '
+              'razgovora.',
+          'Mary, you know how much words spoken among those closest to us '
+              'can hurt. Take the knot of our old resentments and show us '
+              'where the thread of conversation begins.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Čvor neopraštanja',
+          'The knot of unforgiveness',
+        ),
+        body: L10nText(
+          'Marijo, neka uvreda u meni i dalje steže. Isprosi mi želju da '
+              'oprostim i razboritost da pritom ne zatvaram oči pred nepravdom.',
+          'Mary, a certain hurt still tightens within me. Obtain for me '
+              'the desire to forgive, and the wisdom not to close my eyes to '
+              'injustice as I do so.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Čvor straha',
+          'The knot of fear',
+        ),
+        body: L10nText(
+          'Marijo, briga za sutra oduzima mi današnji dan. Razveži strah '
+              'koji me drži budnim i nauči me učiniti samo sljedeći korak.',
+          'Mary, worry about tomorrow robs me of today. Untie the fear '
+              'that keeps me awake and teach me to take only the next step.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Čvor grijeha i navike',
+          'The knot of sin and habit',
+        ),
+        body: L10nText(
+          'Marijo, ima navika koje sam sto puta obećao ostaviti. Vodi me '
+              'do iskrene ispovijedi i do ljudi koji mi mogu pomoći.',
+          'Mary, there are habits I have promised a hundred times to leave '
+              'behind. Lead me to an honest confession and to the people who '
+              'can help me.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Čvor bolesti',
+          'The knot of illness',
+        ),
+        body: L10nText(
+          'Marijo, stani uz sve koji čekaju nalaz, liječenje ili oporavak. '
+              'Olakšaj njihov teret i čuvaj ih od osjećaja da su drugima na '
+              'teret.',
+          'Mary, stand beside all who await a diagnosis, treatment or '
+              'recovery. Lighten their load and keep them from feeling that '
+              'they are a burden to others.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Čvor posla i oskudice',
+          'The knot of work and want',
+        ),
+        body: L10nText(
+          'Marijo, znala si što znači nemati krova. Pomozi onima bez posla '
+              'i onima koje pritišću dugovi. Pokaži im pošten izlaz i ljude '
+              'dobre volje.',
+          'Mary, you knew what it was to have no roof. Help those without '
+              'work and those weighed down by debt. Show them an honest way '
+              'out and people of good will.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Čvor osamljenosti',
+          'The knot of loneliness',
+        ),
+        body: L10nText(
+          'Marijo, vidiš tišinu u kojoj se nitko ne javlja. Razveži nit '
+              'koja me dijeli od drugih i nadahni me da se danas prvi javim '
+              'nekome.',
+          'Mary, you see the silence in which no one calls. Loosen the '
+              'thread that divides me from others and inspire me to be the '
+              'first to reach out to someone today.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Čvor sumnje',
+          'The knot of doubt',
+        ),
+        body: L10nText(
+          'Marijo, i ti si pitala: „Kako će to biti?” Primi moja pitanja i '
+              'moju suhoću u molitvi. Drži me uz svojega Sina dok ne razumijem.',
+          'Mary, you too asked, “How can this be?” Receive my questions '
+              'and my dryness in prayer. Keep me close to your Son while I do '
+              'not understand.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Ravna vrpca',
+          'The untied ribbon',
+        ),
+        body: L10nText(
+          'Marijo, hvala ti za svaki čvor koji je popustio i za onaj koji '
+              'još čeka. Daj da i ja drugima budem netko tko razvezuje, a ne '
+              'zapliće.',
+          'Mary, thank you for every knot that has loosened and for the '
+              'one that still waits. Let me too be someone who unties for '
+              'others and does not entangle.',
+        ),
+      ),
+    ],
+  ),
+  NovenaData(
+    id: 'st_michael_novena',
+    title: L10nText(
+      'Devetnica svetom Mihaelu Arkanđelu',
+      'Novena to Saint Michael the Archangel',
+    ),
+    subtitle: L10nText(
+      'za zaštitu i hrabrost, od 20. rujna',
+      'for protection and courage, from 20 September',
+    ),
+    description: L10nText(
+      'Ime Mihael znači „Tko je kao Bog?”. Ova devetnica moli za zaštitu u '
+          'kušnji i za vjernost Bogu. Za blagdan svetih arkanđela 29. rujna '
+          'počni 20. rujna.',
+      'The name Michael means “Who is like God?”. This novena asks for '
+          'protection in temptation and for faithfulness to God. For the feast '
+          'of the archangels on 29 September begin on 20 September.',
+    ),
+    opening: L10nText(
+      'Sveti Mihaele Arkanđele, vjerni slugo Svevišnjega, stani uza me dok '
+          'pred Boga iznosim svoju nakanu (navedi je u tišini).',
+      'Saint Michael the Archangel, faithful servant of the Most High, '
+          'stand beside me as I bring my intention before God (name it in '
+          'silence).',
+    ),
+    closing: L10nText(
+      'Oče naš. Zdravo Marijo. Slava Ocu.\n'
+          '\n'
+          'Sveti Mihaele Arkanđele, brani nas u borbi, da ne propadnemo na dan '
+          'suda. Sveti Gabrijele, sveti Rafaele i svi sveti anđeli, molite za '
+          'nas. Amen.',
+      'Our Father. Hail Mary. Glory Be.\n'
+          '\n'
+          'Saint Michael the Archangel, defend us in the struggle, that we may '
+          'not be lost on the day of judgement. Saint Gabriel, Saint Raphael '
+          'and all holy angels, pray for us. Amen.',
+    ),
+    days: [
+      NovenaDayData(
+        theme: L10nText(
+          'Tko je kao Bog?',
+          'Who is like God?',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, tvoje je ime odgovor na svaku oholost. Pomozi mi '
+              'prepoznati što sam stavio na Božje mjesto: novac, ugled ili '
+              'vlastitu volju.',
+          'Saint Michael, your name is the answer to all pride. Help me '
+              'recognise what I have put in God’s place: money, reputation or '
+              'my own will.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Poniznost',
+          'Humility',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, tvoja je snaga u služenju. Izmoli mi poniznost '
+              'koja prima ispravak i ne traži zahvalu za svako dobro djelo.',
+          'Saint Michael, your strength lies in service. Obtain for me the '
+              'humility that accepts correction and does not seek thanks for '
+              'every good deed.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'U kušnji',
+          'In temptation',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, stoj uza me kad napast dolazi pod lijepim '
+              'izgovorom. Pomozi mi reći „ne” na početku, dok je još lako.',
+          'Saint Michael, stand by me when temptation comes with a fine '
+              'excuse. Help me to say “no” at the start, while it is still '
+              'easy.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Istina',
+          'Truth',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, otac laži bježi pred svjetlom. Daj da govorim '
+              'istinu bez okrutnosti i da ne širim ono što nisam provjerio.',
+          'Saint Michael, the father of lies flees from the light. Let me '
+              'speak the truth without cruelty and not spread what I have not '
+              'verified.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Hrabrost',
+          'Courage',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, moli za one koji moraju braniti slabije. Kad '
+              'šutnja postane suučesništvo, daj mi hrabrosti da progovorim.',
+          'Saint Michael, pray for those who must defend the weak. When '
+              'silence becomes complicity, give me the courage to speak.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za Crkvu',
+          'For the Church',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, zaštitniče Crkve, čuvaj je od podjela i od zla u '
+              'njoj samoj. Budi uz kršćane koji trpe progon zbog vjere.',
+          'Saint Michael, protector of the Church, guard her from division '
+              'and from the evil within her. Be with Christians who are '
+              'persecuted for their faith.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za čuvare i spasitelje',
+          'For those who protect and rescue',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, prati policajce, vojnike, vatrogasce i spasioce. '
+              'Čuvaj im život, savjest i mir kad se vrate kući.',
+          'Saint Michael, go with police officers, soldiers, firefighters '
+              'and rescuers. Guard their lives, their conscience and their '
+              'peace when they come home.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za umiruće',
+          'For the dying',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, Crkva te od davnine moli da duše pratiš pred '
+              'Boga. Budi noćas uz one koji umiru, osobito uz one koji umiru '
+              'sami.',
+          'Saint Michael, from ancient times the Church has asked you to '
+              'accompany souls to God. Be tonight with those who are dying, '
+              'especially those who die alone.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'S anđelima pred Bogom',
+          'With the angels before God',
+        ),
+        body: L10nText(
+          'Sveti Mihaele, nauči me klanjati se. Neka se moj glas na svakoj '
+              'misi svjesno pridruži pjesmi anđela: Svet, svet, svet.',
+          'Saint Michael, teach me to adore. At every Mass may my voice '
+              'knowingly join the song of the angels: Holy, holy, holy.',
+        ),
+      ),
+    ],
+  ),
+  NovenaData(
+    id: 'our_lady_of_sorrows',
+    title: L10nText(
+      'Devetnica Gospi Žalosnoj',
+      'Novena to Our Lady of Sorrows',
+    ),
+    subtitle: L10nText(
+      'uz sedam Marijinih žalosti, od 6. rujna',
+      'with the seven sorrows of Mary, from 6 September',
+    ),
+    description: L10nText(
+      'Sedam dana posvećeno je Marijinim žalostima, a posljednja dva '
+          'njezinoj nadi i blizini. Za spomendan 15. rujna počni 6. rujna.',
+      'Seven days are given to the sorrows of Mary and the last two to her '
+          'hope and closeness. For the memorial on 15 September begin on 6 '
+          'September.',
+    ),
+    opening: L10nText(
+      'Žalosna Majko, ti nisi pobjegla od boli onih koje ljubiš. Primi '
+          'moju nakanu (navedi je u tišini) i ostani uza me.',
+      'Sorrowful Mother, you did not flee from the pain of those you love. '
+          'Receive my intention (name it in silence) and stay with me.',
+    ),
+    closing: L10nText(
+      'Oče naš. Zdravo Marijo. Slava Ocu.\n'
+          '\n'
+          'Majko Žalosna, daj da rane tvojega Sina budu utisnute u moje srce i '
+          'da u njima nađem ozdravljenje. Amen.',
+      'Our Father. Hail Mary. Glory Be.\n'
+          '\n'
+          'Sorrowful Mother, let the wounds of your Son be impressed on my '
+          'heart, and let me find healing in them. Amen.',
+    ),
+    days: [
+      NovenaDayData(
+        theme: L10nText(
+          'Šimunovo proroštvo',
+          'The prophecy of Simeon',
+        ),
+        body: L10nText(
+          'Marijo, usred radosti čula si za mač koji će ti probosti dušu. '
+              'Budi uz one kojima je jedna vijest promijenila život.',
+          'Mary, in the midst of joy you heard of the sword that would '
+              'pierce your soul. Be with those whose lives have been changed '
+              'by a single piece of news.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Bijeg u Egipat',
+          'The flight into Egypt',
+        ),
+        body: L10nText(
+          'Marijo, noću si bježala da spasiš Dijete. Moli za prognanike i '
+              'izbjeglice, i otvori nam srce da u njima prepoznamo tebe.',
+          'Mary, you fled by night to save your Child. Pray for exiles and '
+              'refugees, and open our hearts to recognise you in them.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Isus izgubljen u hramu',
+          'Jesus lost in the Temple',
+        ),
+        body: L10nText(
+          'Marijo, tri si dana tjeskobno tražila Sina. Moli za roditelje '
+              'nestale i udaljene djece i za sve koji su izgubili osjećaj '
+              'Božje blizine.',
+          'Mary, for three days you searched anxiously for your Son. Pray '
+              'for parents of missing and estranged children, and for all who '
+              'have lost the sense of God’s nearness.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Susret na križnom putu',
+          'The meeting on the way of the Cross',
+        ),
+        body: L10nText(
+          'Marijo, nisi mogla skinuti križ sa Sina, ali si mu izišla '
+              'ususret. Nauči me ostati blizu i kad ništa ne mogu popraviti.',
+          'Mary, you could not lift the Cross from your Son, but you went '
+              'out to meet him. Teach me to stay close even when I can fix '
+              'nothing.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Pod križem',
+          'Beneath the Cross',
+        ),
+        body: L10nText(
+          'Marijo, stajala si pod križem. Kad me bol shrva, drži me na '
+              'nogama i podsjeti me da ni tada nisam napušten.',
+          'Mary, you stood beneath the Cross. When pain crushes me, keep '
+              'me on my feet and remind me that even then I am not abandoned.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Isus u Majčinu krilu',
+          'Jesus in his Mother’s arms',
+        ),
+        body: L10nText(
+          'Marijo, u naručju si držala mrtvoga Sina. Zagrli roditelje koji '
+              'su pokopali dijete i one koji tuguju za djetetom koje nisu '
+              'upoznali.',
+          'Mary, you held your dead Son in your arms. Embrace parents who '
+              'have buried a child and those who grieve for a child they never '
+              'met.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Isusov ukop',
+          'The burial of Jesus',
+        ),
+        body: L10nText(
+          'Marijo, vratila si se kući bez njega. Budi uz one koje boli '
+              'prazna stolica i tišina nakon sprovoda.',
+          'Mary, you went home without him. Be with those who ache at an '
+              'empty chair and at the silence after the funeral.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Subota čekanja',
+          'The Saturday of waiting',
+        ),
+        body: L10nText(
+          'Marijo, dok su drugi bili izgubljeni, ti si čuvala nadu. Čuvaj '
+              'i moju u danima između obećanja i ispunjenja.',
+          'Mary, while others were lost, you kept hope alive. Keep mine '
+              'too in the days between the promise and its fulfilment.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Utjeha koja se daje dalje',
+          'Comfort passed on',
+        ),
+        body: L10nText(
+          'Marijo, tvoja te bol učinila majkom svih nas. Neka i mene ono '
+              'što sam pretrpio učini blažim prema tuđoj rani.',
+          'Mary, your pain made you a mother to us all. May what I have '
+              'suffered make me gentler with the wounds of others.',
+        ),
+      ),
+    ],
+  ),
+  NovenaData(
+    id: 'st_leopold_mandic',
+    title: L10nText(
+      'Devetnica svetom Leopoldu Bogdanu Mandiću',
+      'Novena to Saint Leopold Bogdan Mandić',
+    ),
+    subtitle: L10nText(
+      'za dobru ispovijed i jedinstvo kršćana, od 3. svibnja',
+      'for a good confession and Christian unity, from 3 May',
+    ),
+    description: L10nText(
+      'Sv. Leopold rodio se 12. svibnja 1866. u Herceg Novom. Kao kapucin '
+          'je desetljećima ispovijedao u Padovi, gdje je umro 30. srpnja 1942. '
+          'Molio je i prikazivao život za jedinstvo kršćana. Za spomendan 12. '
+          'svibnja počni 3. svibnja.',
+      'St. Leopold was born on 12 May 1866 in Herceg Novi. As a Capuchin '
+          'he heard confessions for decades in Padua, where he died on 30 July '
+          '1942. He prayed and offered his life for Christian unity. For his '
+          'memorial on 12 May begin on 3 May.',
+    ),
+    opening: L10nText(
+      'Sveti Leopolde, strpljivi slugo Božjega milosrđa, u tvojoj su maloj '
+          'ispovjedaonici mnogi našli mir. Zagovaraj me u mojoj nakani (navedi '
+          'je u tišini).',
+      'Saint Leopold, patient servant of God’s mercy, in your small '
+          'confessional many found peace. Intercede for me in my intention '
+          '(name it in silence).',
+    ),
+    closing: L10nText(
+      'Oče naš. Zdravo Marijo. Slava Ocu.\n'
+          '\n'
+          'Sveti Leopolde Bogdane, moli za nas da se Božjem milosrđu vraćamo s '
+          'povjerenjem i da svi Kristovi učenici budu jedno. Amen.',
+      'Our Father. Hail Mary. Glory Be.\n'
+          '\n'
+          'Saint Leopold Bogdan, pray for us, that we may return to God’s '
+          'mercy with trust and that all Christ’s disciples may be one. Amen.',
+    ),
+    days: [
+      NovenaDayData(
+        theme: L10nText(
+          'Snaga u slabosti',
+          'Strength in weakness',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, bio si sitan, narušena zdravlja i s govornom '
+              'manom, a Bog je po tebi učinio velika djela. Pomozi mi '
+              'prihvatiti svoje granice bez gorčine.',
+          'Saint Leopold, you were small, in poor health and had a speech '
+              'impediment, yet God did great things through you. Help me '
+              'accept my limits without bitterness.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Milosrđe bez mjere',
+          'Mercy without measure',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, prigovarali su ti da si preblag prema '
+              'grješnicima. Izmoli mi povjerenje da je Bog veći od svega čega '
+              'se sramim.',
+          'Saint Leopold, you were reproached for being too gentle with '
+              'sinners. Obtain for me the trust that God is greater than '
+              'everything of which I am ashamed.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Iskrena ispovijed',
+          'An honest confession',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, pomozi mi pripraviti dobru ispovijed: bez '
+              'uljepšavanja, bez opravdavanja i bez straha.',
+          'Saint Leopold, help me prepare a good confession: without '
+              'embellishment, without excuses and without fear.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Skrivena vjernost',
+          'Hidden faithfulness',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, svoje si dane proveo u tijesnoj sobici '
+              'slušajući druge. Nauči me vjernosti u poslu koji nitko ne vidi.',
+          'Saint Leopold, you spent your days in a cramped little room '
+              'listening to others. Teach me faithfulness in work that no one '
+              'sees.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Dar slušanja',
+          'The gift of listening',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, svatko je pred tobom imao vremena. Daj da danas '
+              'nekoga saslušam do kraja, bez žurbe i bez pogleda na zaslon.',
+          'Saint Leopold, everyone had time in your presence. Let me '
+              'listen to someone to the end today, without hurry and without '
+              'glancing at a screen.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Jedinstvo kršćana',
+          'Christian unity',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, čeznuo si za jedinstvom Istoka i Zapada. Moli '
+              'da kršćani jedni u drugima najprije vide braću i sestre.',
+          'Saint Leopold, you longed for the unity of East and West. Pray '
+              'that Christians may see in one another first of all brothers '
+              'and sisters.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Kad se želje ne ispune',
+          'When wishes are not fulfilled',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, želio si poći u misije na Istok, a ostao si u '
+              'ispovjedaonici. Pomozi mi otkriti Božji poziv ondje gdje već '
+              'jesam.',
+          'Saint Leopold, you wished to go as a missionary to the East, '
+              'and you remained in the confessional. Help me discover God’s '
+              'call in the place where I already am.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za svećenike',
+          'For priests',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, moli za ispovjednike da budu blagi, mudri i '
+              'sveti. Podrži umorne svećenike i probudi nova zvanja.',
+          'Saint Leopold, pray for confessors, that they may be gentle, '
+              'wise and holy. Support weary priests and awaken new vocations.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Uz Gospu do kraja',
+          'With Our Lady to the end',
+        ),
+        body: L10nText(
+          'Sveti Leopolde, nježno si ljubio Blaženu Gospu. Moli da i ja '
+              'pod njezinom zaštitom živim i jednom mirno predam svoj život '
+              'Bogu.',
+          'Saint Leopold, you loved the Blessed Lady tenderly. Pray that I '
+              'too may live under her protection and one day peacefully give '
+              'my life back to God.',
+        ),
+      ),
+    ],
+  ),
+  NovenaData(
+    id: 'st_nikola_tavelic',
+    title: L10nText(
+      'Devetnica svetom Nikoli Taveliću',
+      'Novena to Saint Nikola Tavelić',
+    ),
+    subtitle: L10nText(
+      'prvom kanoniziranom hrvatskom svecu, od 5. studenoga',
+      'to the first canonised Croatian saint, from 5 November',
+    ),
+    description: L10nText(
+      'Franjevac Nikola Tavelić iz Šibenika djelovao je u Bosni, a zatim u '
+          'Svetoj Zemlji. S trojicom subraće podnio je mučeništvo u Jeruzalemu '
+          '14. studenoga 1391. Svetim ga je proglasio papa Pavao VI. 1970. '
+          'godine. Za blagdan 14. studenoga počni 5. studenoga.',
+      'Nikola Tavelić, a Franciscan from Šibenik, worked in Bosnia and '
+          'then in the Holy Land. With three fellow friars he was martyred in '
+          'Jerusalem on 14 November 1391. Pope Paul VI canonised him in 1970. '
+          'For his feast on 14 November begin on 5 November.',
+    ),
+    opening: L10nText(
+      'Sveti Nikola Taveliću, svjedoče Kristov, zagovaraj naš narod i moju '
+          'nakanu (navedi je u tišini).',
+      'Saint Nikola Tavelić, witness of Christ, intercede for our people '
+          'and for my intention (name it in silence).',
+    ),
+    closing: L10nText(
+      'Oče naš. Zdravo Marijo. Slava Ocu.\n'
+          '\n'
+          'Sveti Nikola Taveliću, moli za nas da vjeru čuvamo s ljubavlju, '
+          'svjedočimo bez mržnje i ustrajemo do kraja. Amen.',
+      'Our Father. Hail Mary. Glory Be.\n'
+          '\n'
+          'Saint Nikola Tavelić, pray for us, that we may keep the faith with '
+          'love, bear witness without hatred and persevere to the end. Amen.',
+    ),
+    days: [
+      NovenaDayData(
+        theme: L10nText(
+          'Vjera primljena u domu',
+          'Faith received at home',
+        ),
+        body: L10nText(
+          'Sveti Nikola, vjeru si primio u svojem šibenskom kraju. '
+              'Zahvaljujem za one koji su mene naučili moliti. Pomozi mi taj '
+              'dar predati dalje.',
+          'Saint Nikola, you received the faith in your native Šibenik. I '
+              'give thanks for those who taught me to pray. Help me hand on '
+              'that gift.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Odgovor na poziv',
+          'Answering the call',
+        ),
+        body: L10nText(
+          'Sveti Nikola, ostavio si sigurnost i pošao za Kristom putem sv. '
+              'Franje. Moli za mlade koji traže svoj poziv i boje se odlučiti.',
+          'Saint Nikola, you left security behind and followed Christ on '
+              'the path of St. Francis. Pray for young people who are seeking '
+              'their vocation and are afraid to decide.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Radost siromaštva',
+          'The joy of poverty',
+        ),
+        body: L10nText(
+          'Sveti Nikola, izabrao si živjeti s malo. Oslobodi me potrebe da '
+              'vrijednost mjerim onim što imam i nauči me dijeliti.',
+          'Saint Nikola, you chose to live with little. Free me from the '
+              'need to measure worth by what I own, and teach me to share.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Strpljivo poslanje',
+          'Patient mission',
+        ),
+        body: L10nText(
+          'Sveti Nikola, godinama si strpljivo radio u Bosni. Izmoli mi '
+              'ustrajnost kad se plod mojega truda ne vidi.',
+          'Saint Nikola, for years you worked patiently in Bosnia. Obtain '
+              'for me perseverance when the fruit of my effort cannot be seen.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Bratska zajednica',
+          'Fraternal communion',
+        ),
+        body: L10nText(
+          'Sveti Nikola, u Jeruzalemu nisi bio sam: s tobom su bili '
+              'Deodat, Petar i Stjepan. Hvala za prijatelje s kojima dijelim '
+              'vjeru. Pošalji ih onima koji ih nemaju.',
+          'Saint Nikola, in Jerusalem you were not alone: Deodat, Peter '
+              'and Stephen were with you. Thank you for friends with whom I '
+              'share the faith. Send such friends to those who have none.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Mir u Svetoj Zemlji',
+          'Peace in the Holy Land',
+        ),
+        body: L10nText(
+          'Sveti Nikola, moli za Jeruzalem i za sve narode Svete Zemlje. '
+              'Neka utihne oružje i neka se zaštiti svaki nedužan život.',
+          'Saint Nikola, pray for Jerusalem and for all the peoples of the '
+              'Holy Land. May weapons fall silent and every innocent life be '
+              'protected.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Svjedočiti s poštovanjem',
+          'Bearing witness with respect',
+        ),
+        body: L10nText(
+          'Sveti Nikola, pomozi mi govoriti o Kristu jasno, ali bez '
+              'prijezira prema onima koji vjeruju drukčije. Neka moj život '
+              'potvrdi moje riječi.',
+          'Saint Nikola, help me speak of Christ clearly, yet without '
+              'contempt for those who believe differently. May my life confirm '
+              'my words.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Vjernost do kraja',
+          'Faithful to the end',
+        ),
+        body: L10nText(
+          'Sveti Nikola, nisi se odrekao Krista ni pred smrću. Budi uz '
+              'progonjene kršćane, a meni daj vjernost u malim odricanjima '
+              'svakoga dana.',
+          'Saint Nikola, you did not deny Christ even in the face of '
+              'death. Be with persecuted Christians, and give me faithfulness '
+              'in the small sacrifices of each day.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za hrvatski narod',
+          'For the Croatian people',
+        ),
+        body: L10nText(
+          'Sveti Nikola, moli za Hrvatsku i za Hrvate po svijetu. Čuvaj '
+              'naše obitelji, pomiri zavađene i izmoli nam poštenje, slogu i '
+              'živu vjeru.',
+          'Saint Nikola, pray for Croatia and for Croats throughout the '
+              'world. Guard our families, reconcile those at odds and obtain '
+              'for us honesty, harmony and a living faith.',
+        ),
+      ),
+    ],
+  ),
+  NovenaData(
+    id: 'st_anne',
+    title: L10nText(
+      'Devetnica svetoj Ani',
+      'Novena to Saint Anne',
+    ),
+    subtitle: L10nText(
+      'za obitelji, majke i bake, od 17. srpnja',
+      'for families, mothers and grandmothers, from 17 July',
+    ),
+    description: L10nText(
+      'Predaja Marijine roditelje naziva Ana i Joakim. Njima se utječu '
+          'obitelji, bračni parovi koji žele dijete, trudnice te bake i '
+          'djedovi. Za spomendan 26. srpnja počni 17. srpnja.',
+      'Tradition names Mary’s parents Anne and Joachim. Families turn to '
+          'them, as do couples hoping for a child, expectant mothers and '
+          'grandparents. For their memorial on 26 July begin on 17 July.',
+    ),
+    opening: L10nText(
+      'Sveta Ano, majko Blažene Djevice Marije, primi moju nakanu (navedi '
+          'je u tišini) i s Joakimom je preporuči svojemu Unuku Isusu.',
+      'Saint Anne, mother of the Blessed Virgin Mary, receive my intention '
+          '(name it in silence) and with Joachim commend it to your Grandson '
+          'Jesus.',
+    ),
+    closing: L10nText(
+      'Oče naš. Zdravo Marijo. Slava Ocu.\n'
+          '\n'
+          'Sveta Ano i sveti Joakime, molite za nas i za naše obitelji, da u '
+          'njima raste vjera i da nitko ne ostane zaboravljen. Amen.',
+      'Our Father. Hail Mary. Glory Be.\n'
+          '\n'
+          'Saint Anne and Saint Joachim, pray for us and for our families, '
+          'that faith may grow in them and no one be forgotten. Amen.',
+    ),
+    days: [
+      NovenaDayData(
+        theme: L10nText(
+          'Strpljivo čekanje',
+          'Patient waiting',
+        ),
+        body: L10nText(
+          'Sveta Ano, po predaji si dugo čekala dijete. Izmoli mi '
+              'strpljenje kad se Božji odgovor čini dalekim i čuvaj me od '
+              'ogorčenosti.',
+          'Saint Anne, according to tradition you waited long for a child. '
+              'Obtain for me patience when God’s answer seems far away, and '
+              'keep me from bitterness.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za one koji žele dijete',
+          'For those hoping for a child',
+        ),
+        body: L10nText(
+          'Sveta Ano, budi uz bračne parove koji čeznu za djetetom. '
+              'Sačuvaj njihovu ljubav i pokaži im put na kojem će njihov život '
+              'biti plodan.',
+          'Saint Anne, be with couples who long for a child. Guard their '
+              'love and show them the path on which their life will bear fruit.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za trudnice',
+          'For expectant mothers',
+        ),
+        body: L10nText(
+          'Sveta Ano, prati trudnice i djecu koju nose. Umiri njihove '
+              'strahove i daj im ljude koji će im stvarno pomoći.',
+          'Saint Anne, go with expectant mothers and the children they '
+              'carry. Calm their fears and give them people who will truly '
+              'help.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Bračna ljubav',
+          'Married love',
+        ),
+        body: L10nText(
+          'Sveta Ano, s Joakimom si dijelila radost i kušnju. Moli za '
+              'supružnike da se svakoga dana ponovno biraju i na vrijeme '
+              'zatraže pomoć.',
+          'Saint Anne, with Joachim you shared joy and trial. Pray for '
+              'spouses, that they may choose each other anew each day and seek '
+              'help in time.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Odgoj u vjeri',
+          'Raising children in faith',
+        ),
+        body: L10nText(
+          'Sveta Ano, u tvojem je domu rasla Marija. Pomozi roditeljima da '
+              'djecu vjeri uče više primjerom nego prisilom.',
+          'Saint Anne, Mary grew up in your home. Help parents to teach '
+              'their children the faith more by example than by force.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za bake i djedove',
+          'For grandparents',
+        ),
+        body: L10nText(
+          'Sveta Ano, blagoslovi bake i djedove. Nagradi njihovu tihu '
+              'molitvu, olakšaj im starost i podsjeti nas da ih nazovemo i '
+              'posjetimo.',
+          'Saint Anne, bless grandparents. Reward their quiet prayer, ease '
+              'their old age and remind us to call and visit them.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Za djecu koja su se udaljila',
+          'For children who have drifted away',
+        ),
+        body: L10nText(
+          'Sveta Ano, povjeravam ti one koji su se udaljili od obitelji '
+              'ili od vjere. Čuvaj ih na njihovim putovima i drži nam vrata '
+              'otvorenima.',
+          'Saint Anne, I entrust to you those who have drifted from family '
+              'or from faith. Guard them on their ways and keep our doors open.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Svakodnevni posao',
+          'Everyday work',
+        ),
+        body: L10nText(
+          'Sveta Ano, tvoja je svetost rasla u običnim danima. Pomozi mi '
+              'da kuhanje, čišćenje, rad i brigu za druge pretvorim u molitvu.',
+          'Saint Anne, your holiness grew in ordinary days. Help me turn '
+              'cooking, cleaning, work and care for others into prayer.',
+        ),
+      ),
+      NovenaDayData(
+        theme: L10nText(
+          'Zahvala za pretke',
+          'Thanksgiving for our ancestors',
+        ),
+        body: L10nText(
+          'Sveta Ano, hvala Bogu za sve koji su živjeli i molili prije '
+              'mene. Neka pokojni iz moje obitelji počivaju u miru, a ja budem '
+              'blagoslov onima koji dolaze.',
+          'Saint Anne, thanks be to God for all who lived and prayed '
+              'before me. May the departed of my family rest in peace, and may '
+              'I be a blessing to those who come after.',
+        ),
+      ),
+    ],
+  ),
 ];

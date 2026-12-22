@@ -1,19 +1,6 @@
 # scripture
 
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The Flutter app. How to install and build it: [README.md](../README.md).
 
 ## Izvori za nove molitve, devetnice i litanije
 
@@ -31,3 +18,9 @@ molitve nadahnute sljedećim izvorima.
 - Devetnica sv. Franji Ksaverskom. [Isusovački institut](https://jesuitinstitute.uk/Pages/Xavier.htm), [Jesuits in Britain](https://www.jesuit.org.uk/events/novena-of-grace)
 - Pompejska devetnica Gospi od Svete Krunice (54 dana) i devetnice za duše u čistilištu, sv. Padre Piju, Djetetu Isusu, Gospi od Zdravlja i Velikoj Gospi. [Devetnica Gospi od Svete Krunice (PDF)](https://www.kofpb.org/wp-content/uploads/2021/08/Devetnica-Gospi-od-Svete-Krunice.pdf), [Bitno.net](https://www.bitno.net/vjera/devetnice/), [Bog je tu](https://bogjetu.com/category/duhovnost/litanije/)
 - Litanije Predragocjenoj Krvi, Presvetom Imenu Isusovu i Svim Svetima te litanije ugrađene u devetnice (sv. Josip, sv. Antun, sv. Juda Tadej, Dijete Isus, Gospa od Zdravlja, Velika Gospa). [EWTN javne litanije](https://www.ewtn.com/catholicism/devotions/public-litanies-81), [EWTN privatne litanije](https://www.ewtn.com/catholicism/devotions/private-litanies-82)
+- Magnificat, Benedictus, Nunc dimittis, Te Deum, Veni Creator, Alma Redemptoris Mater, Ave Regina caelorum, Adoro te devote, molitva pred raspelom i druge tradicionalne molitve: vlastiti prijevodi drevnih izvornika, a ne službeni liturgijski tekstovi. [Thesaurus Precum Latinarum](https://www.preces-latinae.org/index.htm)
+- Križni put te molitve za obitelj i za bolesnika: izvorni tekstovi.
+- Litanije Presvetom Oltarskom Sakramentu, Muci Isusovoj i ljubavi prema Bogu, za privatnu pobožnost, mjestimice skraćene. [With God, F. X. Lasance, 1911.](https://en.wikisource.org/wiki/With_God/Litanies)
+- Litanije Duhu Svetomu, Gospi Žalosnoj i litanije poniznosti, za privatnu pobožnost, prve dvije mjestimice skraćene. [Duh Sveti](https://www.ewtn.com/catholicism/devotions/litany-of-the-holy-spirit-13403), [Gospa Žalosna](https://www.ewtn.com/catholicism/teachings/litany-to-our-lady-of-seven-sorrows-256), [poniznost](https://www.ewtn.com/catholicism/devotions/litany-of-humility-245)
+- Božićna devetnica, s velikim antifonama prevedenima s latinskoga. [A Manual of Prayers, 1889.](https://en.wikisource.org/wiki/O_Sapientia)
+- Devetnice Bezgrješnom Začeću, Mariji koja razvezuje čvorove, sv. Mihaelu, Gospi Žalosnoj, sv. Leopoldu Bogdanu Mandiću, sv. Nikoli Taveliću i sv. Ani: izvorne dnevne molitve. Životopisni podaci: [sv. Leopold](https://en.wikipedia.org/wiki/Leopold_Mandi%C4%87), [sv. Nikola Tavelić](https://en.wikipedia.org/wiki/Nicholas_Tavelic)
