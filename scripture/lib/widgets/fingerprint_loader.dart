@@ -20,7 +20,7 @@ class FingerprintLoader extends StatefulWidget {
   /// artwork's aspect ratio.
   final double height;
 
-  const FingerprintLoader({super.key, this.height = 220});
+  const FingerprintLoader({super.key, this.height = 188});
 
   @override
   State<FingerprintLoader> createState() => _FingerprintLoaderState();
@@ -37,6 +37,10 @@ class _Ridge {
 
 class _FingerprintLoaderState extends State<FingerprintLoader>
     with TickerProviderStateMixin {
+  /// The print is drawn wider than it was traced, to match the app icon. Keep
+  /// in step with WIDEN in `_generate_icons.py`.
+  static const _widen = 1.3;
+
   /// How long the whole outside-in drawing takes.
   static const _drawDuration = Duration(milliseconds: 2300);
 
@@ -92,7 +96,7 @@ class _FingerprintLoaderState extends State<FingerprintLoader>
       final path = Path();
       for (var i = 0; i < pts.length; i++) {
         final p = (pts[i] as List).cast<num>();
-        final x = p[0].toDouble();
+        final x = p[0].toDouble() * _widen;
         final y = p[1].toDouble();
         if (i == 0) {
           path.moveTo(x, y);
@@ -128,7 +132,7 @@ class _FingerprintLoaderState extends State<FingerprintLoader>
     final bounds = _bounds;
     // Fallback aspect of the artwork, so the layout does not jump while
     // the JSON is still loading.
-    final aspect = bounds == null ? 0.68 : bounds.width / bounds.height;
+    final aspect = bounds == null ? 0.88 : bounds.width / bounds.height;
     return RepaintBoundary(
       child: AnimatedBuilder(
         animation: Listenable.merge([_draw, _breath]),

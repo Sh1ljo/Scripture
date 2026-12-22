@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show setEquals;
 import '../theme/app_theme.dart';
 
-enum CompletionMotif { candle, beads, beadsEntrance, cross, book }
+enum CompletionMotif { candle, beads, beadsEntrance, cross, book, moon }
 
 class CompletionArt extends StatelessWidget {
   final CompletionMotif motif;
@@ -71,20 +71,9 @@ class _MotifPainter extends CustomPainter {
     canvas.scale(size.width / 132);
     switch (motif) {
       case CompletionMotif.candle:
-        canvas.drawRRect(
-            RRect.fromRectAndRadius(
-                const Rect.fromLTWH(-10, -3, 20, 40), const Radius.circular(2)),
-            pen());
-        canvas.drawLine(const Offset(0, -3), const Offset(0, -9), pen());
-        final light = phase(0, .74);
-        canvas.translate(0, -9);
-        canvas.scale(.30 + .70 * light, .12 + .88 * light);
-        final flame = Path()
-          ..moveTo(0, 0)
-          ..cubicTo(-13, -5, -4, -17, 3, -24)
-          ..cubicTo(1, -15, 13, -5, 0, 0)
-          ..close();
-        canvas.drawPath(flame, fill(ink.withValues(alpha: light)));
+        drawCandle(canvas);
+      case CompletionMotif.moon:
+        drawMoon(canvas);
       case CompletionMotif.beads:
       case CompletionMotif.beadsEntrance:
       case CompletionMotif.cross:
@@ -93,6 +82,85 @@ class _MotifPainter extends CustomPainter {
         drawBook(canvas);
     }
     canvas.restore();
+  }
+
+  /// Strokes [path] as far as [amount] of its length, as if drawn by hand.
+  void trace(Canvas canvas, Path path, double amount, Paint paint) {
+    if (amount <= 0) return;
+    for (final metric in path.computeMetrics()) {
+      canvas.drawPath(metric.extractPath(0, metric.length * amount), paint);
+    }
+  }
+
+  void drawCandle(Canvas canvas) {
+    final body = Path()
+      ..addRRect(RRect.fromRectAndRadius(
+          const Rect.fromLTWH(-10, -3, 20, 46), const Radius.circular(2)));
+    trace(canvas, body, phase(0, .4), pen());
+    trace(
+        canvas,
+        Path()
+          ..moveTo(-24, 43)
+          ..lineTo(24, 43),
+        phase(.1, .45),
+        pen());
+    trace(
+        canvas,
+        Path()
+          ..moveTo(0, -3)
+          ..lineTo(0, -9),
+        phase(.3, .45),
+        pen());
+    final light = phase(.38, .85);
+    if (light <= 0) return;
+    const heart = Offset(0, -21);
+    canvas.drawCircle(
+      heart,
+      30 * light,
+      Paint()
+        ..shader = RadialGradient(colors: [
+          ink.withValues(alpha: .16 * light),
+          ink.withValues(alpha: 0),
+        ]).createShader(Rect.fromCircle(center: heart, radius: 30)),
+    );
+    canvas.translate(0, -9);
+    // The flame leans a little to each side once, then stands still.
+    canvas.skew(.09 * math.sin(phase(.55, 1) * 2 * math.pi), 0);
+    canvas.scale(.3 + .7 * light, .12 + .88 * light);
+    final flame = Path()
+      ..moveTo(0, 0)
+      ..cubicTo(-13, -5, -4, -17, 3, -24)
+      ..cubicTo(1, -15, 13, -5, 0, 0)
+      ..close();
+    canvas.drawPath(flame, fill(ink.withValues(alpha: light)));
+  }
+
+  void drawMoon(Canvas canvas) {
+    final crescent = Path.combine(
+      PathOperation.difference,
+      Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: 25)),
+      Path()
+        ..addOval(Rect.fromCircle(center: const Offset(12, -9), radius: 22)),
+    );
+    canvas.drawPath(crescent, fill(ink.withValues(alpha: phase(.45, .85))));
+    trace(canvas, crescent, phase(0, .6), pen());
+
+    final ring = Path()
+      ..addArc(Rect.fromCircle(center: Offset.zero, radius: 42), -math.pi / 2,
+          2 * math.pi);
+    trace(canvas, ring, phase(.15, .8),
+        pen(.8)..color = ink.withValues(alpha: .35));
+
+    // One ripple closing in on the ring: the noise settling.
+    final ripple = phase(.5, 1);
+    if (ripple > 0 && ripple < 1) {
+      canvas.drawCircle(
+        Offset.zero,
+        51 - 9 * ripple,
+        pen(.8)
+          ..color = ink.withValues(alpha: .22 * math.sin(math.pi * ripple)),
+      );
+    }
   }
 
   // Pair positions at equal fractions along each outline. The thread and the

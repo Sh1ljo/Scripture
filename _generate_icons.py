@@ -6,7 +6,10 @@ in the app's own colours (see lib/theme/app_theme.dart).
   66dp safe zone of the 108dp canvas); the background colour is
   ic_launcher_background in values/colors.xml
 - Android drawable-*/launch_image.png and drawable-night-*/launch_image.png (ink
-  lines by day, cream at night) for the native launch splash
+  lines by day, cream at night) for the native launch splash before Android 12
+- Android drawable-*/launch_icon.png and drawable-night-*/launch_icon.png for the
+  Android 12+ system splash, which needs a square canvas: it stretches anything
+  else to a square and shows only the middle circle
 - iOS AppIcon.appiconset (paper, ink lines, artwork fills ~78%)
 
 Run:  python _generate_icons.py
@@ -26,6 +29,12 @@ PAPER = (0xFA, 0xF6, 0xEE)  # AppColors.light.bg
 INK = (0x23, 0x1F, 0x1A)  # AppColors.light.ink
 CREAM = (0xEA, 0xE3, 0xD7)  # AppColors.dark.ink
 
+# The print is drawn wider than the master, so it fills a square icon instead of
+# leaving empty sides. Keep in step with FingerprintLoader._widen.
+WIDEN = 1.3
+# Height of the mark on the splash, in dp; bootstrap's Flutter splash matches it.
+SPLASH_DP = 188
+
 DENSITIES = {"mdpi": 1.0, "hdpi": 1.5, "xhdpi": 2.0, "xxhdpi": 3.0, "xxxhdpi": 4.0}
 
 src = Image.open(SRC).convert("L")
@@ -34,6 +43,7 @@ bbox = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
 # Line coverage. The ends of the range are clipped, so faint specks in the white
 # of the master do not show up on the coloured backgrounds.
 mask = src.crop(bbox).point(lambda v: max(0, min(255, round((240 - v) * 255 / 225))))
+mask = mask.resize((round(mask.width * WIDEN), mask.height), Image.LANCZOS)
 aw, ah = mask.size
 print(f"artwork bbox={bbox} size={aw}x{ah} aspect={aw / ah:.3f}")
 
@@ -64,13 +74,17 @@ for d, scale in DENSITIES.items():
          f"{RES}/mipmap-{d}/ic_launcher.png")
 
     size = round(108 * scale)
-    icon = centered(Image.new("RGBA", (size, size), INK + (0,)), lines(round(66 * scale), INK))
+    icon = centered(Image.new("RGBA", (size, size), INK + (0,)), lines(round(62 * scale), INK))
     for name in ("ic_launcher_foreground", "ic_launcher_monochrome"):
         save(icon, f"{RES}/mipmap-{d}/{name}.png")
 
-    height = round(160 * scale * ah / aw)
-    save(lines(height, INK), f"{RES}/drawable-{d}/launch_image.png")
-    save(lines(height, CREAM), f"{RES}/drawable-night-{d}/launch_image.png")
+    height = round(SPLASH_DP * scale)
+    size = round(288 * scale)
+    for folder, color in (("drawable", INK), ("drawable-night", CREAM)):
+        mark = lines(height, color)
+        save(mark, f"{RES}/{folder}-{d}/launch_image.png")
+        square = Image.new("RGBA", (size, size), color + (0,))
+        save(centered(square, mark), f"{RES}/{folder}-{d}/launch_icon.png")
 
 # The existing files define which sizes Xcode expects.
 for path in sorted(glob.glob(f"{IOS_ICONS}/*.png")):

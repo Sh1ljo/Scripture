@@ -35,12 +35,18 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
     await context.read<PrayersProvider>().markPrayed(widget.prayer.id);
     if (!mounted) return;
     if (ModalRoute.of(context)?.isCurrent != true) return;
-    await showCompletionOverlay(context);
-    if (mounted &&
-        ModalRoute.of(context)?.isCurrent == true &&
-        Navigator.of(context).canPop()) {
-      Navigator.of(context).pop();
-    }
+    final route = ModalRoute.of(context)!;
+    final navigator = Navigator.of(context);
+    final hr = context.read<VerseProvider>().currentLanguage == 'hr';
+    await showCompletionOverlay(
+      context,
+      subtitle: widget.prayer.title.by(hr),
+      // Leave the prayer while it is hidden, so the moment fades straight back
+      // to the list instead of showing the text again and then sliding away.
+      onCovered: () {
+        if (route.isActive && !route.isFirst) navigator.removeRoute(route);
+      },
+    );
   }
 
   @override

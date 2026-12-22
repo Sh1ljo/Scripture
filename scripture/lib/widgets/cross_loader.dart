@@ -150,7 +150,7 @@ class SplashScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const FingerprintLoader(height: 230),
+            const FingerprintLoader(),
             const SizedBox(height: 28),
             TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: 1),

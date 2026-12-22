@@ -1,32 +1,75 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'completion_art.dart';
 
-Widget _fadeRoute(BuildContext context, Animation<double> animation,
-        Animation<double> _, Widget child) =>
-    FadeTransition(
-        opacity: animation.drive(CurveTween(curve: Curves.easeInOut)),
-        child: child);
+/// Every "moment" in the app (a prayer finished, a day read, focus mode, the
+/// novena beads) is the same full page: a drawing that makes itself in the
+/// middle, then the title and a short accent rule rising in beneath it. It fades
+/// over the screen and away again, so nothing underneath ever moves.
 
-Future<void> showCompletionOverlay(BuildContext context,
-    {String? novenaTitle, int dayCount = 9, int? freshDay}) {
+/// The end of a prayer ("Amen."), or of a whole novena when [novenaTitle] is
+/// given. [onCovered] runs once the page is fully hidden behind the moment.
+Future<void> showCompletionOverlay(
+  BuildContext context, {
+  String? novenaTitle,
+  String? subtitle,
+  int dayCount = 9,
+  int? freshDay,
+  VoidCallback? onCovered,
+}) {
   final finale = novenaTitle != null;
-  final duration = Duration(milliseconds: finale ? 1630 : 950);
-  final reduced = MediaQuery.disableAnimationsOf(context);
-  final transition = Duration(milliseconds: reduced ? 0 : 240);
-  return Navigator.of(context).push<void>(PageRouteBuilder<void>(
-    opaque: finale,
-    barrierColor: finale ? null : Colors.black26,
-    transitionDuration: transition,
-    reverseTransitionDuration: transition,
-    pageBuilder: (context, _, __) => _CompletionMoment(
-        title: novenaTitle,
-        duration: duration,
-        dayCount: dayCount,
-        freshDay: freshDay),
-    transitionsBuilder: _fadeRoute,
-  ));
+  return _show(
+    context,
+    _Moment(
+      motif: finale ? CompletionMotif.cross : CompletionMotif.candle,
+      title: novenaTitle ?? 'Amen.',
+      subtitle: subtitle,
+      draw: Duration(milliseconds: finale ? 1800 : 1500),
+      hold: Duration(milliseconds: finale ? 900 : 700),
+      dayCount: dayCount,
+      freshDay: freshDay,
+      // "Amen." is one word, so it can be large.
+      titleSize: finale ? 32 : 52,
+      onCovered: onCovered,
+    ),
+  );
+}
+
+/// All of the day's readings are done.
+Future<void> showDayCompleteOverlay(BuildContext context, {required bool hr}) {
+  return _show(
+    context,
+    _Moment(
+      motif: CompletionMotif.book,
+      title: hr
+          ? 'Današnja čitanja su završena.'
+          : 'The day’s readings are complete.',
+      draw: const Duration(milliseconds: 1500),
+      hold: const Duration(milliseconds: 800),
+    ),
+  );
+}
+
+/// Entering focus mode. [onCovered] is where the screen underneath switches, so
+/// the change is never seen as a jump.
+Future<void> showFocusModeOverlay(
+  BuildContext context, {
+  required bool hr,
+  required VoidCallback onCovered,
+}) {
+  return _show(
+    context,
+    _Moment(
+      motif: CompletionMotif.moon,
+      title: hr ? 'Fokus način' : 'Focus mode',
+      subtitle: hr
+          ? 'Bez ometanja. Samo Sveto pismo.'
+          : 'No distractions. Just Scripture.',
+      draw: const Duration(milliseconds: 1400),
+      hold: const Duration(milliseconds: 500),
+      onCovered: onCovered,
+    ),
+  );
 }
 
 Future<void> showNovenaStartOverlay(
@@ -36,20 +79,18 @@ Future<void> showNovenaStartOverlay(
 }) async {
   if (MediaQuery.disableAnimationsOf(context)) return;
 
-  await _showNovenaMoment(
+  await _show(
     context,
-    _NovenaMoment(
-      title: hr ? 'Dan 1' : 'Day 1',
-      duration: const Duration(milliseconds: 640),
+    _Moment(
       motif: CompletionMotif.beadsEntrance,
+      title: hr ? 'Dan 1' : 'Day 1',
+      draw: const Duration(milliseconds: 900),
       dayCount: dayCount,
     ),
-    transition: const Duration(milliseconds: 220),
   );
 }
 
-/// One finished day of a novena: the bead ring gains its next bead, centred
-/// on a clean page for a moment, then steps aside.
+/// One finished day of a novena: the bead ring gains its next bead.
 Future<void> showNovenaDayOverlay(
   BuildContext context, {
   required String title,
@@ -58,201 +99,226 @@ Future<void> showNovenaDayOverlay(
   required Set<int> completed,
   required int freshDay,
 }) {
-  const duration = Duration(milliseconds: 1100);
-  final reduced = MediaQuery.disableAnimationsOf(context);
-  final transition = Duration(milliseconds: reduced ? 0 : 240);
-  return _showNovenaMoment(
+  return _show(
     context,
-    _NovenaMoment(
+    _Moment(
+      motif: CompletionMotif.beads,
       title: title,
       subtitle: subtitle,
-      duration: duration,
-      hold: const Duration(milliseconds: 220),
+      draw: const Duration(milliseconds: 1100),
+      hold: const Duration(milliseconds: 500),
       dayCount: dayCount,
       completed: completed,
       freshDay: freshDay,
     ),
-    transition: transition,
   );
 }
 
-Future<void> _showNovenaMoment(
-  BuildContext context,
-  _NovenaMoment moment, {
-  required Duration transition,
-}) {
-  return Navigator.of(context).push<void>(PageRouteBuilder<void>(
+Future<void> _show(BuildContext context, _Moment moment) {
+  final reduced = MediaQuery.disableAnimationsOf(context);
+  final transition = Duration(milliseconds: reduced ? 0 : 420);
+  return Navigator.of(context, rootNavigator: true)
+      .push<void>(PageRouteBuilder<void>(
     // Not opaque: the page below keeps its state and scroll position, while
     // the moment paints its own page over it.
     opaque: false,
     transitionDuration: transition,
     reverseTransitionDuration: transition,
     pageBuilder: (context, _, __) => moment,
-    transitionsBuilder: _fadeRoute,
+    transitionsBuilder: (context, animation, _, child) => FadeTransition(
+      opacity: animation.drive(CurveTween(curve: Curves.easeInOut)),
+      child: child,
+    ),
   ));
 }
 
-class _NovenaMoment extends StatefulWidget {
+class _Moment extends StatefulWidget {
+  final CompletionMotif motif;
   final String title;
   final String? subtitle;
-  final Duration duration, hold;
-  final CompletionMotif motif;
+
+  /// How long the drawing takes, and how long it then rests.
+  final Duration draw, hold;
   final int dayCount;
   final Set<int> completed;
   final int? freshDay;
+  final double titleSize;
+  final VoidCallback? onCovered;
 
-  const _NovenaMoment({
+  const _Moment({
+    required this.motif,
     required this.title,
-    required this.duration,
-    required this.dayCount,
+    required this.draw,
     this.subtitle,
     this.hold = Duration.zero,
-    this.motif = CompletionMotif.beads,
+    this.dayCount = 9,
     this.completed = const {},
     this.freshDay,
+    this.titleSize = 32,
+    this.onCovered,
   });
 
   @override
-  State<_NovenaMoment> createState() => _NovenaMomentState();
+  State<_Moment> createState() => _MomentState();
 }
 
-class _NovenaMomentState extends State<_NovenaMoment> {
-  late final Timer timer;
-  bool closing = false;
+class _MomentState extends State<_Moment> with SingleTickerProviderStateMixin {
+  /// Runs for the drawing and the rest after it; finishing closes the moment.
+  /// It keeps its length with motion off, when the page is simply still.
+  late final AnimationController _clock = AnimationController(
+    vsync: this,
+    duration: widget.draw + widget.hold,
+    animationBehavior: AnimationBehavior.preserve,
+  );
+
+  Animation<double>? _entrance;
+  bool _covered = false, _closing = false;
 
   @override
   void initState() {
     super.initState();
-    timer = Timer(widget.duration + widget.hold, dismiss);
+    _clock.addStatusListener((status) {
+      if (status == AnimationStatus.completed) _dismiss();
+    });
+    _clock.forward();
   }
 
-  void dismiss() {
-    if (closing || ModalRoute.of(context)?.isCurrent != true) return;
-    closing = true;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_entrance != null) return;
+    _entrance = ModalRoute.of(context)!.animation!
+      ..addStatusListener(_onEntrance);
+    if (_entrance!.isCompleted) _onEntrance(AnimationStatus.completed);
+  }
+
+  void _onEntrance(AnimationStatus status) {
+    if (status != AnimationStatus.completed || _covered) return;
+    _covered = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.onCovered?.call();
+    });
+  }
+
+  void _dismiss() {
+    if (_closing || ModalRoute.of(context)?.isCurrent != true) return;
+    _closing = true;
+    // A tap during the fade-in must not leave the switch underneath undone.
+    _onEntrance(AnimationStatus.completed);
     Navigator.of(context).pop();
   }
 
   @override
   void dispose() {
-    timer.cancel();
+    _entrance?.removeStatusListener(_onEntrance);
+    _clock.dispose();
     super.dispose();
+  }
+
+  /// A part of the drawing time, from [from] to [to] of it, as 0..1.
+  Animation<double> _part(double from, double to) {
+    final share = widget.draw.inMicroseconds / _clock.duration!.inMicroseconds;
+    return _clock.drive(CurveTween(
+        curve: Interval(from * share, to * share, curve: Curves.easeOutCubic)));
+  }
+
+  Widget _rise(Animation<double> t, bool still, Widget child) {
+    if (still) return child;
+    return AnimatedBuilder(
+      animation: t,
+      child: child,
+      builder: (context, child) => Opacity(
+        opacity: t.value,
+        child: Transform.translate(
+            offset: Offset(0, 14 * (1 - t.value)), child: child),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = context.colors;
+    final still = MediaQuery.disableAnimationsOf(context);
+    final rule = _part(.45, .85);
+
     return Material(
       type: MaterialType.transparency,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: dismiss,
+        onTap: _dismiss,
         child: ColoredBox(
           color: colors.bg,
           child: SafeArea(
             child: Center(
               child: SingleChildScrollView(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  CompletionArt(
-                      motif: widget.motif,
-                      duration: widget.duration,
-                      dayCount: widget.dayCount,
-                      freshDay: widget.freshDay,
-                      completed: widget.completed,
-                      width: 220),
-                  const SizedBox(height: 20),
-                  Text(widget.title,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineMedium
-                          ?.copyWith(fontWeight: FontWeight.w400)),
-                  if (widget.subtitle case final subtitle?) ...[
-                    const SizedBox(height: 10),
-                    Text(subtitle,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          letterSpacing: 1.5,
-                          color: colors.muted,
-                        )),
-                  ],
-                ]),
+                    const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+                child: ScaleTransition(
+                  scale: ModalRoute.of(context)!.animation!.drive(
+                      Tween(begin: .96, end: 1.0)
+                          .chain(CurveTween(curve: Curves.easeOutCubic))),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    DecoratedBox(
+                      // The same soft light the fingerprint has on start-up.
+                      decoration: BoxDecoration(
+                        gradient: RadialGradient(colors: [
+                          colors.ink.withValues(alpha: .07),
+                          colors.ink.withValues(alpha: 0),
+                        ]),
+                      ),
+                      child: CompletionArt(
+                          motif: widget.motif,
+                          duration: widget.draw,
+                          dayCount: widget.dayCount,
+                          freshDay: widget.freshDay,
+                          completed: widget.completed,
+                          width: 244),
+                    ),
+                    const SizedBox(height: 24),
+                    _rise(
+                      _part(.3, .75),
+                      still,
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(widget.title,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.headlineMedium?.copyWith(
+                                fontSize: widget.titleSize,
+                                height: 1.25,
+                                fontWeight: FontWeight.w400)),
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    AnimatedBuilder(
+                      animation: rule,
+                      builder: (context, _) => Container(
+                        width: 48 * (still ? 1 : rule.value),
+                        height: 1.5,
+                        color: colors.accent,
+                      ),
+                    ),
+                    if (widget.subtitle case final subtitle?) ...[
+                      const SizedBox(height: 18),
+                      _rise(
+                        _part(.55, 1),
+                        still,
+                        Text(subtitle,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              fontSize: 13,
+                              letterSpacing: 1.2,
+                              color: colors.muted,
+                            )),
+                      ),
+                    ],
+                  ]),
+                ),
               ),
             ),
           ),
         ),
       ),
     );
-  }
-}
-
-class _CompletionMoment extends StatefulWidget {
-  final String? title;
-  final Duration duration;
-  final int dayCount;
-  final int? freshDay;
-  const _CompletionMoment(
-      {this.title,
-      required this.duration,
-      required this.dayCount,
-      this.freshDay});
-  @override
-  State<_CompletionMoment> createState() => _CompletionMomentState();
-}
-
-class _CompletionMomentState extends State<_CompletionMoment> {
-  late final Timer timer;
-  bool closing = false;
-  @override
-  void initState() {
-    super.initState();
-    timer = Timer(widget.duration + const Duration(milliseconds: 180), dismiss);
-  }
-
-  void dismiss() {
-    if (closing || ModalRoute.of(context)?.isCurrent != true) return;
-    closing = true;
-    Navigator.of(context).pop();
-  }
-
-  @override
-  void dispose() {
-    timer.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final finale = widget.title != null;
-    final content = Padding(
-      padding: const EdgeInsets.fromLTRB(28, 18, 28, 24),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        CompletionArt(
-            motif: finale ? CompletionMotif.cross : CompletionMotif.candle,
-            duration: widget.duration,
-            dayCount: widget.dayCount,
-            freshDay: widget.freshDay,
-            width: finale ? 156 : 92),
-        const SizedBox(height: 10),
-        Text(widget.title ?? 'Amen.',
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineMedium),
-      ]),
-    );
-    return Material(
-        type: MaterialType.transparency,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: dismiss,
-          child: Container(
-            alignment: finale ? Alignment.center : Alignment.bottomCenter,
-            color: finale ? context.colors.bg : Colors.transparent,
-            child: Container(
-                width: double.infinity,
-                color: context.colors.bg,
-                child: SafeArea(
-                    top: finale, child: SingleChildScrollView(child: content))),
-          ),
-        ));
   }
 }

@@ -9,7 +9,7 @@ import '../providers/settings_provider.dart';
 import '../providers/verse_provider.dart';
 import '../services/plan_text.dart';
 import '../theme/app_theme.dart';
-import '../widgets/day_complete_note.dart';
+import '../widgets/completion_overlay.dart';
 import '../widgets/focus_mode_button.dart';
 import '../widgets/plan_actions.dart';
 import '../widgets/plan_intro.dart';
@@ -49,7 +49,6 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   /// drops the viewed day and the cached queries.
   int _planRevision = -1;
 
-  int? _celebratedDay;
   final _scroll = ScrollController();
   String? _pendingStream;
   bool _starting = false;
@@ -93,7 +92,6 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
             alreadyRead: alreadyRead));
     setState(() {
       _followCurrent = false;
-      _celebratedDay = null;
       _pendingStream = alreadyRead ? null : segment.stream;
     });
     final changed = await Navigator.of(context).push(route);
@@ -101,20 +99,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
     if (!mounted) return;
     setState(() {
       _pendingStream = null;
-      if (changed == true && plan.isDayCompleted(day)) _celebratedDay = day;
       _followCurrent = _viewedDay == plan.currentDay;
     });
-    if (_celebratedDay == day) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        // The note sits above the readings, so bringing the list back to the
-        // top is what puts the finished day in view.
-        if (!mounted || _celebratedDay != day || !_scroll.hasClients) return;
-        _scroll.animateTo(0,
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 260),
-            curve: Curves.easeOutCubic);
-      });
+    // The moment plays over the screen, so the readings never move for it.
+    if (changed == true && plan.isDayCompleted(day)) {
+      final hr = context.read<VerseProvider>().currentLanguage == 'hr';
+      await showDayCompleteOverlay(context, hr: hr);
     }
   }
 
@@ -142,8 +132,6 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       _navDirection = delta.sign == 0 ? 1 : delta.sign;
       _viewedDay = target;
       _followCurrent = target == plan.currentDay;
-      // Stepping to another day ends the celebration; the plain notes return.
-      _celebratedDay = null;
     });
   }
 
@@ -153,7 +141,6 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       _navDirection = day >= from ? 1 : -1;
       _viewedDay = day;
       _followCurrent = day == plan.currentDay;
-      _celebratedDay = null;
     });
   }
 
@@ -213,7 +200,6 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       _viewedDay = null;
       _followCurrent = true;
       _segmentsCache.clear();
-      _celebratedDay = null;
     }
 
     final preview = !plan.isEnabled;
@@ -262,9 +248,6 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                           _behindNotice(context, plan, hr),
                       ]))),
         const SizedBox(height: 12),
-        if (!preview && isDone && _pendingStream == null)
-          DayCompleteNote(
-              key: ValueKey<int>(day), hr: hr, animate: _celebratedDay == day),
         _readings(context, plan, day, preview, lang),
         if (preview) ...[
           const SizedBox(height: 4),

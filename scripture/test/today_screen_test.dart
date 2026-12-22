@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:scripture/widgets/day_complete_note.dart';
+import 'package:scripture/widgets/completion_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:scripture/providers/reading_plan_provider.dart';
 import 'package:scripture/providers/settings_provider.dart';
@@ -383,64 +383,54 @@ void main() {
       await tester.tap(ref);
       await tester.pumpAndSettle();
       await tester.tap(find.text('MARK AS READ'));
-      await tester.pumpAndSettle();
+      if (stream != 'psalm') await tester.pumpAndSettle();
+    }
+    // The reading screen leaves, then the moment arrives over the day.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
     }
     expect(plan.currentDay, 2);
+    expect(find.text(_dayDone), findsOneWidget);
+
+    // It leaves on its own, and the finished day has not moved for it.
+    await tester.pumpAndSettle();
+    expect(find.text(_dayDone), findsNothing);
     expect(find.text('DAY 1'), findsOneWidget);
-    expect(tester.widget<DayCompleteNote>(find.byType(DayCompleteNote)).animate,
-        isTrue);
-    // The celebration sits above the readings, not below them.
-    expect(
-      tester.getTopLeft(find.byType(DayCompleteNote)).dy,
-      lessThan(tester.getTopLeft(find.text('ot passage 1')).dy),
-    );
+
+    // Coming back to a finished day does not play it again.
     await tester.ensureVisible(find.byIcon(Icons.chevron_right));
     await tester.tap(find.byIcon(Icons.chevron_right));
     await tester.pumpAndSettle();
-    expect(find.byType(DayCompleteNote), findsNothing);
     await tester.tap(find.byIcon(Icons.chevron_left));
-    await tester.pumpAndSettle();
-    expect(tester.widget<DayCompleteNote>(find.byType(DayCompleteNote)).animate,
-        isFalse);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text(_dayDone), findsNothing);
   });
 
-  testWidgets('the finished-day note fades away and gives its space back',
-      (tester) async {
-    await tester.pumpWidget(_noteHost(animate: false));
+  testWidgets('a tap ends the finished-day moment early', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.lightTheme,
+      home: Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showDayCompleteOverlay(context, hr: true),
+          child: const Text('open'),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('open'));
     await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    final title = find.text('Današnja čitanja su završena.');
+    expect(title, findsOneWidget);
 
-    expect(find.text('Današnja čitanja su završena.'), findsOneWidget);
-
-    // It rests, fades out, then closes up so no gap is left behind.
-    await tester.pump(const Duration(milliseconds: 900));
-    await tester.pump(const Duration(milliseconds: 450));
-    await tester.pump(const Duration(milliseconds: 450));
-
-    expect(find.text('Današnja čitanja su završena.'), findsNothing);
-    expect(tester.getSize(find.byType(DayCompleteNote)).height, lessThan(1));
-  });
-
-  testWidgets('a tap ends the finished-day note early', (tester) async {
-    await tester.pumpWidget(_noteHost(animate: true));
-    await tester.pump(const Duration(milliseconds: 100));
-
-    // Tapped while the book is still being drawn: it goes without waiting.
-    await tester.tap(find.byType(DayCompleteNote));
+    await tester.tap(title);
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 450));
-    await tester.pump(const Duration(milliseconds: 450));
-
-    expect(find.text('Današnja čitanja su završena.'), findsNothing);
-    expect(tester.getSize(find.byType(DayCompleteNote)).height, lessThan(1));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump();
+    expect(title, findsNothing);
   });
 }
 
-Widget _noteHost({required bool animate}) => MaterialApp(
-      theme: AppTheme.lightTheme,
-      home: Scaffold(
-        body: Center(child: DayCompleteNote(hr: true, animate: animate)),
-      ),
-    );
+const _dayDone = 'The day’s readings are complete.';
 
 /// A plan the reader has never started.
 class _NotStartedPlan extends ReadingPlanProvider {
