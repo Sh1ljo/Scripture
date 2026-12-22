@@ -26,9 +26,9 @@ class SavedVerseItem extends StatelessWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 24.0),
         color: context.colors.bg,
-        child: const Icon(
+        child: Icon(
           Icons.delete_outline,
-          color: Colors.redAccent,
+          color: context.colors.danger,
           size: 24,
         ),
       ),
@@ -62,7 +62,6 @@ class SavedVerseItem extends StatelessWidget {
                   Text(
                     verse.getReference(language).toUpperCase(),
                     style: theme.textTheme.labelMedium?.copyWith(
-                      fontSize: 10,
                       letterSpacing: 1.5,
                       color: context.colors.muted,
                     ),

@@ -27,10 +27,16 @@ class BottomControls extends StatefulWidget {
 class _BottomControlsState extends State<BottomControls>
     with SingleTickerProviderStateMixin {
   late final AnimationController _pulse = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 160));
+      vsync: this, duration: const Duration(milliseconds: 260));
   late final Animation<double> _scale = TweenSequence<double>([
-    TweenSequenceItem(tween: Tween(begin: 1.0, end: 1.15), weight: 45),
-    TweenSequenceItem(tween: Tween(begin: 1.15, end: 1.0), weight: 55),
+    TweenSequenceItem(
+        tween: Tween(begin: 1.0, end: 1.15)
+            .chain(CurveTween(curve: Curves.easeOut)),
+        weight: 40),
+    TweenSequenceItem(
+        tween: Tween(begin: 1.15, end: 1.0)
+            .chain(CurveTween(curve: Curves.easeInOut)),
+        weight: 60),
   ]).animate(_pulse);
   @override
   void dispose() {
@@ -85,7 +91,7 @@ class _BottomControlsState extends State<BottomControls>
                 child: Icon(
                   widget.isFavorite ? Icons.favorite : Icons.favorite_border,
                   color: widget.isFavorite
-                      ? context.colors.ink
+                      ? context.colors.accent
                       : context.colors.muted,
                   size: 24,
                 )),

@@ -33,6 +33,7 @@ class ReaderScreen extends StatefulWidget {
 }
 
 class _ReaderScreenState extends State<ReaderScreen> {
+  late int _chapter = widget.chapter;
   List<Verse> _verses = [];
   List<int> _chapters = [];
   int _currentChapterIndex = 0;
@@ -57,12 +58,12 @@ class _ReaderScreenState extends State<ReaderScreen> {
   Future<void> _loadVerses() async {
     final results = await Future.wait([
       DatabaseHelper.instance
-          .getChapterVerses(widget.bookNameEn, widget.chapter),
+          .getChapterVerses(widget.bookNameEn, _chapter),
       DatabaseHelper.instance.getChapters(widget.bookNameEn),
     ]);
     final verses = results[0] as List<Verse>;
     final chapters = results[1] as List<int>;
-    final index = chapters.indexOf(widget.chapter);
+    final index = chapters.indexOf(_chapter);
     final highlightIndex =
         verses.indexWhere((verse) => verse.verse == widget.highlightVerse);
     if (!mounted) return;
@@ -114,17 +115,20 @@ class _ReaderScreenState extends State<ReaderScreen> {
     setState(() => _revealPending = false);
   }
 
-  void _navigateToChapter(int chapter) {
-    if (!mounted || chapter == widget.chapter) return;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) => ReaderScreen(
-          bookNameEn: widget.bookNameEn,
-          bookNameHr: widget.bookNameHr,
-          chapter: chapter,
-        ),
-      ),
-    );
+  /// Swaps the chapter in place. The current one stays on screen until the new
+  /// text is ready, then the new text fades in from the top.
+  Future<void> _showChapter(int chapter) async {
+    if (chapter == _chapter) return;
+    final verses = await DatabaseHelper.instance
+        .getChapterVerses(widget.bookNameEn, chapter);
+    if (!mounted) return;
+    setState(() {
+      _chapter = chapter;
+      _verses = verses;
+      _currentChapterIndex = math.max(0, _chapters.indexOf(chapter));
+      _highlightIndex = -1;
+      _revealPending = false;
+    });
   }
 
   Future<void> _goToChapter() async {
@@ -137,23 +141,13 @@ class _ReaderScreenState extends State<ReaderScreen> {
       context: context,
       builder: (ctx) => _ChapterPickerDialog(
         chapters: chapters,
-        currentChapter: widget.chapter,
+        currentChapter: _chapter,
         bookNameEn: widget.bookNameEn,
         bookNameHr: widget.bookNameHr,
       ),
     );
 
-    if (picked != null && picked != widget.chapter && mounted) {
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(
-          builder: (_) => ReaderScreen(
-            bookNameEn: widget.bookNameEn,
-            bookNameHr: widget.bookNameHr,
-            chapter: picked,
-          ),
-        ),
-      );
-    }
+    if (picked != null && mounted) await _showChapter(picked);
   }
 
   @override
@@ -178,7 +172,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
-              '$bookName ${widget.chapter}',
+              '$bookName $_chapter',
               style: theme.textTheme.headlineMedium?.copyWith(
                 fontSize: 18,
                 letterSpacing: 1.5,
@@ -197,12 +191,25 @@ class _ReaderScreenState extends State<ReaderScreen> {
         ),
       ),
       body: SafeArea(
+        // Loading takes a few milliseconds, so the page stays empty for that
+        // moment instead of flashing a spinner.
         child: _loading
-            ? Center(
-                child: CircularProgressIndicator(color: context.colors.ink))
+            ? const SizedBox.shrink()
             : Column(
                 children: [
-                  Expanded(child: _buildVerses(hr ? 'hr' : 'en')),
+                  Expanded(
+                    child: TweenAnimationBuilder<double>(
+                      key: ValueKey(_chapter),
+                      tween: Tween(begin: 0, end: 1),
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 220),
+                      curve: Curves.easeOut,
+                      builder: (_, opacity, child) =>
+                          Opacity(opacity: opacity, child: child),
+                      child: _buildVerses(hr ? 'hr' : 'en'),
+                    ),
+                  ),
                   _buildChapterNav(theme, hr),
                 ],
               ),
@@ -263,7 +270,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
           // Previous chapter
           Expanded(
             child: InkWell(
-              onTap: hasPrev ? () => _navigateToChapter(prevChapter!) : null,
+              onTap: hasPrev ? () => _showChapter(prevChapter!) : null,
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 color: Colors.transparent,
@@ -275,7 +282,6 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         color: hasPrev
                             ? context.colors.muted
                             : context.colors.line,
-                        fontSize: 10,
                         letterSpacing: 1.5,
                       ),
                     ),
@@ -302,7 +308,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
           // Next chapter
           Expanded(
             child: InkWell(
-              onTap: hasNext ? () => _navigateToChapter(nextChapter!) : null,
+              onTap: hasNext ? () => _showChapter(nextChapter!) : null,
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 color: Colors.transparent,
@@ -314,7 +320,6 @@ class _ReaderScreenState extends State<ReaderScreen> {
                         color: hasNext
                             ? context.colors.muted
                             : context.colors.line,
-                        fontSize: 10,
                         letterSpacing: 1.5,
                       ),
                     ),
@@ -441,7 +446,7 @@ class _VerseItem extends StatelessWidget {
               child: Icon(
                 isFavorite ? Icons.favorite : Icons.favorite_border,
                 size: 14,
-                color: isFavorite ? colors.ink : colors.line,
+                color: isFavorite ? colors.accent : colors.outline,
               ),
             ),
           ),

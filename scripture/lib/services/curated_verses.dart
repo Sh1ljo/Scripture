@@ -11,6 +11,7 @@ class CuratedEntry {
   final int chapter;
   final int verse;
   final int? endVerse;
+  final String? hrRef; // Croatian "chapter:verse" when it differs
   final String category;
   final String en;
   final String hr;
@@ -21,6 +22,7 @@ class CuratedEntry {
     required this.chapter,
     required this.verse,
     required this.endVerse,
+    this.hrRef,
     required this.category,
     required this.en,
     required this.hr,
@@ -32,6 +34,7 @@ class CuratedEntry {
         chapter: j['chapter'] as int,
         verse: j['verse'] as int,
         endVerse: j['end_verse'] as int?,
+        hrRef: j['hr_ref'] as String?,
         category: j['category'] as String,
         en: j['en'] as String,
         hr: j['hr'] as String,
@@ -83,6 +86,7 @@ class CuratedVerses {
       // then shows the English text instead of a misaligned verse.
       textHr: entry.hr,
       endVerse: entry.endVerse,
+      hrRef: entry.hrRef,
     );
   }
 }

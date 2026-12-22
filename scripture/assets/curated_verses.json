@@ -60,7 +60,7 @@
 "verse": 9,
 "category": "courage",
 "en": "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the Lord thy God is with thee whithersoever thou goest.",
-"hr": "odvaži se i budi hrabar? Ne boj se i ne strahuj, jer kuda god pođeš, s tobom je Jahve, Bog tvoj.\""
+"hr": "Nisam li ti zapovjedio: odvaži se i budi hrabar? Ne boj se i ne strahuj, jer kuda god pođeš, s tobom je Jahve, Bog tvoj."
 },
 {
 "id": 28092,
@@ -122,27 +122,9 @@
 "chapter": 13,
 "verse": 4,
 "category": "love",
-"en": "Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil;",
-"hr": "Ljubav je velikodušna, dobrostiva je ljubav, ne zavidi, ljubav se ne hvasta, ne nadima se; nije nepristojna, ne traži svoje, nije razdražljiva, ne pamti zlo;",
-"end_verse": 5
-},
-{
-"id": 28671,
-"book": "1 Corinthians",
-"chapter": 13,
-"verse": 5,
-"category": "love",
-"en": "Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil;",
-"hr": "nije nepristojna, ne traži svoje, nije razdražljiva, ne pamti zlo;"
-},
-{
-"id": 28673,
-"book": "1 Corinthians",
-"chapter": 13,
-"verse": 7,
-"category": "love",
-"en": "Beareth all things, believeth all things, hopeth all things, endureth all things.",
-"hr": "sve pokriva, sve vjeruje, svemu se nada, sve podnosi."
+"en": "Charity suffereth long, and is kind; charity envieth not; charity vaunteth not itself, is not puffed up, Doth not behave itself unseemly, seeketh not her own, is not easily provoked, thinketh no evil; Rejoiceth not in iniquity, but rejoiceth in the truth; Beareth all things, believeth all things, hopeth all things, endureth all things.",
+"hr": "Ljubav je velikodušna, dobrostiva je ljubav, ne zavidi, ljubav se ne hvasta, ne nadima se; nije nepristojna, ne traži svoje, nije razdražljiva, ne pamti zlo; ne raduje se nepravdi, a raduje se istini; sve pokriva, sve vjeruje, svemu se nada, sve podnosi.",
+"end_verse": 7
 },
 {
 "id": 28679,
@@ -178,7 +160,8 @@
 "verse": 1,
 "category": "comfort",
 "en": "God is our refuge and strength, a very present help in trouble.",
-"hr": "Bog nam je zaklon i utvrda, pomoćnik spreman u nevolji."
+"hr": "Bog nam je zaklon i utvrda, pomoćnik spreman u nevolji.",
+"hr_ref": "46:2"
 },
 {
 "id": 14287,
@@ -196,7 +179,8 @@
 "verse": 18,
 "category": "comfort",
 "en": "The Lord is nigh unto them that are of a broken heart; and saveth such as be of a contrite spirit.",
-"hr": "Blizu je Jahve onima koji su skršena srca, a klonule duše spasava."
+"hr": "Blizu je Jahve onima koji su skršena srca, a klonule duše spasava.",
+"hr_ref": "34:19"
 },
 {
 "id": 16083,
@@ -231,17 +215,9 @@
 "chapter": 91,
 "verse": 1,
 "category": "protection",
-"en": "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty.",
-"hr": "Ti što prebivaš pod zaštitom Višnjega, što počivaš u sjeni Svemogućega,"
-},
-{
-"id": 15398,
-"book": "Psalms",
-"chapter": 91,
-"verse": 2,
-"category": "protection",
-"en": "I will say of the Lord, He is my refuge and my fortress: my God; in him will I trust.",
-"hr": "reci Jahvi: \"Zaklone moj! Utvrdo moja! Bože moj u koga se uzdam!\""
+"en": "He that dwelleth in the secret place of the most High shall abide under the shadow of the Almighty. I will say of the Lord, He is my refuge and my fortress: my God; in him will I trust.",
+"hr": "Ti što prebivaš pod zaštitom Višnjega, što počivaš u sjeni Svemogućega, reci Jahvi: \"Zaklone moj! Utvrdo moja! Bože moj u koga se uzdam!\"",
+"end_verse": 2
 },
 {
 "id": 14759,
@@ -250,7 +226,8 @@
 "verse": 3,
 "category": "trust",
 "en": "What time I am afraid, I will trust in thee.",
-"hr": "kad me strah spopadne, u te ću se uzdati."
+"hr": "Kad me strah spopadne, u te ću se uzdati.",
+"hr_ref": "56:4"
 },
 {
 "id": 14455,
@@ -286,7 +263,7 @@
 "verse": 7,
 "category": "strength",
 "en": "The Lord is my strength and my shield; my heart trusted in him, and I am helped: therefore my heart greatly rejoiceth; and with my song will I praise him.",
-"hr": "U njega se srce moje pouzdalo i pomoć mi dođe; zato mi kliče srce i pjesmom njega slavim."
+"hr": "Jahve mi je zaklon, on štit je moj. U njega se srce moje pouzdalo i pomoć mi dođe; zato mi kliče srce i pjesmom njega slavim."
 },
 {
 "id": 14104,
@@ -313,7 +290,8 @@
 "verse": 2,
 "category": "protection",
 "en": "The Lord is my rock, and my fortress, and my deliverer; my God, my strength, in whom I will trust; my buckler, and the horn of my salvation, and my high tower.",
-"hr": "Jahve, hridino moja, utvrdo moja spase moj; Bože moj, pećino moja kojoj se utječem, štite moj, snago spasenja moga, tvrđavo moja!"
+"hr": "Jahve, hridino moja, utvrdo moja, spase moj; Bože moj, pećino moja kojoj se utječem, štite moj, snago spasenja moga, tvrđavo moja!",
+"hr_ref": "18:3"
 },
 {
 "id": 14755,
@@ -322,7 +300,8 @@
 "verse": 22,
 "category": "comfort",
 "en": "Cast thy burden upon the Lord, and he shall sustain thee: he shall never suffer the righteous to be moved.",
-"hr": "Povjeri Jahvi svu svoju brigu, i on će te pokrijepiti: neće dati da ikada posrne pravednik."
+"hr": "Povjeri Jahvi svu svoju brigu, i on će te pokrijepiti: neće dati da ikada posrne pravednik.",
+"hr_ref": "55:23"
 },
 {
 "id": 15562,
@@ -340,7 +319,8 @@
 "verse": 14,
 "category": "prayer",
 "en": "Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O Lord, my strength, and my redeemer.",
-"hr": "Moje ti riječi omiljele i razmišljanje srca moga pred licem tvojim. Jahve, hridi moja, otkupitelju moj!"
+"hr": "Moje ti riječi omiljele i razmišljanje srca moga pred licem tvojim. Jahve, hridi moja, otkupitelju moj!",
+"hr_ref": "19:15"
 },
 {
 "id": 14031,
@@ -349,7 +329,8 @@
 "verse": 9,
 "category": "protection",
 "en": "The Lord also will be a refuge for the oppressed, a refuge in times of trouble.",
-"hr": "Jahve je tvrđava tlačenom, tvrđava spasa u danima tjeskobe."
+"hr": "Jahve je tvrđava tlačenom, tvrđava spasa u danima tjeskobe.",
+"hr_ref": "9:10"
 },
 {
 "id": 16355,
@@ -388,13 +369,14 @@
 "hr": "Za naše grijehe probodoše njega, za opačine naše njega satriješe. Na njega pade kazna - radi našeg mira, njegove nas rane iscijeliše."
 },
 {
-"id": 18134,
+"id": 18133,
 "book": "Isaiah",
 "chapter": 26,
-"verse": 3,
+"verse": 2,
 "category": "peace",
-"en": "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.",
-"hr": "čiji je značaj čvrst, koji čuva mir jer se u te uzda."
+"en": "Open ye the gates, that the righteous nation which keepeth the truth may enter in. Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.",
+"hr": "Otvorite vrata! Nek' uđe narod pravedni koji čuva vjernost, čiji je značaj čvrst, koji čuva mir jer se u te uzda.",
+"end_verse": 3
 },
 {
 "id": 17836,
@@ -403,7 +385,8 @@
 "verse": 6,
 "category": "prophecy",
 "en": "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.",
-"hr": "Jer, dijete nam se rodilo, sina dobismo; na plećima mu je vlast. Ime mu je: Savjetnik divni, Bog silni, Otac vječni, Knez mironosni."
+"hr": "Jer, dijete nam se rodilo, sina dobismo; na plećima mu je vlast. Ime mu je: Savjetnik divni, Bog silni, Otac vječni, Knez mironosni.",
+"hr_ref": "9:5"
 },
 {
 "id": 17673,
@@ -412,7 +395,7 @@
 "verse": 18,
 "category": "forgiveness",
 "en": "Come now, and let us reason together, saith the Lord: though your sins be as scarlet, they shall be as white as snow; though they be red like crimson, they shall be as wool.",
-"hr": "\"Hajde, dakle, da se pravdamo,\" govori Jahve. \"Budu l' vam grijesi kao grimiz, pobijeljet će poput snijega; kao purpur budu li crveni, postat će kao vuna."
+"hr": "\"Hajde, dakle, da se pravdamo,\" govori Jahve. \"Budu l' vam grijesi kao grimiz, pobijeljet će poput snijega; kao purpur budu li crveni, postat će kao vuna.\""
 },
 {
 "id": 18508,
@@ -466,7 +449,7 @@
 "verse": 34,
 "category": "anxiety",
 "en": "Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof.",
-"hr": "Ne budite dakle zabrinuti za sutra. Sutra će se samo brinuti za se. Dosta je svakom danu zla njegova.\""
+"hr": "Ne budite dakle zabrinuti za sutra. Sutra će se samo brinuti za se. Dosta je svakom danu zla njegova."
 },
 {
 "id": 23488,
@@ -475,7 +458,7 @@
 "verse": 28,
 "category": "comfort",
 "en": "Come unto me, all ye that labour and are heavy laden, and I will give you rest.",
-"hr": "\"Dođite k meni svi koji ste izmoreni i opterećeni i ja ću vas odmoriti."
+"hr": "Dođite k meni svi koji ste izmoreni i opterećeni i ja ću vas odmoriti."
 },
 {
 "id": 23489,
@@ -492,17 +475,9 @@
 "chapter": 28,
 "verse": 19,
 "category": "mission",
-"en": "Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost:",
-"hr": "Pođite dakle i učinite mojim učenicima sve narode krsteći ih u ime Oca i Sina i Duha Svetoga"
-},
-{
-"id": 24216,
-"book": "Matthew",
-"chapter": 28,
-"verse": 20,
-"category": "promise",
-"en": "Teaching them to observe all things whatsoever I have commanded you: and, lo, I am with you alway, even unto the end of the world. Amen.",
-"hr": "i učeći ih čuvati sve što sam vam zapovjedio!\" \"I evo, ja sam s vama u sve dane - do svršetka svijeta.\""
+"en": "Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost: Teaching them to observe all things whatsoever I have commanded you: and, lo, I am with you alway, even unto the end of the world. Amen.",
+"hr": "Pođite dakle i učinite mojim učenicima sve narode krsteći ih u ime Oca i Sina i Duha Svetoga i učeći ih čuvati sve što sam vam zapovjedio! I evo, ja sam s vama u sve dane - do svršetka svijeta.",
+"end_verse": 20
 },
 {
 "id": 23324,
@@ -511,7 +486,7 @@
 "verse": 7,
 "category": "prayer",
 "en": "Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you:",
-"hr": "\"Ištite i dat će vam se! Tražite i naći ćete! Kucajte i otvorit će vam se!"
+"hr": "Ištite i dat će vam se! Tražite i naći ćete! Kucajte i otvorit će vam se!"
 },
 {
 "id": 23251,
@@ -520,7 +495,7 @@
 "verse": 16,
 "category": "witness",
 "en": "Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.",
-"hr": "Tako neka svijetli vaša svjetlost pred ljudima da vide vaša dobra djela i slave Oca vašega koji je na nebesima.\""
+"hr": "Tako neka svijetli vaša svjetlost pred ljudima da vide vaša dobra djela i slave Oca vašega koji je na nebesima."
 },
 {
 "id": 23249,
@@ -529,7 +504,7 @@
 "verse": 14,
 "category": "witness",
 "en": "Ye are the light of the world. A city that is set on an hill cannot be hid.",
-"hr": "\"Vi ste svjetlost svijeta. Ne može se sakriti grad što leži na gori."
+"hr": "Vi ste svjetlost svijeta. Ne može se sakriti grad što leži na gori."
 },
 {
 "id": 23789,
@@ -547,7 +522,7 @@
 "verse": 26,
 "category": "anxiety",
 "en": "Behold the fowls of the air: for they sow not, neither do they reap, nor gather into barns; yet your heavenly Father feedeth them. Are ye not much better than they?",
-"hr": "\"Pogledajte ptice nebeske! Ne siju, ne žanju niti sabiru u žitnice, pa ipak ih hrani vaš nebeski Otac. Zar niste vi vredniji od njih?"
+"hr": "Pogledajte ptice nebeske! Ne siju, ne žanju niti sabiru u žitnice, pa ipak ih hrani vaš nebeski Otac. Zar niste vi vredniji od njih?"
 },
 {
 "id": 23748,
@@ -556,7 +531,7 @@
 "verse": 20,
 "category": "fellowship",
 "en": "For where two or three are gathered together in my name, there am I in the midst of them.",
-"hr": "Jer gdje su dvojica ili trojica sabrana u moje ime, tu sam i ja među njima.\""
+"hr": "Jer gdje su dvojica ili trojica sabrana u moje ime, tu sam i ja među njima."
 },
 {
 "id": 23910,
@@ -565,7 +540,7 @@
 "verse": 37,
 "category": "love",
 "en": "Jesus said unto him, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind.",
-"hr": "A on mu reče: \"Ljubi Gospodina Boga svojega svim srcem svojim, i svom dušom svojom, i svim umom svojim."
+"hr": "A on mu reče: \"Ljubi Gospodina Boga svojega svim srcem svojim, i svom dušom svojom, i svim umom svojim.\""
 },
 {
 "id": 23912,
@@ -601,7 +576,7 @@
 "verse": 6,
 "category": "salvation",
 "en": "Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me.",
-"hr": "Odgovori mu Isus: \"Ja sam Put i Istina i Život: nitko ne dolazi Ocu osim po meni."
+"hr": "Odgovori mu Isus: \"Ja sam Put i Istina i Život: nitko ne dolazi Ocu osim po meni.\""
 },
 {
 "id": 26046,
@@ -646,7 +621,7 @@
 "verse": 32,
 "category": "truth",
 "en": "And ye shall know the truth, and the truth shall make you free.",
-"hr": "upoznat ćete istinu i istina će vas osloboditi.\""
+"hr": "Upoznat ćete istinu i istina će vas osloboditi."
 },
 {
 "id": 26418,
@@ -664,7 +639,7 @@
 "verse": 10,
 "category": "life",
 "en": "The thief cometh not, but for to steal, and to kill, and to destroy: I am come that they might have life, and that they might have it more abundantly.",
-"hr": "Kradljivac dolazi samo da ukrade, zakolje i pogubi. Ja dođoh da život imaju, u izobilju da ga imaju.\""
+"hr": "Kradljivac dolazi samo da ukrade, zakolje i pogubi. Ja dođoh da život imaju, u izobilju da ga imaju."
 },
 {
 "id": 26509,
@@ -691,7 +666,7 @@
 "verse": 25,
 "category": "resurrection",
 "en": "Jesus said unto her, I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live:",
-"hr": "Reče joj Isus: \"Ja sam uskrsnuće i život: tko u mene vjeruje, ako i umre, živjet će."
+"hr": "Reče joj Isus: \"Ja sam uskrsnuće i život: tko u mene vjeruje, ako i umre, živjet će.\""
 },
 {
 "id": 26665,
@@ -709,7 +684,7 @@
 "verse": 35,
 "category": "love",
 "en": "By this shall all men know that ye are my disciples, if ye have love one to another.",
-"hr": "Po ovom će svi znati da ste moji učenici: ako budete imali ljubavi jedni za druge.\""
+"hr": "Po ovom će svi znati da ste moji učenici: ako budete imali ljubavi jedni za druge."
 },
 {
 "id": 26670,
@@ -718,7 +693,7 @@
 "verse": 1,
 "category": "comfort",
 "en": "Let not your heart be troubled: ye believe in God, believe also in me.",
-"hr": "\"Neka se ne uznemiruje srce vaše! Vjerujte u Boga i u mene vjerujte!"
+"hr": "Neka se ne uznemiruje srce vaše! Vjerujte u Boga i u mene vjerujte!"
 },
 {
 "id": 26696,
@@ -754,7 +729,7 @@
 "verse": 33,
 "category": "courage",
 "en": "These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world.",
-"hr": "To vam rekoh da u meni mir imate. U svijetu imate muku, ali hrabri budite - ja sam pobijedio svijet!\""
+"hr": "To vam rekoh da u meni mir imate. U svijetu imate muku, ali hrabri budite - ja sam pobijedio svijet!"
 },
 {
 "id": 26124,
@@ -781,7 +756,7 @@
 "verse": 24,
 "category": "worship",
 "en": "God is a Spirit: and they that worship him must worship him in spirit and in truth.",
-"hr": "Bog je duh i koji se njemu klanjaju, u duhu i istini treba da se klanjaju.\""
+"hr": "Bog je duh i koji se njemu klanjaju, u duhu i istini treba da se klanjaju."
 },
 {
 "id": 26293,
@@ -790,7 +765,7 @@
 "verse": 35,
 "category": "salvation",
 "en": "And Jesus said unto them, I am the bread of life: he that cometh to me shall never hunger; and he that believeth on me shall never thirst.",
-"hr": "Reče im Isus: \"Ja sam kruh života. Tko dolazi k meni, neće ogladnjeti; tko vjeruje u mene, neće ožednjeti nikada."
+"hr": "Reče im Isus: \"Ja sam kruh života. Tko dolazi k meni, neće ogladnjeti; tko vjeruje u mene, neće ožednjeti nikada.\""
 },
 {
 "id": 26897,
@@ -808,7 +783,7 @@
 "verse": 8,
 "category": "mission",
 "en": "But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judea, and in Samaria, and unto the uttermost part of the earth.",
-"hr": "Nego primit ćete snagu Duha Svetoga koji će sići na vas i bit ćete mi svjedoci u Jeruzalemu, po svoj Judeji i Samariji i sve do kraja zemlje.\""
+"hr": "Nego primit ćete snagu Duha Svetoga koji će sići na vas i bit ćete mi svjedoci u Jeruzalemu, po svoj Judeji i Samariji i sve do kraja zemlje."
 },
 {
 "id": 26988,
@@ -817,7 +792,7 @@
 "verse": 38,
 "category": "salvation",
 "en": "Then Peter said unto them, Repent, and be baptized every one of you in the name of Jesus Christ for the remission of sins, and ye shall receive the gift of the Holy Ghost.",
-"hr": "Petar će im: \"Obratite se i svatko od vas neka se krsti u ime Isusa Krista da vam se oproste grijesi i primit ćete dar, Duha Svetoga."
+"hr": "Petar će im: \"Obratite se i svatko od vas neka se krsti u ime Isusa Krista da vam se oproste grijesi i primit ćete dar, Duha Svetoga.\""
 },
 {
 "id": 27035,
@@ -826,7 +801,7 @@
 "verse": 12,
 "category": "salvation",
 "en": "Neither is there salvation in any other: for there is none other name under heaven given among men, whereby we must be saved.",
-"hr": "I nema ni u kome drugom spasenja. Nema uistinu pod nebom drugoga imena dana ljudima po kojemu se možemo spasiti.\""
+"hr": "I nema ni u kome drugom spasenja. Nema uistinu pod nebom drugoga imena dana ljudima po kojemu se možemo spasiti."
 },
 {
 "id": 27515,
@@ -891,15 +866,6 @@
 "en": "For I am persuaded, that neither death, nor life, nor angels, nor principalities, nor powers, nor things present, nor things to come, Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.",
 "hr": "Uvjeren sam doista: ni smrt ni život, ni anđeli ni vlasti, ni sadašnjost ni budućnost, ni sile, ni dubina ni visina, ni ikoji drugi stvor neće nas moći rastaviti od ljubavi Božje u Kristu Isusu Gospodinu našem.",
 "end_verse": 39
-},
-{
-"id": 28156,
-"book": "Romans",
-"chapter": 8,
-"verse": 39,
-"category": "love",
-"en": "Nor height, nor depth, nor any other creature, shall be able to separate us from the love of God, which is in Christ Jesus our Lord.",
-"hr": "ni dubina ni visina, ni ikoji drugi stvor neće nas moći rastaviti od ljubavi Božje u Kristu Isusu Gospodinu našem."
 },
 {
 "id": 28247,
@@ -997,7 +963,7 @@
 "chapter": 5,
 "verse": 7,
 "category": "faith",
-"en": "(For we walk by faith, not by sight:)",
+"en": "For we walk by faith, not by sight.",
 "hr": "Ta u vjeri hodimo, ne u gledanju."
 },
 {
@@ -1024,8 +990,9 @@
 "chapter": 4,
 "verse": 17,
 "category": "perseverance",
-"en": "For our light affliction, which is but for a moment, worketh for us a far more exceeding and eternal weight of glory;",
-"hr": "Ta ova malenkost naše časovite nevolje donosi nam obilato, sve obilatije, breme vječne slave"
+"en": "For our light affliction, which is but for a moment, worketh for us a far more exceeding and eternal weight of glory; While we look not at the things which are seen, but at the things which are not seen: for the things which are seen are temporal; but the things which are not seen are eternal.",
+"hr": "Ta ova malenkost naše časovite nevolje donosi nam obilato, sve obilatije, breme vječne slave jer nama nije do vidljivog nego do nevidljivog: ta vidljivo je privremeno, a nevidljivo - vječno.",
+"end_verse": 18
 },
 {
 "id": 28964,
@@ -1074,15 +1041,6 @@
 "end_verse": 23
 },
 {
-"id": 29186,
-"book": "Galatians",
-"chapter": 5,
-"verse": 23,
-"category": "fruit",
-"en": "Meekness, temperance: against such there is no law.",
-"hr": "blagost, uzdržljivost. Protiv tih nema zakona."
-},
-{
 "id": 29198,
 "book": "Galatians",
 "chapter": 6,
@@ -1090,15 +1048,6 @@
 "category": "perseverance",
 "en": "And let us not be weary in well doing: for in due season we shall reap, if we faint not.",
 "hr": "Neka nam ne dozlogrdi činiti dobro: ako ne sustanemo, u svoje ćemo vrijeme žeti!"
-},
-{
-"id": 29214,
-"book": "Ephesians",
-"chapter": 1,
-"verse": 7,
-"category": "redemption",
-"en": "In whom we have redemption through his blood, the forgiveness of sins, according to the riches of his grace;",
-"hr": "u kome, njegovom krvlju, imamo otkupljenje, otpuštenje prijestupa po bogatstvu njegove milosti."
 },
 {
 "id": 29240,
@@ -1198,7 +1147,7 @@
 "verse": 6,
 "category": "perseverance",
 "en": "Being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ:",
-"hr": "uvjeren u ovo: Onaj koji otpoče u vama dobro djelo, dovršit će ga do Dana Krista Isusa."
+"hr": "Uvjeren u ovo: Onaj koji otpoče u vama dobro djelo, dovršit će ga do Dana Krista Isusa."
 },
 {
 "id": 29395,
@@ -1207,7 +1156,7 @@
 "verse": 3,
 "category": "humility",
 "en": "Let nothing be done through strife or vainglory; but in lowliness of mind let each esteem other better than themselves.",
-"hr": "nikakvo suparništvo ni umišljenost, nego - u poniznosti jedni druge smatrajte višima od sebe;"
+"hr": "Nikakvo suparništvo ni umišljenost, nego - u poniznosti jedni druge smatrajte višima od sebe;"
 },
 {
 "id": 29436,
@@ -1216,7 +1165,7 @@
 "verse": 14,
 "category": "perseverance",
 "en": "I press toward the mark for the prize of the high calling of God in Christ Jesus.",
-"hr": "k cilju hitim, k nagradi višnjeg poziva Božjeg u Kristu Isusu."
+"hr": "K cilju hitim, k nagradi višnjeg poziva Božjeg u Kristu Isusu."
 },
 {
 "id": 29541,
@@ -1237,13 +1186,14 @@
 "hr": "Za onim gore težite, ne za zemaljskim!"
 },
 {
-"id": 29531,
+"id": 29530,
 "book": "Colossians",
 "chapter": 3,
-"verse": 13,
+"verse": 12,
 "category": "forgiveness",
-"en": "Forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye.",
-"hr": "te podnosite jedni druge praštajući ako tko ima protiv koga kakvu pritužbu! Kao što je Gospodin vama oprostio, tako i vi!"
+"en": "Put on therefore, as the elect of God, holy and beloved, bowels of mercies, kindness, humbleness of mind, meekness, longsuffering; Forbearing one another, and forgiving one another, if any man have a quarrel against any: even as Christ forgave you, so also do ye.",
+"hr": "Zaodjenite se dakle - kao izabranici Božji, sveti i ljubljeni - u milosrdno srce, dobrostivost, poniznost, blagost, strpljivost te podnosite jedni druge praštajući ako tko ima protiv koga kakvu pritužbu! Kao što je Gospodin vama oprostio, tako i vi!",
+"end_verse": 13
 },
 {
 "id": 29483,
@@ -1252,7 +1202,7 @@
 "verse": 17,
 "category": "deity",
 "en": "And he is before all things, and by him all things consist.",
-"hr": "on je prije svega i sve stoji u njemu."
+"hr": "On je prije svega i sve stoji u njemu."
 },
 {
 "id": 29638,
@@ -1342,7 +1292,7 @@
 "verse": 5,
 "category": "salvation",
 "en": "Not by works of righteousness which we have done, but according to his mercy he saved us, by the washing of regeneration, and renewing of the Holy Ghost;",
-"hr": "on nas spasi ne po djelima što ih u pravednosti mi učinismo, nego po svojem milosrđu: kupelji novoga rođenja i obnavljanja po Duhu Svetom"
+"hr": "On nas spasi ne po djelima što ih u pravednosti mi učinismo, nego po svojem milosrđu: kupelji novoga rođenja i obnavljanja po Duhu Svetom"
 },
 {
 "id": 30027,
@@ -1605,7 +1555,7 @@
 "verse": 20,
 "category": "salvation",
 "en": "Behold, I stand at the door, and knock: if any man hear my voice, and open the door, I will come in to him, and will sup with him, and he with me.",
-"hr": "Evo, na vratima stojim i kucam; posluša li tko glas moj i otvori mi vrata, unići ću k njemu i večerati s njim i on sa mnom.\""
+"hr": "Evo, na vratima stojim i kucam; posluša li tko glas moj i otvori mi vrata, unići ću k njemu i večerati s njim i on sa mnom."
 },
 {
 "id": 31058,
@@ -1614,7 +1564,7 @@
 "verse": 4,
 "category": "hope",
 "en": "And God shall wipe away all tears from their eyes; and there shall be no more death, neither sorrow, nor crying, neither shall there be any more pain: for the former things are passed away.",
-"hr": "I otrt će im svaku suzu s očiju te smrti više neće biti, ni tuge, ni jauka, ni boli više neće biti jer - prijašnje uminu.\""
+"hr": "I otrt će im svaku suzu s očiju te smrti više neće biti, ni tuge, ni jauka, ni boli više neće biti jer - prijašnje uminu."
 },
 {
 "id": 31094,
@@ -1623,7 +1573,7 @@
 "verse": 13,
 "category": "deity",
 "en": "I am Alpha and Omega, the beginning and the end, the first and the last.",
-"hr": "\"Ja sam Alfa i Omega, Prvi i Posljednji, Početak i Svršetak!"
+"hr": "Ja sam Alfa i Omega, Prvi i Posljednji, Početak i Svršetak!"
 },
 {
 "id": 1,
@@ -1659,7 +1609,7 @@
 "verse": 14,
 "category": "trust",
 "en": "The Lord shall fight for you, and ye shall hold your peace.",
-"hr": "Jahve će se boriti za vas. Budite mirni!\""
+"hr": "Jahve će se boriti za vas. Budite mirni!"
 },
 {
 "id": 2055,
@@ -1677,7 +1627,7 @@
 "verse": 6,
 "category": "courage",
 "en": "Be strong and of a good courage, fear not, nor be afraid of them: for the Lord thy God, he it is that doth go with thee; he will not fail thee, nor forsake thee.",
-"hr": ""
+"hr": "Ohrabrite se i budite odlučni! Ne bojte se i nemojte predati pred njima. Ta sam Jahve, Bog tvoj, ide s tobom; neće te zapustiti niti će te ostaviti."
 },
 {
 "id": 5737,
@@ -1686,7 +1636,7 @@
 "verse": 8,
 "category": "courage",
 "en": "And the Lord, he it is that doth go before thee; he will be with thee, he will not fail thee, neither forsake thee: fear not, neither be dismayed.",
-"hr": "Sam Jahve ide pred tobom; on će s tobom biti; neće te zapustiti niti će te ostaviti. Ne boj se i ne dršći!\""
+"hr": "Sam Jahve ide pred tobom; on će s tobom biti; neće te zapustiti niti će te ostaviti. Ne boj se i ne dršći!"
 },
 {
 "id": 5092,
@@ -1704,7 +1654,7 @@
 "verse": 15,
 "category": "commitment",
 "en": "And if it seem evil unto you to serve the Lord, choose you this day whom ye will serve; whether the gods which your fathers served that were on the other side of the flood, or the gods of the Amorites, in whose land ye dwell: but as for me and my house, we will serve the Lord.",
-"hr": "Međutim, ako vam se ne sviđa služiti Jahvi, onda danas izaberite kome ćete služiti: možda bogovima kojima su služili vaši oci s onu stranu Rijeke ili bogovima Amorejaca u čijoj zemlji sada prebivate. Ja i moj dom služit ćemo Jahvi.\""
+"hr": "Međutim, ako vam se ne sviđa služiti Jahvi, onda danas izaberite kome ćete služiti: možda bogovima kojima su služili vaši oci s onu stranu Rijeke ili bogovima Amorejaca u čijoj zemlji sada prebivate. Ja i moj dom služit ćemo Jahvi."
 },
 {
 "id": 7603,
@@ -1722,7 +1672,7 @@
 "verse": 47,
 "category": "trust",
 "en": "And all this assembly shall know that the Lord saveth not with sword and spear: for the battle is the Lord’s, and he will give you into our hands.",
-"hr": "I sav će ovaj zbor znati da Jahve ne daje pobjedu mačem ni kopljem, jer je Jahve gospodar bitke i on vas predaje u naše ruke.\""
+"hr": "I sav će ovaj zbor znati da Jahve ne daje pobjedu mačem ni kopljem, jer je Jahve gospodar bitke i on vas predaje u naše ruke."
 },
 {
 "id": 8634,
@@ -1731,7 +1681,7 @@
 "verse": 31,
 "category": "trust",
 "en": "As for God, his way is perfect; the word of the Lord is tried: he is a buckler to all them that trust in him.",
-"hr": "Savršeni su puti Gospodnji, i riječ je Jahvina ognjem kušana. on je štit svima, samo on, koji se k njemu utječu."
+"hr": "Savršeni su puti Gospodnji, i riječ je Jahvina ognjem kušana. On je štit svima, samo on, koji se k njemu utječu."
 },
 {
 "id": 10832,
@@ -1776,7 +1726,7 @@
 "verse": 21,
 "category": "trust",
 "en": "And said, Naked came I out of my mother’s womb, and naked shall I return thither: the Lord gave, and the Lord hath taken away; blessed be the name of the Lord.",
-"hr": "i reče: \"Go iziđoh iz krila majčina, go ću se onamo i vratiti. Jahve dao, Jahve oduzeo! Blagoslovljeno ime Jahvino!\""
+"hr": "I reče: \"Go iziđoh iz krila majčina, go ću se onamo i vratiti. Jahve dao, Jahve oduzeo! Blagoslovljeno ime Jahvino!\""
 },
 {
 "id": 13925,
@@ -1785,7 +1735,7 @@
 "verse": 2,
 "category": "sovereignty",
 "en": "I know that thou canst do every thing, and that no thought can be withholden from thee.",
-"hr": "\"Ja znadem, moć je tvoja bezgranična: što god naumiš, to izvesti možeš."
+"hr": "Ja znadem, moć je tvoja bezgranična: što god naumiš, to izvesti možeš."
 },
 {
 "id": 13941,
@@ -1793,17 +1743,9 @@
 "chapter": 1,
 "verse": 1,
 "category": "wisdom",
-"en": "Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful.",
-"hr": "Blago čovjeku koji ne slijedi savjeta opakih, ne staje na putu grešničkom i ne sjeda u zbor podrugljivaca,"
-},
-{
-"id": 13942,
-"book": "Psalms",
-"chapter": 1,
-"verse": 2,
-"category": "wisdom",
-"en": "But his delight is in the law of the Lord; and in his law doth he meditate day and night.",
-"hr": "već uživa u Zakonu Jahvinu, o Zakonu njegovu misli dan i noć."
+"en": "Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful. But his delight is in the law of the Lord; and in his law doth he meditate day and night.",
+"hr": "Blago čovjeku koji ne slijedi savjeta opakih, ne staje na putu grešničkom i ne sjeda u zbor podrugljivaca, već uživa u Zakonu Jahvinu, o Zakonu njegovu misli dan i noć.",
+"end_verse": 2
 },
 {
 "id": 13974,
@@ -1812,7 +1754,8 @@
 "verse": 8,
 "category": "peace",
 "en": "I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety.",
-"hr": "Čim legnem, odmah u miru i usnem, jer mi samo ti, o Jahve, daješ miran počinak."
+"hr": "Čim legnem, odmah u miru i usnem, jer mi samo ti, o Jahve, daješ miran počinak.",
+"hr_ref": "4:9"
 },
 {
 "id": 13977,
@@ -1821,7 +1764,8 @@
 "verse": 3,
 "category": "prayer",
 "en": "My voice shalt thou hear in the morning, O Lord; in the morning will I direct my prayer unto thee, and will look up.",
-"hr": "Jahve, zorom glas mi već čuješ, zorom ti već lijem molitve u nadi čekajuć'."
+"hr": "Jahve, zorom glas mi već čuješ, zorom ti već lijem molitve u nadi čekajuć'.",
+"hr_ref": "5:4"
 },
 {
 "id": 14014,
@@ -1830,7 +1774,8 @@
 "verse": 1,
 "category": "worship",
 "en": "O Lord our Lord, how excellent is thy name in all the earth! who hast set thy glory above the heavens.",
-"hr": "Jahve, Gospode naš, divno je ime tvoje po svoj zemlji, veličanstvom nebo natkriljuješ!"
+"hr": "Jahve, Gospode naš, divno je ime tvoje po svoj zemlji, veličanstvom nebo natkriljuješ!",
+"hr_ref": "8:2"
 },
 {
 "id": 14080,
@@ -1839,7 +1784,8 @@
 "verse": 5,
 "category": "trust",
 "en": "But I have trusted in thy mercy; my heart shall rejoice in thy salvation.",
-"hr": "Ja se u tvoju dobrotu uzdam, nek' mi se srce raduje spasenju tvome! Pjevat ću Jahvi koji mi učini dobro, pjevat ću imenu Jahve Svevišnjeg!"
+"hr": "Ja se u tvoju dobrotu uzdam, nek' mi se srce raduje spasenju tvome! Pjevat ću Jahvi koji mi učini dobro, pjevat ću imenu Jahve Svevišnjeg!",
+"hr_ref": "13:6"
 },
 {
 "id": 14101,
@@ -1867,7 +1813,8 @@
 "verse": 1,
 "category": "creation",
 "en": "The heavens declare the glory of God; and the firmament sheweth his handywork.",
-"hr": "Nebesa slavu Božju kazuju, naviješta svod nebeski djelo ruku njegovih."
+"hr": "Nebesa slavu Božju kazuju, naviješta svod nebeski djelo ruku njegovih.",
+"hr_ref": "19:2"
 },
 {
 "id": 14190,
@@ -1876,7 +1823,8 @@
 "verse": 7,
 "category": "trust",
 "en": "Some trust in chariots, and some in horses: but we will remember the name of the Lord our God.",
-"hr": "Jedni se hvale kolima bojnim, drugi konjima, mi imenom Jahve, Boga našega!"
+"hr": "Jedni se hvale kolima bojnim, drugi konjima, mi imenom Jahve, Boga našega!",
+"hr_ref": "20:8"
 },
 {
 "id": 14242,
@@ -1930,7 +1878,8 @@
 "verse": 5,
 "category": "joy",
 "en": "For his anger endureth but a moment; in his favour is life: weeping may endure for a night, but joy cometh in the morning.",
-"hr": "Jer samo za tren traje srdžba njegova, a čitav život dobrota njegova. Večer donese suze, a jutro klicanje."
+"hr": "Jer samo za tren traje srdžba njegova, a čitav život dobrota njegova. Večer donese suze, a jutro klicanje.",
+"hr_ref": "30:6"
 },
 {
 "id": 14364,
@@ -1948,7 +1897,8 @@
 "verse": 4,
 "category": "comfort",
 "en": "I sought the Lord, and he heard me, and delivered me from all my fears.",
-"hr": "Tražio sam Jahvu, i on me usliša, izbavi me od straha svakoga."
+"hr": "Tražio sam Jahvu, i on me usliša, izbavi me od straha svakoga.",
+"hr_ref": "34:5"
 },
 {
 "id": 14397,
@@ -1957,7 +1907,8 @@
 "verse": 8,
 "category": "trust",
 "en": "O taste and see that the Lord is good: blessed is the man that trusteth in him.",
-"hr": "Kušajte i vidite kako dobar je Jahve: blago čovjeku koji se njemu utječe!"
+"hr": "Kušajte i vidite kako dobar je Jahve: blago čovjeku koji se njemu utječe!",
+"hr_ref": "34:9"
 },
 {
 "id": 14406,
@@ -1966,7 +1917,8 @@
 "verse": 17,
 "category": "comfort",
 "en": "The righteous cry, and the Lord heareth, and delivereth them out of all their troubles.",
-"hr": "Pravednici zazivaju, i Jahve ih čuje, izbavlja ih iz svih tjeskoba."
+"hr": "Pravednici zazivaju, i Jahve ih čuje, izbavlja ih iz svih tjeskoba.",
+"hr_ref": "34:18"
 },
 {
 "id": 14408,
@@ -1975,7 +1927,8 @@
 "verse": 19,
 "category": "perseverance",
 "en": "Many are the afflictions of the righteous: but the Lord delivereth him out of them all.",
-"hr": "Mnoge nevolje ima pravednik, ali ga Jahve od svih izbavlja."
+"hr": "Mnoge nevolje ima pravednik, ali ga Jahve od svih izbavlja.",
+"hr_ref": "34:20"
 },
 {
 "id": 14458,
@@ -1993,7 +1946,8 @@
 "verse": 1,
 "category": "patience",
 "en": "I waited patiently for the Lord; and he inclined unto me, and heard my cry.",
-"hr": "Uzdah se u Jahvu uzdanjem silnim, i on se k meni prignu i usliša vapaj moj."
+"hr": "Uzdah se u Jahvu uzdanjem silnim, i on se k meni prignu i usliša vapaj moj.",
+"hr_ref": "40:2"
 },
 {
 "id": 14528,
@@ -2002,7 +1956,8 @@
 "verse": 2,
 "category": "deliverance",
 "en": "He brought me up also out of an horrible pit, out of the miry clay, and set my feet upon a rock, and established my goings.",
-"hr": "Izvuče me iz jame propasti, iz blata kalnoga; noge mi stavi na hridinu, korake moje ukrijepi."
+"hr": "Izvuče me iz jame propasti, iz blata kalnoga; noge mi stavi na hridinu, korake moje ukrijepi.",
+"hr_ref": "40:3"
 },
 {
 "id": 14557,
@@ -2011,7 +1966,8 @@
 "verse": 1,
 "category": "longing for God",
 "en": "As the hart panteth after the water brooks, so panteth my soul after thee, O God.",
-"hr": "Kao što košuta žudi za izvor-vodom, tako duša moja čezne, Bože, za tobom."
+"hr": "Kao što košuta žudi za izvor-vodom, tako duša moja čezne, Bože, za tobom.",
+"hr_ref": "42:2"
 },
 {
 "id": 14567,
@@ -2020,7 +1976,8 @@
 "verse": 11,
 "category": "hope",
 "en": "Why art thou cast down, O my soul? and why art thou disquieted within me? hope thou in God: for I shall yet praise him, who is the health of my countenance, and my God.",
-"hr": "Što si mi, dušo, klonula i što jecaš u meni? U Boga se uzdaj, jer opet ću ga slaviti, spasenje svoje, Boga svog!"
+"hr": "Što si mi, dušo, klonula i što jecaš u meni? U Boga se uzdaj, jer opet ću ga slaviti, spasenje svoje, Boga svog!",
+"hr_ref": "42:12"
 },
 {
 "id": 14625,
@@ -2029,7 +1986,8 @@
 "verse": 10,
 "category": "peace",
 "en": "Be still, and know that I am God: I will be exalted among the heathen, I will be exalted in the earth.",
-"hr": "Prestanite i znajte da sam ja Bog, uzvišen nad pucima, nad svom zemljom uzvišen!"
+"hr": "Prestanite i znajte da sam ja Bog, uzvišen nad pucima, nad svom zemljom uzvišen!",
+"hr_ref": "46:11"
 },
 {
 "id": 14702,
@@ -2038,7 +1996,8 @@
 "verse": 10,
 "category": "renewal",
 "en": "Create in me a clean heart, O God; and renew a right spirit within me.",
-"hr": "Čisto srce stvori mi, Bože, i duh postojan obnovi u meni!"
+"hr": "Čisto srce stvori mi, Bože, i duh postojan obnovi u meni!",
+"hr_ref": "51:12"
 },
 {
 "id": 14764,
@@ -2047,7 +2006,8 @@
 "verse": 8,
 "category": "comfort",
 "en": "Thou tellest my wanderings: put thou my tears into thy bottle: are they not in thy book?",
-"hr": "Ti izbroji dane mog progonstva, sabrao si suze moje u mijehu svom. Nije li sve zapisano u knjizi tvojoj?"
+"hr": "Ti izbroji dane mog progonstva, sabrao si suze moje u mijehu svom. Nije li sve zapisano u knjizi tvojoj?",
+"hr_ref": "56:9"
 },
 {
 "id": 14770,
@@ -2056,7 +2016,8 @@
 "verse": 1,
 "category": "protection",
 "en": "Be merciful unto me, O God, be merciful unto me: for my soul trusteth in thee: yea, in the shadow of thy wings will I make my refuge, until these calamities be overpast.",
-"hr": "Smiluj mi se, Bože, o smiluj se meni jer mi se duša utječe tebi! U sjenu tvojih krila zaklanjam se dok pogibao ne mine."
+"hr": "Smiluj mi se, Bože, o smiluj se meni jer mi se duša utječe tebi! U sjenu tvojih krila zaklanjam se dok pogibao ne mine.",
+"hr_ref": "57:2"
 },
 {
 "id": 14822,
@@ -2065,7 +2026,8 @@
 "verse": 2,
 "category": "comfort",
 "en": "From the end of the earth will I cry unto thee, when my heart is overwhelmed: lead me to the rock that is higher than I.",
-"hr": "S kraja zemlje vapijem k tebi jer mi srce klonu. Dignut ćeš me na liticu i pokoj mi dati,"
+"hr": "S kraja zemlje vapijem k tebi jer mi srce klonu. Dignut ćeš me na liticu i pokoj mi dati,",
+"hr_ref": "61:3"
 },
 {
 "id": 14829,
@@ -2074,7 +2036,8 @@
 "verse": 1,
 "category": "trust",
 "en": "Truly my soul waiteth upon God: from him cometh my salvation.",
-"hr": "Samo je u Bogu mir, dušo moja, samo je u njemu spasenje."
+"hr": "Samo je u Bogu mir, dušo moja, samo je u njemu spasenje.",
+"hr_ref": "62:2"
 },
 {
 "id": 14833,
@@ -2083,7 +2046,8 @@
 "verse": 5,
 "category": "trust",
 "en": "My soul, wait thou only upon God; for my expectation is from him.",
-"hr": "Samo je u Bogu mir, dušo moja, samo je u njemu nada moja."
+"hr": "Samo je u Bogu mir, dušo moja, samo je u njemu nada moja.",
+"hr_ref": "62:6"
 },
 {
 "id": 14836,
@@ -2091,8 +2055,9 @@
 "chapter": 62,
 "verse": 8,
 "category": "trust",
-"en": "Trust in him at all times; ye people, pour out your heart before him: God is a refuge for us. Selah.",
-"hr": "U nj se, narode, uzdaj u svako doba; pred njim srca izlijevajte: Bog je naše utočište!"
+"en": "Trust in him at all times; ye people, pour out your heart before him: God is a refuge for us.",
+"hr": "U nj se, narode, uzdaj u svako doba; pred njim srca izlijevajte: Bog je naše utočište!",
+"hr_ref": "62:9"
 },
 {
 "id": 15271,
@@ -2101,7 +2066,8 @@
 "verse": 11,
 "category": "provision",
 "en": "For the Lord God is a sun and shield: the Lord will give grace and glory: no good thing will he withhold from them that walk uprightly.",
-"hr": "Jahve, Bog, sunce je i štit: on daje milost i slavu. Ne uskraćuje Jahve dobara onima koji idu u nedužnosti."
+"hr": "Jahve, Bog, sunce je i štit: on daje milost i slavu. Ne uskraćuje Jahve dobara onima koji idu u nedužnosti.",
+"hr_ref": "84:12"
 },
 {
 "id": 15290,
@@ -2128,7 +2094,7 @@
 "verse": 17,
 "category": "blessing",
 "en": "And let the beauty of the Lord our God be upon us: and establish thou the work of our hands upon us; yea, the work of our hands establish thou it.",
-"hr": "Dobrota Jahve, Boga našega, nek' bude nad nama daj da nam uspije djelo naših ruku, djelo ruku naših nek' uspije."
+"hr": "Dobrota Jahve, Boga našega, nek' bude nad nama; daj da nam uspije djelo naših ruku, djelo ruku naših nek' uspije."
 },
 {
 "id": 15451,
@@ -2527,13 +2493,14 @@
 "hr": "Upućuj dijete prema njegovu putu, pa kad i ostari, neće odstupiti od njega."
 },
 {
-"id": 17063,
+"id": 17062,
 "book": "Proverbs",
 "chapter": 23,
-"verse": 18,
+"verse": 17,
 "category": "hope",
-"en": "For surely there is an end; and thine expectation shall not be cut off.",
-"hr": "jer imat ćeš budućnost i tvoja nada neće propasti."
+"en": "Let not thine heart envy sinners: but be thou in the fear of the Lord all the day long. For surely there is an end; and thine expectation shall not be cut off.",
+"hr": "Neka ti srce ne zavidi grešnicima, nego neka ti uvijek bude u strahu Gospodnjem, jer imat ćeš budućnost i tvoja nada neće propasti.",
+"end_verse": 18
 },
 {
 "id": 17171,
@@ -2605,7 +2572,7 @@
 "verse": 11,
 "category": "purpose",
 "en": "He hath made every thing beautiful in his time: also he hath set the world in their heart, so that no man can find out the work that God maketh from the beginning to the end.",
-"hr": "Sve što on čini prikladno je u svoje vrijeme; ali iako je dopustio čovjeku uvid u vjekove, čovjek ne može dokučiti djela koja Boga čini od početka do kraja."
+"hr": "Sve što on čini prikladno je u svoje vrijeme; ali iako je dopustio čovjeku uvid u vjekove, čovjek ne može dokučiti djela koja Bog čini od početka do kraja."
 },
 {
 "id": 17391,
@@ -2668,7 +2635,7 @@
 "verse": 8,
 "category": "scripture",
 "en": "The grass withereth, the flower fadeth: but the word of our God shall stand for ever.",
-"hr": "Sahne trava, vene cvijet, ali riječ Boga našeg ostaje dovijeka.\""
+"hr": "Sahne trava, vene cvijet, ali riječ Boga našeg ostaje dovijeka."
 },
 {
 "id": 18449,
@@ -2704,7 +2671,7 @@
 "verse": 1,
 "category": "identity",
 "en": "But now thus saith the Lord that created thee, O Jacob, and he that formed thee, O Israel, Fear not: for I have redeemed thee, I have called thee by thy name; thou art mine.",
-"hr": "Sada ovako govori Jahve, koji te stvorio, Jakove, koji te sazdao, Izraele: \"Ne boj se, jer ja sam te otkupio; imenom sam te zazvao: ti si moj!"
+"hr": "Sada ovako govori Jahve, koji te stvorio, Jakove, koji te sazdao, Izraele: \"Ne boj se, jer ja sam te otkupio; imenom sam te zazvao: ti si moj!\""
 },
 {
 "id": 18524,
@@ -2740,7 +2707,7 @@
 "verse": 17,
 "category": "protection",
 "en": "No weapon that is formed against thee shall prosper; and every tongue that shall rise against thee in judgment thou shalt condemn. This is the heritage of the servants of the Lord, and their righteousness is of me, saith the Lord.",
-"hr": "Neće uspjeti oružje protiv tebe skovano. Dokazat ćeš da je zao svaki jezik što na te udari na sudu. To je baština slugu Jahvinih, to im je pobjeda od mene\" - riječ je Jahvina."
+"hr": "Neće uspjeti oružje protiv tebe skovano. Dokazat ćeš da je zao svaki jezik što na te udari na sudu. To je baština slugu Jahvinih, to im je pobjeda od mene - riječ je Jahvina."
 },
 {
 "id": 18798,
@@ -2758,7 +2725,8 @@
 "verse": 8,
 "category": "identity",
 "en": "But now, O Lord, thou art our father; we are the clay, and thou our potter; and we all are the work of thy hand.",
-"hr": "Pa ipak, naš si otac, o Jahve: mi smo glina, a ti si naš lončar - svi smo mi djelo ruku tvojih."
+"hr": "Pa ipak, naš si otac, o Jahve: mi smo glina, a ti si naš lončar - svi smo mi djelo ruku tvojih.",
+"hr_ref": "64:7"
 },
 {
 "id": 18952,
@@ -2811,17 +2779,9 @@
 "chapter": 3,
 "verse": 22,
 "category": "faithfulness",
-"en": "It is of the Lord’s mercies that we are not consumed, because his compassions fail not.",
-"hr": "Dobrota Jahvina nije nestala, milosrđe njegovo nije presušilo."
-},
-{
-"id": 20378,
-"book": "Lamentations",
-"chapter": 3,
-"verse": 23,
-"category": "faithfulness",
-"en": "They are new every morning: great is thy faithfulness.",
-"hr": "Oni se obnavljaju svako jutro: tvoja je vjernost velika!"
+"en": "It is of the Lord’s mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.",
+"hr": "Dobrota Jahvina nije nestala, milosrđe njegovo nije presušilo. Oni se obnavljaju svako jutro: tvoja je vjernost velika!",
+"end_verse": 23
 },
 {
 "id": 21386,
@@ -2848,7 +2808,8 @@
 "verse": 22,
 "category": "protection",
 "en": "My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.",
-"hr": "Daniel odgovori: \"O kralju, živ bio dovijeka!"
+"hr": "Moj je Bog poslao svog Anđela; zatvorio je ralje lavovima te mi ne naudiše, jer sam nedužan pred njim. Pa i pred tobom, o kralju, ja sam bez krivice.",
+"hr_ref": "6:23"
 },
 {
 "id": 22171,
@@ -2857,7 +2818,7 @@
 "verse": 3,
 "category": "knowing God",
 "en": "Then shall we know, if we follow on to know the Lord: his going forth is prepared as the morning; and he shall come unto us as the rain, as the latter and former rain unto the earth.",
-"hr": "Težimo da upoznamo Jahvu: k'o zora pouzdan mu dolazak. On će nam doći poput dažda jesenskog, poput kiše proljetne što natapa zemlju.\""
+"hr": "Težimo da upoznamo Jahvu: k'o zora pouzdan mu dolazak. On će nam doći poput dažda jesenskog, poput kiše proljetne što natapa zemlju."
 },
 {
 "id": 22337,
@@ -2892,8 +2853,8 @@
 "chapter": 3,
 "verse": 19,
 "category": "strength",
-"en": "The Lord God is my strength, and he will make my feet like hinds’ feet, and he will make me to walk upon mine high places. To the chief singer on my stringed instruments.",
-"hr": "Jahve, moj Gospod, moja je snaga, on mi daje noge poput košutinih i vodi me na visine. Zborovođi. Na žičanim glazbalima."
+"en": "The Lord God is my strength, and he will make my feet like hinds’ feet, and he will make me to walk upon mine high places.",
+"hr": "Jahve, moj Gospod, moja je snaga, on mi daje noge poput košutinih i vodi me na visine."
 },
 {
 "id": 22838,
@@ -2911,7 +2872,7 @@
 "verse": 9,
 "category": "blessing",
 "en": "The glory of this latter house shall be greater than of the former, saith the Lord of hosts: and in this place will I give peace, saith the Lord of hosts.",
-"hr": "'Slava ovoga drugog Doma bit će veća nego prvoga' - riječ je Jahve nad Vojskama. 'I na ovom ću mjestu dati mir' - riječ je Jahve nad Vojskama.\""
+"hr": "'Slava ovoga drugog Doma bit će veća nego prvoga' - riječ je Jahve nad Vojskama. 'I na ovom ću mjestu dati mir' - riječ je Jahve nad Vojskama."
 },
 {
 "id": 22929,
@@ -2983,7 +2944,7 @@
 "verse": 9,
 "category": "prayer",
 "en": "After this manner therefore pray ye: Our Father which art in heaven, Hallowed be thy name.",
-"hr": "Vi, dakle, ovako molite: 'Oče naš, koji jesi na nebesima! Sveti se ime tvoje!"
+"hr": "Vi, dakle, ovako molite: 'Oče naš, koji jesi na nebesima! Sveti se ime tvoje!'"
 },
 {
 "id": 23297,
@@ -2992,7 +2953,7 @@
 "verse": 14,
 "category": "forgiveness",
 "en": "For if ye forgive men their trespasses, your heavenly Father will also forgive you:",
-"hr": "\"Doista, ako vi otpustite ljudima njihove prijestupke, otpustit će i vama Otac vaš nebeski."
+"hr": "Doista, ako vi otpustite ljudima njihove prijestupke, otpustit će i vama Otac vaš nebeski."
 },
 {
 "id": 23304,
@@ -3001,7 +2962,7 @@
 "verse": 21,
 "category": "priorities",
 "en": "For where your treasure is, there will your heart be also.",
-"hr": "Doista, gdje ti je blago, ondje će ti biti i srce.\""
+"hr": "Doista, gdje ti je blago, ondje će ti biti i srce."
 },
 {
 "id": 23329,
@@ -3019,7 +2980,7 @@
 "verse": 37,
 "category": "mission",
 "en": "Then saith he unto his disciples, The harvest truly is plenteous, but the labourers are few;",
-"hr": "Tada reče svojim učenicima: \"Žetve je mnogo, a radnika malo."
+"hr": "Tada reče svojim učenicima: \"Žetve je mnogo, a radnika malo.\""
 },
 {
 "id": 23447,
@@ -3028,7 +2989,7 @@
 "verse": 29,
 "category": "providence",
 "en": "Are not two sparrows sold for a farthing? and one of them shall not fall on the ground without your Father.",
-"hr": "\"Ne prodaju li se dva vrapca za novčić? Pa ipak ni jedan od njih ne pada na zemlju bez Oca vašega."
+"hr": "Ne prodaju li se dva vrapca za novčić? Pa ipak ni jedan od njih ne pada na zemlju bez Oca vašega."
 },
 {
 "id": 23490,
@@ -3037,7 +2998,7 @@
 "verse": 30,
 "category": "rest",
 "en": "For my yoke is easy, and my burden is light.",
-"hr": "Uistinu, jaram je moj sladak i breme moje lako.\""
+"hr": "Uistinu, jaram je moj sladak i breme moje lako."
 },
 {
 "id": 23699,
@@ -3064,7 +3025,7 @@
 "verse": 3,
 "category": "humility",
 "en": "And said, Verily I say unto you, Except ye be converted, and become as little children, ye shall not enter into the kingdom of heaven.",
-"hr": "i reče: \"Zaista, kažem vam, ako se ne obratite i ne postanete kao djeca, nećete ući u kraljevstvo nebesko."
+"hr": "I reče: \"Zaista, kažem vam, ako se ne obratite i ne postanete kao djeca, nećete ući u kraljevstvo nebesko.\""
 },
 {
 "id": 23849,
@@ -3073,7 +3034,7 @@
 "verse": 22,
 "category": "prayer",
 "en": "And all things, whatsoever ye shall ask in prayer, believing, ye shall receive.",
-"hr": "I sve što zaištete u molitvi vjerujući, primit ćete.\""
+"hr": "I sve što zaištete u molitvi vjerujući, primit ćete."
 },
 {
 "id": 24030,
@@ -3082,7 +3043,7 @@
 "verse": 21,
 "category": "faithfulness",
 "en": "His lord said unto him, Well done, thou good and faithful servant: thou hast been faithful over a few things, I will make thee ruler over many things: enter thou into the joy of thy lord.",
-"hr": "Reče mu gospodar: 'Valjaš, slugo dobri i vjerni! U malome si bio vjeran, nad mnogim ću te postaviti! Uđi u radost gospodara svoga!'\""
+"hr": "Reče mu gospodar: 'Valjaš, slugo dobri i vjerni! U malome si bio vjeran, nad mnogim ću te postaviti! Uđi u radost gospodara svoga!'"
 },
 {
 "id": 24049,
@@ -3091,7 +3052,7 @@
 "verse": 40,
 "category": "service",
 "en": "And the King shall answer and say unto them, Verily I say unto you, Inasmuch as ye have done it unto one of the least of these my brethren, ye have done it unto me.",
-"hr": "A kralj će im odgovoriti: 'Zaista, kažem vam, što god učiniste jednomu od ove moje najmanje braće, meni učiniste!'\""
+"hr": "A kralj će im odgovoriti: 'Zaista, kažem vam, što god učiniste jednomu od ove moje najmanje braće, meni učiniste!'"
 },
 {
 "id": 24537,
@@ -3136,7 +3097,7 @@
 "verse": 30,
 "category": "love",
 "en": "And thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind, and with all thy strength: this is the first commandment.",
-"hr": "Zato ljubi Gospodina Boga svojega iz svega srca svojega, i iz sve duše svoje, i iz svega uma svoga, i iz sve snage svoje!\""
+"hr": "Zato ljubi Gospodina Boga svojega iz svega srca svojega, i iz sve duše svoje, i iz svega uma svoga, i iz sve snage svoje!"
 },
 {
 "id": 24705,
@@ -3154,7 +3115,7 @@
 "verse": 15,
 "category": "mission",
 "en": "And he said unto them, Go ye into all the world, and preach the gospel to every creature.",
-"hr": "I reče im: \"Pođite po svem svijetu, propovijedajte evanđelje svemu stvorenju."
+"hr": "I reče im: \"Pođite po svem svijetu, propovijedajte evanđelje svemu stvorenju.\""
 },
 {
 "id": 24931,
@@ -3163,7 +3124,7 @@
 "verse": 37,
 "category": "faith",
 "en": "For with God nothing shall be impossible.",
-"hr": "Ta Bogu ništa nije nemoguće!\""
+"hr": "Ta Bogu ništa nije nemoguće!"
 },
 {
 "id": 25178,
@@ -3181,7 +3142,7 @@
 "verse": 38,
 "category": "generosity",
 "en": "Give, and it shall be given unto you; good measure, pressed down, and shaken together, and running over, shall men give into your bosom. For with the same measure that ye mete withal it shall be measured to you again.",
-"hr": "Dajite i dat će vam se: mjera dobra, nabijena, natresena, preobilna dat će se u krilo vaše jer mjerom kojom mjerite vama će se zauzvrat mjeriti.\""
+"hr": "Dajite i dat će vam se: mjera dobra, nabijena, natresena, preobilna dat će se u krilo vaše jer mjerom kojom mjerite vama će se zauzvrat mjeriti."
 },
 {
 "id": 25325,
@@ -3190,7 +3151,7 @@
 "verse": 23,
 "category": "discipleship",
 "en": "And he said to them all, If any man will come after me, let him deny himself, and take up his cross daily, and follow me.",
-"hr": "A govoraše svima: \"Hoće li tko za mnom, neka se odrekne samoga sebe, neka danomice uzima križ svoj i neka ide za mnom."
+"hr": "A govoraše svima: \"Hoće li tko za mnom, neka se odrekne samoga sebe, neka danomice uzima križ svoj i neka ide za mnom.\""
 },
 {
 "id": 25415,
@@ -3199,7 +3160,7 @@
 "verse": 9,
 "category": "prayer",
 "en": "And I say unto you, Ask, and it shall be given you; seek, and ye shall find; knock, and it shall be opened unto you.",
-"hr": "\"I ja vama kažem: Ištite i dat će vam se! Tražite i naći ćete! Kucajte i otvorit će vam se!"
+"hr": "I ja vama kažem: Ištite i dat će vam se! Tražite i naći ćete! Kucajte i otvorit će vam se!"
 },
 {
 "id": 25485,
@@ -3217,7 +3178,7 @@
 "verse": 34,
 "category": "priorities",
 "en": "For where your treasure is, there will your heart be also.",
-"hr": "Doista, gdje vam je blago, ondje će vam i srce biti.\""
+"hr": "Doista, gdje vam je blago, ondje će vam i srce biti."
 },
 {
 "id": 25596,
@@ -3226,7 +3187,7 @@
 "verse": 7,
 "category": "redemption",
 "en": "I say unto you, that likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons, which need no repentance.",
-"hr": "Kažem vam, tako će na nebu biti veća radost zbog jednog obraćena grešnika nego li zbog devedeset i devet pravednika kojima ne treba obraćenja.\""
+"hr": "Kažem vam, tako će na nebu biti veća radost zbog jednog obraćena grešnika nego li zbog devedeset i devet pravednika kojima ne treba obraćenja."
 },
 {
 "id": 25716,
@@ -3244,7 +3205,7 @@
 "verse": 5,
 "category": "deity",
 "en": "And the light shineth in darkness; and the darkness comprehended it not.",
-"hr": "i svjetlo u tami svijetli i tama ga ne obuze."
+"hr": "I svjetlo u tami svijetli i tama ga ne obuze."
 },
 {
 "id": 26054,
@@ -3271,7 +3232,7 @@
 "verse": 36,
 "category": "salvation",
 "en": "He that believeth on the Son hath everlasting life: and he that believeth not the Son shall not see life; but the wrath of God abideth on him.",
-"hr": "Tko vjeruje u Sina, ima vječni život; a tko neće da vjeruje u Sina, neće vidjeti života; gnjev Božji ostaje na njemu.\""
+"hr": "Tko vjeruje u Sina, ima vječni život; a tko neće da vjeruje u Sina, neće vidjeti života; gnjev Božji ostaje na njemu."
 },
 {
 "id": 26235,
@@ -3280,7 +3241,7 @@
 "verse": 24,
 "category": "salvation",
 "en": "Verily, verily, I say unto you, He that heareth my word, and believeth on him that sent me, hath everlasting life, and shall not come into condemnation; but is passed from death unto life.",
-"hr": "\"Zaista, zaista, kažem vam: tko sluša moju riječ i vjeruje onomu koji me posla, ima život vječni i ne dolazi na sud, nego je prešao iz smrti u život."
+"hr": "Zaista, zaista, kažem vam: tko sluša moju riječ i vjeruje onomu koji me posla, ima život vječni i ne dolazi na sud, nego je prešao iz smrti u život."
 },
 {
 "id": 26295,
@@ -3307,16 +3268,17 @@
 "verse": 68,
 "category": "faith",
 "en": "Then Simon Peter answered him, Lord, to whom shall we go? thou hast the words of eternal life.",
-"hr": "Odgovori mu Šimun Petar: \"Gospodine, kome da idemo? Ti imaš riječi života vječnoga!"
+"hr": "Odgovori mu Šimun Petar: \"Gospodine, kome da idemo? Ti imaš riječi života vječnoga!\""
 },
 {
-"id": 26367,
+"id": 26366,
 "book": "John",
 "chapter": 7,
-"verse": 38,
+"verse": 37,
 "category": "spirit",
-"en": "He that believeth on me, as the scripture hath said, out of his belly shall flow rivers of living water.",
-"hr": "koji vjeruje u mene! Kao što reče Pismo: 'Rijeke će žive vode poteći iz njegove utrobe!'\""
+"en": "In the last day, that great day of the feast, Jesus stood and cried, saying, If any man thirst, let him come unto me, and drink. He that believeth on me, as the scripture hath said, out of his belly shall flow rivers of living water.",
+"hr": "U posljednji, veliki dan blagdana Isus stade i povika: \"Ako je tko žedan, neka dođe k meni! Neka pije koji vjeruje u mene! Kao što reče Pismo: 'Rijeke će žive vode poteći iz njegove utrobe!'\"",
+"end_verse": 38
 },
 {
 "id": 26413,
@@ -3325,7 +3287,7 @@
 "verse": 31,
 "category": "discipleship",
 "en": "Then said Jesus to those Jews which believed on him, If ye continue in my word, then are ye my disciples indeed;",
-"hr": "Tada Isus progovori Židovima koji mu povjerovaše: \"Ako ostanete u mojoj riječi, uistinu, moji ste učenici;"
+"hr": "Tada Isus progovori Židovima koji mu povjerovaše: \"Ako ostanete u mojoj riječi, uistinu, moji ste učenici;\""
 },
 {
 "id": 26466,
@@ -3343,7 +3305,7 @@
 "verse": 11,
 "category": "shepherd",
 "en": "I am the good shepherd: the good shepherd giveth his life for the sheep.",
-"hr": "\"Ja sam pastir dobri. Pastir dobri život svoj polaže za ovce."
+"hr": "Ja sam pastir dobri. Pastir dobri život svoj polaže za ovce."
 },
 {
 "id": 26550,
@@ -3352,7 +3314,7 @@
 "verse": 26,
 "category": "resurrection",
 "en": "And whosoever liveth and believeth in me shall never die. Believest thou this?",
-"hr": "I tko god živi i vjeruje u mene, neće umrijeti nikada. Vjeruješ li ovo?\""
+"hr": "I tko god živi i vjeruje u mene, neće umrijeti nikada. Vjeruješ li ovo?"
 },
 {
 "id": 26627,
@@ -3406,7 +3368,7 @@
 "verse": 15,
 "category": "obedience",
 "en": "If ye love me, keep my commandments.",
-"hr": "\"Ako me ljubite, zapovijedi ćete moje čuvati."
+"hr": "Ako me ljubite, zapovijedi ćete moje čuvati."
 },
 {
 "id": 26690,
@@ -3415,7 +3377,7 @@
 "verse": 21,
 "category": "obedience",
 "en": "He that hath my commandments, and keepeth them, he it is that loveth me: and he that loveth me shall be loved of my Father, and I will love him, and will manifest myself to him.",
-"hr": "Tko ima moje zapovijedi i čuva ih, taj me ljubi; a tko mene ljubi, njega će ljubiti Otac moj, i ja ću ljubiti njega i njemu se očitovati.\""
+"hr": "Tko ima moje zapovijedi i čuva ih, taj me ljubi; a tko mene ljubi, njega će ljubiti Otac moj, i ja ću ljubiti njega i njemu se očitovati."
 },
 {
 "id": 26704,
@@ -3469,7 +3431,7 @@
 "verse": 24,
 "category": "joy",
 "en": "Hitherto have ye asked nothing in my name: ask, and ye shall receive, that your joy may be full.",
-"hr": "Dosad niste iskali ništa u moje ime. Ištite i primit ćete da radost vaša bude potpuna!\""
+"hr": "Dosad niste iskali ništa u moje ime. Ištite i primit ćete da radost vaša bude potpuna!"
 },
 {
 "id": 26777,
@@ -3496,7 +3458,7 @@
 "verse": 21,
 "category": "salvation",
 "en": "And it shall come to pass, that whosoever shall call on the name of the Lord shall be saved.",
-"hr": "I tko god prizove ime Gospodnje bit će spašen.\""
+"hr": "I tko god prizove ime Gospodnje bit će spašen."
 },
 {
 "id": 27016,
@@ -3514,7 +3476,7 @@
 "verse": 29,
 "category": "obedience",
 "en": "Then Peter and the other apostles answered and said, We ought to obey God rather than men.",
-"hr": "Petar i apostoli odvrate: \"Treba se većma pokoravati Bogu negoli ljudima!"
+"hr": "Petar i apostoli odvrate: \"Treba se većma pokoravati Bogu negoli ljudima!\""
 },
 {
 "id": 27248,
@@ -3532,7 +3494,7 @@
 "verse": 34,
 "category": "impartiality",
 "en": "Then Peter opened his mouth, and said, Of a truth I perceive that God is no respecter of persons:",
-"hr": "Petar tada prozbori i reče: \"Sad uistinu shvaćam da Bog nije pristran,"
+"hr": "Petar tada prozbori i reče: \"Sad uistinu shvaćam da Bog nije pristran,\""
 },
 {
 "id": 27514,
@@ -3541,7 +3503,7 @@
 "verse": 30,
 "category": "salvation",
 "en": "And brought them out, and said, Sirs, what must I do to be saved?",
-"hr": "izvede ih i upita: \"Gospodo, što mi je činiti da se spasim?\""
+"hr": "Izvede ih i upita: \"Gospodo, što mi je činiti da se spasim?\""
 },
 {
 "id": 27651,
@@ -3550,7 +3512,7 @@
 "verse": 24,
 "category": "purpose",
 "en": "But none of these things move me, neither count I my life dear unto myself, so that I might finish my course with joy, and the ministry, which I have received of the Lord Jesus, to testify the gospel of the grace of God.",
-"hr": "Ali ni najmanje mi nije do života, samo da dovršim trku svoju i službu koju primih od Gospodina Isusa: svjedočiti za evanđelje milosti Božje.\""
+"hr": "Ali ni najmanje mi nije do života, samo da dovršim trku svoju i službu koju primih od Gospodina Isusa: svjedočiti za evanđelje milosti Božje."
 },
 {
 "id": 27662,
@@ -3559,7 +3521,7 @@
 "verse": 35,
 "category": "generosity",
 "en": "I have shewed you all things, how that so labouring ye ought to support the weak, and to remember the words of the Lord Jesus, how he said, It is more blessed to give than to receive.",
-"hr": "U svemu vam pokazah: tako se trudeći treba se zauzimati za nemoćne i na pameti imati riječi Gospodina Isusa jer on reče: 'Blaženije je davati nego primati.'\""
+"hr": "U svemu vam pokazah: tako se trudeći treba se zauzimati za nemoćne i na pameti imati riječi Gospodina Isusa jer on reče: 'Blaženije je davati nego primati.'"
 },
 {
 "id": 27967,
@@ -3649,7 +3611,7 @@
 "verse": 6,
 "category": "spirit",
 "en": "For to be carnally minded is death; but to be spiritually minded is life and peace.",
-"hr": "težnja je tijela smrt, a težnja Duha život i mir."
+"hr": "Težnja je tijela smrt, a težnja Duha život i mir."
 },
 {
 "id": 28128,
@@ -3937,7 +3899,7 @@
 "verse": 33,
 "category": "peace",
 "en": "For God is not the author of confusion, but of peace, as in all churches of the saints.",
-"hr": "jer Bog nije Bog nesklada, nego Bog mira. Kao u svim Crkvama svetih, žene na Sastancima neka šute."
+"hr": "Jer Bog nije Bog nesklada, nego Bog mira."
 },
 {
 "id": 28752,
@@ -4021,15 +3983,6 @@
 "hr": "To pak blago imamo u glinenim posudama da izvanredna ona snaga bude očito Božja, a ne od nas."
 },
 {
-"id": 28878,
-"book": "2 Corinthians",
-"chapter": 4,
-"verse": 18,
-"category": "perspective",
-"en": "While we look not at the things which are seen, but at the things which are not seen: for the things which are seen are temporal; but the things which are not seen are eternal.",
-"hr": "jer nama nije do vidljivog nego do nevidljivog: ta vidljivo je privremeno, a nevidljivo - vječno."
-},
-{
 "id": 28899,
 "book": "2 Corinthians",
 "chapter": 5,
@@ -4063,7 +4016,7 @@
 "verse": 5,
 "category": "thinking",
 "en": "Casting down imaginations, and every high thing that exalteth itself against the knowledge of God, and bringing into captivity every thought to the obedience of Christ;",
-"hr": "i svaku oholost koja se podiže protiv spoznanja Boga i zarobljujemo svaki um na pokornost Kristu;"
+"hr": "Obaramo mudrovanja i svaku oholost koja se podiže protiv spoznanja Boga i zarobljujemo svaki um na pokornost Kristu;"
 },
 {
 "id": 29033,
@@ -4161,8 +4114,9 @@
 "chapter": 1,
 "verse": 11,
 "category": "purpose",
-"en": "In whom also we have obtained an inheritance, being predestinated according to the purpose of him who worketh all things after the counsel of his own will:",
-"hr": "U njemu, u kome i nama - predodređenima po naumu Onoga koji sve izvodi po odluci svoje volje - u dio pade"
+"en": "In whom also we have obtained an inheritance, being predestinated according to the purpose of him who worketh all things after the counsel of his own will: That we should be to the praise of his glory, who first trusted in Christ.",
+"hr": "U njemu, u kome i nama - predodređenima po naumu Onoga koji sve izvodi po odluci svoje volje - u dio pade da budemo na hvalu Slave njegove - mi koji smo se već prije nadali u Kristu.",
+"end_verse": 12
 },
 {
 "id": 29234,
@@ -4175,22 +4129,13 @@
 "end_verse": 5
 },
 {
-"id": 29235,
-"book": "Ephesians",
-"chapter": 2,
-"verse": 5,
-"category": "grace",
-"en": "Even when we were dead in sins, hath quickened us together with Christ, (by grace ye are saved;)",
-"hr": "nas koji bijasmo mrtvi zbog prijestupa, oživi zajedno s Kristom - milošću ste spašeni! -"
-},
-{
 "id": 29268,
 "book": "Ephesians",
 "chapter": 3,
 "verse": 16,
 "category": "strength",
 "en": "That he would grant you, according to the riches of his glory, to be strengthened with might by his Spirit in the inner man;",
-"hr": "neka vam dadne po bogatstvu Slave svoje ojačati se po Duhu njegovu u snazi za unutarnjeg čovjeka"
+"hr": "Neka vam dadne po bogatstvu Slave svoje ojačati se po Duhu njegovu u snazi za unutarnjeg čovjeka"
 },
 {
 "id": 29269,
@@ -4198,18 +4143,19 @@
 "chapter": 3,
 "verse": 17,
 "category": "faith",
-"en": "That Christ may dwell in your hearts by faith; that ye, being rooted and grounded in love, May be able to comprehend with all saints what is the breadth, and length, and depth, and height;",
-"hr": "da po vjeri Krist prebiva u srcima vašim te u ljubavi ukorijenjeni i utemeljeni mognete shvatiti sa svima svetima što je Dužina i Širina i Visina i Dubina",
-"end_verse": 18
+"en": "That Christ may dwell in your hearts by faith; that ye, being rooted and grounded in love, May be able to comprehend with all saints what is the breadth, and length, and depth, and height; And to know the love of Christ, which passeth knowledge, that ye might be filled with all the fulness of God.",
+"hr": "Da po vjeri Krist prebiva u srcima vašim te u ljubavi ukorijenjeni i utemeljeni mognete shvatiti sa svima svetima što je Dužina i Širina i Visina i Dubina te spoznati nadspoznatljivu ljubav Kristovu da se ispunite do sve Punine Božje.",
+"end_verse": 19
 },
 {
-"id": 29275,
+"id": 29274,
 "book": "Ephesians",
 "chapter": 4,
-"verse": 2,
+"verse": 1,
 "category": "humility",
-"en": "With all lowliness and meekness, with longsuffering, forbearing one another in love;",
-"hr": "Podnosite jedni druge u ljubavi;"
+"en": "I therefore, the prisoner of the Lord, beseech you that ye walk worthy of the vocation wherewith ye are called, With all lowliness and meekness, with longsuffering, forbearing one another in love;",
+"hr": "Zaklinjem vas dakle ja, sužanj u Gospodinu: sa svom poniznošću i blagošću, sa strpljivošću živite dostojno poziva kojim ste pozvani! Podnosite jedni druge u ljubavi;",
+"end_verse": 2
 },
 {
 "id": 29302,
@@ -4228,15 +4174,6 @@
 "category": "anger",
 "en": "Let all bitterness, and wrath, and anger, and clamour, and evil speaking, be put away from you, with all malice:",
 "hr": "Daleko od vas svaka gorčina, i srdžba, i gnjev, i vika, i hula sa svom opakošću!"
-},
-{
-"id": 29296,
-"book": "Ephesians",
-"chapter": 4,
-"verse": 23,
-"category": "renewal",
-"en": "And be renewed in the spirit of your mind;",
-"hr": "a obnavljati se duhom svoje pameti"
 },
 {
 "id": 29306,
@@ -4318,7 +4255,7 @@
 "verse": 4,
 "category": "humility",
 "en": "Look not every man on his own things, but every man also on the things of others.",
-"hr": "ne starajte se samo svaki za svoje, nego i za ono što se tiče drugih!"
+"hr": "Ne starajte se samo svaki za svoje, nego i za ono što se tiče drugih!"
 },
 {
 "id": 29397,
@@ -4427,26 +4364,9 @@
 "chapter": 2,
 "verse": 6,
 "category": "discipleship",
-"en": "As ye have therefore received Christ Jesus the Lord, so walk ye in him:",
-"hr": "Kao što primiste Krista Isusa, Gospodina, tako u njemu živite:"
-},
-{
-"id": 29502,
-"book": "Colossians",
-"chapter": 2,
-"verse": 7,
-"category": "growth",
-"en": "Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving.",
-"hr": "ukorijenjeni i nazidani na njemu i učvršćeni vjerom kako ste poučeni, obilujte zahvaljivanjem."
-},
-{
-"id": 29530,
-"book": "Colossians",
-"chapter": 3,
-"verse": 12,
-"category": "character",
-"en": "Put on therefore, as the elect of God, holy and beloved, bowels of mercies, kindness, humbleness of mind, meekness, longsuffering;",
-"hr": "Zaodjenite se dakle - kao izabranici Božji, sveti i ljubljeni - u milosrdno srce, dobrostivost, poniznost, blagost, strpljivost"
+"en": "As ye have therefore received Christ Jesus the Lord, so walk ye in him: Rooted and built up in him, and stablished in the faith, as ye have been taught, abounding therein with thanksgiving.",
+"hr": "Kao što primiste Krista Isusa, Gospodina, tako u njemu živite: ukorijenjeni i nazidani na njemu i učvršćeni vjerom kako ste poučeni, obilujte zahvaljivanjem.",
+"end_verse": 7
 },
 {
 "id": 29533,
@@ -4485,15 +4405,6 @@
 "hr": "U molitvi ustrajte, bdijte u njoj u zahvaljivanju!"
 },
 {
-"id": 29615,
-"book": "1 Thessalonians",
-"chapter": 4,
-"verse": 11,
-"category": "work",
-"en": "And that ye study to be quiet, and to do your own business, and to work with your own hands, as we commanded you;",
-"hr": "pa da se trsite mirno živjeti, svoje činiti i raditi svojim rukama, kako smo vam zapovijedili,"
-},
-{
 "id": 29633,
 "book": "1 Thessalonians",
 "chapter": 5,
@@ -4518,7 +4429,7 @@
 "verse": 15,
 "category": "presence",
 "en": "And, behold, I am with thee, and will keep thee in all places whither thou goest, and will bring thee again into this land; for I will not leave thee, until I have done that which I have spoken to thee of.",
-"hr": "Dobro znaj: ja sam s tobom; čuvat ću te kamo god pođeš te ću te dovesti natrag u ovu zemlju; i neću te ostaviti dok ne izvršim što sam ti obećao.\""
+"hr": "Dobro znaj: ja sam s tobom; čuvat ću te kamo god pođeš te ću te dovesti natrag u ovu zemlju; i neću te ostaviti dok ne izvršim što sam ti obećao."
 },
 {
 "id": 301,
@@ -4573,7 +4484,7 @@
 "verse": 24,
 "category": "blessing",
 "en": "The Lord bless thee, and keep thee: The Lord make his face shine upon thee, and be gracious unto thee: The Lord lift up his countenance upon thee, and give thee peace.",
-"hr": "Neka te blagoslovi Jahve i neka te čuva! Neka te Jahve licem svojim obasja, milostiv ti bude! Neka pogled svoj Jahve svrati na te i mir ti donese!' Tako neka stavljaju moje ime nad sinove Izraelove, i ja ću ih blagoslivljati.\"",
+"hr": "Neka te blagoslovi Jahve i neka te čuva! Neka te Jahve licem svojim obasja, milostiv ti bude! Neka pogled svoj Jahve svrati na te i mir ti donese!",
 "end_verse": 26
 },
 {
@@ -4655,7 +4566,7 @@
 "verse": 23,
 "category": "faithfulness",
 "en": "And he said, Lord God of Israel, there is no God like thee, in heaven above, or on earth beneath, who keepest covenant and mercy with thy servants that walk before thee with all their heart:",
-"hr": "i reče: \"Jahve, Bože Izraelov! Nijedan ti bog nije sličan ni na nebesima ni dolje na zemlji, tebi koji držiš Savez i ljubav svojim slugama što kroče pred tobom sa svim svojim srcem."
+"hr": "I reče: \"Jahve, Bože Izraelov! Nijedan ti bog nije sličan ni na nebesima ni dolje na zemlji, tebi koji držiš Savez i ljubav svojim slugama što kroče pred tobom sa svim svojim srcem.\""
 },
 {
 "id": 11176,
@@ -4685,13 +4596,14 @@
 "hr": "Dajte Jahvi slavu imena njegova, nosite prinose i dolazite pred njegovo lice! Poklonite se Jahvi u sjaju svetosti njegove!"
 },
 {
-"id": 11339,
+"id": 11338,
 "book": "2 Chronicles",
 "chapter": 7,
-"verse": 14,
+"verse": 13,
 "category": "repentance",
-"en": "If my people, which are called by my name, shall humble themselves, and pray, and seek my face, and turn from their wicked ways; then will I hear from heaven, and will forgive their sin, and will heal their land.",
-"hr": "i ponizi se moj narod na koji je prizvano Ime moje i pomoli se i potraži lice moje i okani se zlih putova, ja ću ga tada uslišati s neba i oprostiti mu grijeh i izliječit ću mu zemlju."
+"en": "If I shut up heaven that there be no rain, or if I command the locusts to devour the land, or if I send pestilence among my people; If my people, which are called by my name, shall humble themselves, and pray, and seek my face, and turn from their wicked ways; then will I hear from heaven, and will forgive their sin, and will heal their land.",
+"hr": "Ako zatvorim nebo da ne bude dažda, ili zapovjedim skakavcima da popasu zemlju, ili pustim kugu na svoj narod, i ponizi se moj narod na koji je prizvano Ime moje i pomoli se i potraži lice moje i okani se zlih putova, ja ću ga tada uslišati s neba i oprostiti mu grijeh i izliječit ću mu zemlju.",
+"end_verse": 14
 },
 {
 "id": 11519,
@@ -4699,8 +4611,8 @@
 "chapter": 16,
 "verse": 9,
 "category": "faithfulness",
-"en": "For the eyes of the Lord run to and fro throughout the whole earth, to shew himself strong in the behalf of them whose heart is perfect toward him. Herein thou hast done foolishly: therefore from henceforth thou shalt have wars.",
-"hr": "Jer Jahve svojim očima gleda po svoj zemlji da bi se ohrabrili oni kojima je srce iskreno prema njemu. Ludo si u tome radio, zato će se od sada dizati ratovi na te.\""
+"en": "For the eyes of the Lord run to and fro throughout the whole earth, to shew himself strong in the behalf of them whose heart is perfect toward him.",
+"hr": "Jer Jahve svojim očima gleda po svoj zemlji da bi se ohrabrili oni kojima je srce iskreno prema njemu."
 },
 {
 "id": 11603,
@@ -4709,7 +4621,7 @@
 "verse": 15,
 "category": "courage",
 "en": "And he said, Hearken ye, all Judah, and ye inhabitants of Jerusalem, and thou king Jehoshaphat, Thus saith the Lord unto you, Be not afraid nor dismayed by reason of this great multitude; for the battle is not yours, but God’s.",
-"hr": "On reče: \"Pozorno slušajte, svi Judejci, Jeruzalemci i ti, kralju Jošafate! Ovako vam govori Jahve: 'Ne bojte se i ne plašite se toga velikog mnoštva, jer ovo nije vaš rat, nego Božji."
+"hr": "On reče: \"Pozorno slušajte, svi Judejci, Jeruzalemci i ti, kralju Jošafate! Ovako vam govori Jahve: 'Ne bojte se i ne plašite se toga velikog mnoštva, jer ovo nije vaš rat, nego Božji.'\""
 },
 {
 "id": 11498,
@@ -4718,7 +4630,7 @@
 "verse": 7,
 "category": "perseverance",
 "en": "Be ye strong therefore, and let not your hands be weak: for your work shall be rewarded.",
-"hr": "Ali vi budite hrabri i neka vam ne klonu ruke, jer ima nagrada za vaša djela.\""
+"hr": "Ali vi budite hrabri i neka vam ne klonu ruke, jer ima nagrada za vaša djela."
 },
 {
 "id": 12529,
@@ -4727,7 +4639,7 @@
 "verse": 17,
 "category": "forgiveness",
 "en": "And refused to obey, neither were mindful of thy wonders that thou didst among them; but hardened their necks, and in their rebellion appointed a captain to return to their bondage: but thou art a God ready to pardon, gracious and merciful, slow to anger, and of great kindness, and forsookest them not.",
-"hr": "Poslušnost su odbili, zaboravili čudesa što si ih za njih učinio; ukrutili su vratove, a u glavu uvrtjeli da u ropstvo se svoje vrate, u Egipat. Ali ti si Bog praštanja, milosrdan i blag, na gnjev si spor, a u milosrdđu velik: i nisi ih ostavio!"
+"hr": "Poslušnost su odbili, zaboravili čudesa što si ih za njih učinio; ukrutili su vratove, a u glavu uvrtjeli da u ropstvo se svoje vrate, u Egipat. Ali ti si Bog praštanja, milosrdan i blag, na gnjev si spor, a u milosrđu velik: i nisi ih ostavio!"
 },
 {
 "id": 12777,
@@ -4736,7 +4648,7 @@
 "verse": 14,
 "category": "purpose",
 "en": "For if thou altogether holdest thy peace at this time, then shall there enlargement and deliverance arise to the Jews from another place; but thou and thy father’s house shall be destroyed: and who knoweth whether thou art come to the kingdom for such a time as this?",
-"hr": "jer budeš li u ovoj prilici šutjela, doći će Židovima pomoć i spas s druge strane, a ti ćeš s kućom svoga oca propasti. Tko zna nisi li se baš i popela do kraljevske časti zbog časa kao što je ovaj?\""
+"hr": "Jer budeš li u ovoj prilici šutjela, doći će Židovima pomoć i spas s druge strane, a ti ćeš s kućom svoga oca propasti. Tko zna nisi li se baš i popela do kraljevske časti zbog časa kao što je ovaj?"
 },
 {
 "id": 13430,
@@ -4763,7 +4675,8 @@
 "verse": 30,
 "category": "trust",
 "en": "As for God, his way is perfect: the word of the Lord is tried: he is a buckler to all those that trust in him.",
-"hr": "Savršeni su puti Gospodnji, i riječ je Božja ognjem kušana. On, samo on, štit je svima koji se k njemu utječu."
+"hr": "Savršeni su puti Gospodnji, i riječ je Božja ognjem kušana. On, samo on, štit je svima koji se k njemu utječu.",
+"hr_ref": "18:31"
 },
 {
 "id": 14120,
@@ -4772,7 +4685,8 @@
 "verse": 1,
 "category": "love",
 "en": "I will love thee, O Lord, my strength.",
-"hr": "Ljubim te, Jahve, kreposti moja!"
+"hr": "Ljubim te, Jahve, kreposti moja!",
+"hr_ref": "18:2"
 },
 {
 "id": 14238,
@@ -4780,17 +4694,9 @@
 "chapter": 23,
 "verse": 2,
 "category": "rest",
-"en": "He maketh me to lie down in green pastures: he leadeth me beside the still waters.",
-"hr": "na poljanama zelenim on mi daje odmora. Na vrutke me tihane vodi"
-},
-{
-"id": 14239,
-"book": "Psalms",
-"chapter": 23,
-"verse": 3,
-"category": "guidance",
-"en": "He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.",
-"hr": "i krijepi dušu moju. Stazama pravim on me upravlja radi imena svojega."
+"en": "He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name’s sake.",
+"hr": "Na poljanama zelenim on mi daje odmora. Na vrutke me tihane vodi i krijepi dušu moju. Stazama pravim on me upravlja radi imena svojega.",
+"end_verse": 3
 },
 {
 "id": 14241,
@@ -4835,7 +4741,8 @@
 "verse": 24,
 "category": "courage",
 "en": "Be of good courage, and he shall strengthen your heart, all ye that hope in the Lord.",
-"hr": "Budite hrabri i jaka srca, svi koji se u Jahvu uzdate!"
+"hr": "Budite hrabri i jaka srca, svi koji se u Jahvu uzdate!",
+"hr_ref": "31:25"
 },
 {
 "id": 14371,
@@ -4853,7 +4760,7 @@
 "verse": 12,
 "category": "blessing",
 "en": "Blessed is the nation whose God is the Lord; and the people whom he hath chosen for his own inheritance.",
-"hr": "Blago narodu kojemu je Jahve Bog, Narodu koji on odabra sebi za baštinu!"
+"hr": "Blago narodu kojemu je Jahve Bog, narodu koji on odabra sebi za baštinu!"
 },
 {
 "id": 14385,
@@ -4871,7 +4778,8 @@
 "verse": 1,
 "category": "gratitude",
 "en": "I will bless the Lord at all times: his praise shall continually be in my mouth.",
-"hr": "Blagoslivljat ću Jahvu u svako doba, njegova će mi hvala biti svagda na ustima!"
+"hr": "Blagoslivljat ću Jahvu u svako doba, njegova će mi hvala biti svagda na ustima!",
+"hr_ref": "34:2"
 },
 {
 "id": 14403,
@@ -4880,7 +4788,8 @@
 "verse": 14,
 "category": "peace",
 "en": "Depart from evil, and do good; seek peace, and pursue it.",
-"hr": "Zla se kloni, a čini dobro, traži mir i za njim idi!"
+"hr": "Zla se kloni, a čini dobro, traži mir i za njim idi!",
+"hr_ref": "34:15"
 },
 {
 "id": 14444,
@@ -4889,7 +4798,8 @@
 "verse": 5,
 "category": "faithfulness",
 "en": "Thy mercy, O Lord, is in the heavens; and thy faithfulness reacheth unto the clouds.",
-"hr": "Do neba je, Jahve, dobrota tvoja, do oblaka vjernost tvoja."
+"hr": "Do neba je, Jahve, dobrota tvoja, do oblaka vjernost tvoja.",
+"hr_ref": "36:6"
 },
 {
 "id": 14448,
@@ -4898,7 +4808,8 @@
 "verse": 9,
 "category": "life",
 "en": "For with thee is the fountain of life: in thy light shall we see light.",
-"hr": "U tebi je izvor životni, tvojom svjetlošću mi svjetlost vidimo."
+"hr": "U tebi je izvor životni, tvojom svjetlošću mi svjetlost vidimo.",
+"hr_ref": "36:10"
 },
 {
 "id": 14454,
@@ -4925,7 +4836,8 @@
 "verse": 8,
 "category": "obedience",
 "en": "I delight to do thy will, O my God: yea, thy law is within my heart.",
-"hr": "Milje mi je, Bože moj, vršit volju tvoju, Zakon tvoj duboko u srcu ja nosim.\""
+"hr": "Milje mi je, Bože moj, vršit volju tvoju, Zakon tvoj duboko u srcu ja nosim.",
+"hr_ref": "40:9"
 },
 {
 "id": 14649,
@@ -4934,7 +4846,8 @@
 "verse": 14,
 "category": "guidance",
 "en": "For this God is our God for ever and ever: he will be our guide even unto death.",
-"hr": "\"Takav je Bog, Bog naš zasvagda i dovijeka! On neka nas vodi!\""
+"hr": "\"Takav je Bog, Bog naš zasvagda i dovijeka! On neka nas vodi!\"",
+"hr_ref": "48:15"
 },
 {
 "id": 14684,
@@ -4943,7 +4856,7 @@
 "verse": 15,
 "category": "prayer",
 "en": "And call upon me in the day of trouble: I will deliver thee, and thou shalt glorify me.",
-"hr": "I zazovi me u dan tjeskobe: oslobodit ću te, a ti ćeš me slaviti.\""
+"hr": "I zazovi me u dan tjeskobe: oslobodit ću te, a ti ćeš me slaviti."
 },
 {
 "id": 14704,
@@ -4952,7 +4865,8 @@
 "verse": 12,
 "category": "restoration",
 "en": "Restore unto me the joy of thy salvation; and uphold me with thy free spirit.",
-"hr": "Vrati mi radost svoga spasenja i učvrsti me duhom spremnim!"
+"hr": "Vrati mi radost svoga spasenja i učvrsti me duhom spremnim!",
+"hr_ref": "51:14"
 },
 {
 "id": 14807,
@@ -4961,7 +4875,8 @@
 "verse": 16,
 "category": "worship",
 "en": "But I will sing of thy power; yea, I will sing aloud of thy mercy in the morning: for thou hast been my defence and refuge in the day of my trouble.",
-"hr": "A ja ću opjevati silu tvoju i klicat ću jutrom milosrđu tvome, jer mi ti postade utočište i sklonište u dan nevolje."
+"hr": "A ja ću opjevati silu tvoju i klicat ću jutrom milosrđu tvome, jer mi ti postade utočište i sklonište u dan nevolje.",
+"hr_ref": "59:17"
 },
 {
 "id": 14843,
@@ -4970,7 +4885,8 @@
 "verse": 3,
 "category": "worship",
 "en": "Because thy lovingkindness is better than life, my lips shall praise thee.",
-"hr": "Ljubav je tvoja bolja od života, moje će te usne slavit'."
+"hr": "Ljubav je tvoja bolja od života, moje će te usne slavit'.",
+"hr_ref": "63:4"
 },
 {
 "id": 14894,
@@ -4987,8 +4903,9 @@
 "chapter": 68,
 "verse": 19,
 "category": "gratitude",
-"en": "Blessed be the Lord, who daily loadeth us with benefits, even the God of our salvation. Selah.",
-"hr": "Blagoslovljen Jahve dan za danom, nosi nas Bog, naš Spasitelj."
+"en": "Blessed be the Lord, who daily loadeth us with benefits, even the God of our salvation.",
+"hr": "Blagoslovljen Jahve dan za danom, nosi nas Bog, naš Spasitelj.",
+"hr_ref": "68:20"
 },
 {
 "id": 14982,
@@ -4997,7 +4914,7 @@
 "verse": 5,
 "category": "hope",
 "en": "For thou art my hope, O Lord God: thou art my trust from my youth.",
-"hr": "jer ti si, o Gospode, ufanje moje, Jahve, uzdanje od moje mladosti!"
+"hr": "Jer ti si, o Gospode, ufanje moje, Jahve, uzdanje od moje mladosti!"
 },
 {
 "id": 15049,
@@ -5015,7 +4932,8 @@
 "verse": 14,
 "category": "worship",
 "en": "Thou art the God that doest wonders: thou hast declared thy strength among the people.",
-"hr": "Ti si Bog koji čudesa stvaraš, na pucima si pokazao silu svoju."
+"hr": "Ti si Bog koji čudesa stvaraš, na pucima si pokazao silu svoju.",
+"hr_ref": "77:15"
 },
 {
 "id": 15270,
@@ -5024,7 +4942,8 @@
 "verse": 10,
 "category": "longing for God",
 "en": "For a day in thy courts is better than a thousand. I had rather be a doorkeeper in the house of my God, than to dwell in the tents of wickedness.",
-"hr": "Zaista, jedan je dan u dvorima tvojim bolji od tisuću drugih. Volim biti na pragu Doma Boga svoga nego boraviti u šatorima grešnika."
+"hr": "Zaista, jedan je dan u dvorima tvojim bolji od tisuću drugih. Volim biti na pragu Doma Boga svoga nego boraviti u šatorima grešnika.",
+"hr_ref": "84:11"
 },
 {
 "id": 15328,
@@ -5033,7 +4952,8 @@
 "verse": 1,
 "category": "faithfulness",
 "en": "I will sing of the mercies of the Lord for ever: with my mouth will I make known thy faithfulness to all generations.",
-"hr": "O ljubavi Jahvinoj pjevat ću dovijeka, kroza sva koljena vjernost ću tvoju naviještati."
+"hr": "O ljubavi Jahvinoj pjevat ću dovijeka, kroza sva koljena vjernost ću tvoju naviještati.",
+"hr_ref": "89:2"
 },
 {
 "id": 15380,
@@ -5069,7 +4989,8 @@
 "verse": 1,
 "category": "gratitude",
 "en": "It is a good thing to give thanks unto the Lord, and to sing praises unto thy name, O most High:",
-"hr": "Dobro je slaviti Jahvu, pjevati imenu tvome, Svevišnji;"
+"hr": "Dobro je slaviti Jahvu, pjevati imenu tvome, Svevišnji;",
+"hr_ref": "92:2"
 },
 {
 "id": 15450,
@@ -5123,7 +5044,7 @@
 "verse": 3,
 "category": "forgiveness",
 "en": "Who forgiveth all thine iniquities; who healeth all thy diseases; Who redeemeth thy life from destruction; who crowneth thee with lovingkindness and tender mercies; Who satisfieth thy mouth with good things; so that thy youth is renewed like the eagle’s.",
-"hr": "on ti otpušta sve grijehe tvoje, on iscjeljuje sve slabosti tvoje; on ti od propasti čuva život, kruni te dobrotom i ljubavlju; život ti ispunja dobrima, k'o orlu ti se mladost obnavlja.",
+"hr": "On ti otpušta sve grijehe tvoje, on iscjeljuje sve slabosti tvoje; on ti od propasti čuva život, kruni te dobrotom i ljubavlju; život ti ispunja dobrima, k'o orlu ti se mladost obnavlja.",
 "end_verse": 5
 },
 {
@@ -5367,7 +5288,8 @@
 "verse": 7,
 "category": "scripture",
 "en": "The law of the Lord is perfect, converting the soul: the testimony of the Lord is sure, making wise the simple.",
-"hr": "Savršen je Zakon Jahvin - dušu krijepi; pouzdano je Svjedočanstvo Jahvino - neuka uči;"
+"hr": "Savršen je Zakon Jahvin - dušu krijepi; pouzdano je Svjedočanstvo Jahvino - neuka uči;",
+"hr_ref": "19:8"
 },
 {
 "id": 14750,
@@ -5376,7 +5298,8 @@
 "verse": 17,
 "category": "prayer",
 "en": "Evening, and morning, and at noon, will I pray, and cry aloud: and he shall hear my voice.",
-"hr": "Večerom, jutrom i o podne tužan ću jecati, i on će čuti vapaj moj."
+"hr": "Večerom, jutrom i o podne tužan ću jecati, i on će čuti vapaj moj.",
+"hr_ref": "55:18"
 },
 {
 "id": 14830,
@@ -5385,7 +5308,8 @@
 "verse": 2,
 "category": "security",
 "en": "He only is my rock and my salvation; he is my defence; I shall not be greatly moved.",
-"hr": "Samo on je moja hrid i spasenje, utvrda moja: neću se pokolebati."
+"hr": "Samo on je moja hrid i spasenje, utvrda moja: neću se pokolebati.",
+"hr_ref": "62:3"
 },
 {
 "id": 15300,
@@ -5547,7 +5471,7 @@
 "verse": 15,
 "category": "rest",
 "en": "For thus saith the Lord God, the Holy One of Israel; In returning and rest shall ye be saved; in quietness and in confidence shall be your strength: and ye would not.",
-"hr": "Jer ovako govori Jahve Gospod, Svetac Izraelov: \"Mir i obraćenje - spas vam je, u smirenu uzdanju snaga je vaša. Ali vi ne htjedoste."
+"hr": "Jer ovako govori Jahve Gospod, Svetac Izraelov: \"Mir i obraćenje - spas vam je, u smirenu uzdanju snaga je vaša. Ali vi ne htjedoste.\""
 },
 {
 "id": 18432,
@@ -5592,7 +5516,7 @@
 "verse": 15,
 "category": "love",
 "en": "Can a woman forget her sucking child, that she should not have compassion on the son of her womb? yea, they may forget, yet will I not forget thee.",
-"hr": "\"Može li žena zaboravit' svoje dojenče, ne imat' sućuti za čedo utrobe svoje? Pa kad bi koja i zaboravila, tebe ja zaboraviti neću."
+"hr": "Može li žena zaboravit' svoje dojenče, ne imat' sućuti za čedo utrobe svoje? Pa kad bi koja i zaboravila, tebe ja zaboraviti neću."
 },
 {
 "id": 18734,
@@ -5601,7 +5525,7 @@
 "verse": 10,
 "category": "love",
 "en": "For the mountains shall depart, and the hills be removed; but my kindness shall not depart from thee, neither shall the covenant of my peace be removed, saith the Lord that hath mercy on thee.",
-"hr": "Nek' se pokrenu planine i potresu brijezi, al' se ljubav moja neće odmać' od tebe, nit' će se pokolebati moj Savez mira,\" kaže Jahve koji ti se smilovao."
+"hr": "Nek' se pokrenu planine i potresu brijezi, al' se ljubav moja neće odmać' od tebe, nit' će se pokolebati moj Savez mira, kaže Jahve koji ti se smilovao."
 },
 {
 "id": 18747,
@@ -5619,7 +5543,7 @@
 "verse": 11,
 "category": "scripture",
 "en": "So shall my word be that goeth forth out of my mouth: it shall not return unto me void, but it shall accomplish that which I please, and it shall prosper in the thing whereto I sent it.",
-"hr": "tako se riječ koja iz mojih usta izlazi ne vraća k meni bez ploda, nego čini ono što sam htio i obistinjuje ono zbog čega je poslah.\""
+"hr": "Tako se riječ koja iz mojih usta izlazi ne vraća k meni bez ploda, nego čini ono što sam htio i obistinjuje ono zbog čega je poslah."
 },
 {
 "id": 19366,
@@ -5637,7 +5561,7 @@
 "verse": 17,
 "category": "power",
 "en": "Ah Lord God! behold, thou hast made the heaven and the earth by thy great power and stretched out arm, and there is nothing too hard for thee:",
-"hr": "\"O, Jahve, Gospode! Ti stvori nebo i zemlju snagom velikom, rukom uzdignutom! Ništa tebi nije nemoguće!"
+"hr": "O, Jahve, Gospode! Ti stvori nebo i zemlju snagom velikom, rukom uzdignutom! Ništa tebi nije nemoguće!"
 },
 {
 "id": 19509,
@@ -5664,7 +5588,7 @@
 "verse": 11,
 "category": "shepherd",
 "en": "For thus saith the Lord God; Behold, I, even I, will both search my sheep, and seek them out.",
-"hr": "Jer ovako govori Jahve Gospod: 'Evo me, sam ću potražiti ovce svoje i sam ću ih pasti!"
+"hr": "Jer ovako govori Jahve Gospod: 'Evo me, sam ću potražiti ovce svoje i sam ću ih pasti!'"
 },
 {
 "id": 22085,
@@ -5682,7 +5606,8 @@
 "verse": 28,
 "category": "spirit",
 "en": "And it shall come to pass afterward, that I will pour out my spirit upon all flesh; and your sons and your daughters shall prophesy, your old men shall dream dreams, your young men shall see visions:",
-"hr": "\"Poslije ovoga izlit ću Duha svoga na svako tijelo, i proricat će vaši sinovi i kćeri, vaši će starci sanjati sne, a vaši mladići gledati viđenja."
+"hr": "Poslije ovoga izlit ću Duha svoga na svako tijelo, i proricat će vaši sinovi i kćeri, vaši će starci sanjati sne, a vaši mladići gledati viđenja.",
+"hr_ref": "3:1"
 },
 {
 "id": 22672,
@@ -5709,7 +5634,7 @@
 "verse": 3,
 "category": "humility",
 "en": "Blessed are the poor in spirit: for theirs is the kingdom of heaven.",
-"hr": "\"Blago siromasima duhom: njihovo je kraljevstvo nebesko!"
+"hr": "Blago siromasima duhom: njihovo je kraljevstvo nebesko!"
 },
 {
 "id": 23240,
@@ -5736,7 +5661,7 @@
 "verse": 35,
 "category": "scripture",
 "en": "Heaven and earth shall pass away, but my words shall not pass away.",
-"hr": "Nebo će i zemlja uminuti, ali riječi moje ne, neće uminuti.\""
+"hr": "Nebo će i zemlja uminuti, ali riječi moje ne, neće uminuti."
 },
 {
 "id": 23229,
@@ -5754,7 +5679,7 @@
 "verse": 10,
 "category": "perseverance",
 "en": "Blessed are they which are persecuted for righteousness’ sake: for theirs is the kingdom of heaven.",
-"hr": "Blago progonjenima zbog pravednosti: njihovo je kraljevstvo nebesko!\""
+"hr": "Blago progonjenima zbog pravednosti: njihovo je kraljevstvo nebesko!"
 },
 {
 "id": 24634,
@@ -5763,7 +5688,7 @@
 "verse": 45,
 "category": "service",
 "en": "For even the Son of man came not to be ministered unto, but to minister, and to give his life a ransom for many.",
-"hr": "Jer ni Sin Čovječji nije došao da bude služen, nego da služi i život svoj dade kao otkupninu za mnoge.\""
+"hr": "Jer ni Sin Čovječji nije došao da bude služen, nego da služi i život svoj dade kao otkupninu za mnoge."
 },
 {
 "id": 25184,
@@ -5772,7 +5697,7 @@
 "verse": 37,
 "category": "forgiveness",
 "en": "Judge not, and ye shall not be judged: condemn not, and ye shall not be condemned: forgive, and ye shall be forgiven:",
-"hr": "\"Ne sudite i nećete biti suđeni. Ne osuđujte i nećete biti osuđeni. Praštajte i oprostit će vam se."
+"hr": "Ne sudite i nećete biti suđeni. Ne osuđujte i nećete biti osuđeni. Praštajte i oprostit će vam se."
 },
 {
 "id": 25742,
@@ -5781,7 +5706,7 @@
 "verse": 10,
 "category": "salvation",
 "en": "For the Son of man is come to seek and to save that which was lost.",
-"hr": "Ta Sin Čovječji dođe potražiti i spasiti izgubljeno!\""
+"hr": "Ta Sin Čovječji dođe potražiti i spasiti izgubljeno!"
 },
 {
 "id": 24985,
@@ -5808,7 +5733,7 @@
 "verse": 27,
 "category": "love",
 "en": "And he answering said, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy strength, and with all thy mind; and thy neighbour as thyself.",
-"hr": "Odgovori mu onaj: Ljubi Gospodina Boga svojega iz svega srca svoga, i svom dušom svojom, i svom snagom svojom, i svim umom svojim; i svoga bližnjega kao sebe samoga!\""
+"hr": "Odgovori mu onaj: Ljubi Gospodina Boga svojega iz svega srca svoga, i svom dušom svojom, i svom snagom svojom, i svim umom svojim; i svoga bližnjega kao sebe samoga!"
 },
 {
 "id": 26763,
@@ -5818,16 +5743,6 @@
 "category": "knowing God",
 "en": "And this is life eternal, that they might know thee the only true God, and Jesus Christ, whom thou hast sent.",
 "hr": "A ovo je život vječni: da upoznaju tebe, jedinoga istinskog Boga, i koga si poslao - Isusa Krista."
-},
-{
-"id": 29270,
-"book": "Ephesians",
-"chapter": 3,
-"verse": 18,
-"category": "love",
-"en": "May be able to comprehend with all saints what is the breadth, and length, and depth, and height; And to know the love of Christ, which passeth knowledge, that ye might be filled with all the fulness of God.",
-"hr": "mognete shvatiti sa svima svetima što je Dužina i Širina i Visina i Dubina te spoznati nadspoznatljivu ljubav Kristovu da se ispunite do sve Punine Božje.",
-"end_verse": 19
 },
 {
 "id": 29532,
@@ -5945,7 +5860,7 @@
 "verse": 24,
 "category": "redemption",
 "en": "Who his own self bare our sins in his own body on the tree, that we, being dead to sins, should live unto righteousness: by whose stripes ye were healed.",
-"hr": "on koji u tijelu svom grijehe naše ponese na drvo da umrijevši grijesima pravednosti živimo; on čijom se modricom izliječiste."
+"hr": "On koji u tijelu svom grijehe naše ponese na drvo da umrijevši grijesima pravednosti živimo; on čijom se modricom izliječiste."
 },
 {
 "id": 30472,

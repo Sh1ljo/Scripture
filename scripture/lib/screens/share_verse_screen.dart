@@ -206,7 +206,7 @@ class _ShareVerseScreenState extends State<ShareVerseScreen> {
   }
 }
 
-/// The visual card that gets captured to an image. Kept opaque (pure black) so
+/// The visual card that gets captured to an image. Kept opaque so
 /// the exported PNG has a solid background.
 class _ShareCard extends StatelessWidget {
   final String verseText;
@@ -239,7 +239,7 @@ class _ShareCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(width: 24, height: 0.5, color: context.colors.outline),
+              Container(width: 24, height: 1, color: context.colors.accent),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 child: Text(
@@ -249,7 +249,7 @@ class _ShareCard extends StatelessWidget {
                   ),
                 ),
               ),
-              Container(width: 24, height: 0.5, color: context.colors.outline),
+              Container(width: 24, height: 1, color: context.colors.accent),
             ],
           ),
           const SizedBox(height: 36),

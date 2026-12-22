@@ -252,59 +252,71 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
           ),
         ),
         Expanded(
-          child: SingleChildScrollView(
-            key: ValueKey('novena_day_$day'),
-            padding: const EdgeInsets.fromLTRB(32, 28, 32, 32),
-            child: Column(
-              children: [
-                Text(
-                  hr ? '$day. DAN' : 'DAY $day',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    letterSpacing: 3,
-                    fontSize: 11,
-                    color: colors.ink,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  dayData.theme.by(hr),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
-                if (novena.opening != null) ...[
-                  const SizedBox(height: 28),
+          child: AnimatedSwitcher(
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 320),
+            reverseDuration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 100),
+            switchInCurve: const Interval(0.3, 1, curve: Curves.easeOut),
+            switchOutCurve: Curves.easeInCubic,
+            layoutBuilder: (current, previous) => Stack(
+              fit: StackFit.expand,
+              children: [...previous, if (current != null) current],
+            ),
+            child: SingleChildScrollView(
+              key: ValueKey('novena_day_$day'),
+              padding: const EdgeInsets.fromLTRB(32, 28, 32, 32),
+              child: Column(
+                children: [
                   Text(
-                    novena.opening!.by(hr),
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: colors.muted,
-                      fontSize: 17,
-                      height: 1.8,
+                    hr ? '$day. DAN' : 'DAY $day',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      letterSpacing: 3,
+                      color: colors.ink,
                     ),
                   ),
-                ],
-                const SizedBox(height: 28),
-                Text(
-                  dayData.body.by(hr),
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyLarge?.copyWith(height: 1.9),
-                ),
-                if (novena.closing != null) ...[
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 10),
                   Text(
-                    novena.closing!.by(hr),
+                    dayData.theme.by(hr),
                     textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: colors.muted,
-                      fontSize: 17,
-                      height: 1.8,
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
+                  if (novena.opening != null) ...[
+                    const SizedBox(height: 28),
+                    Text(
+                      novena.opening!.by(hr),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: colors.muted,
+                        fontSize: 17,
+                        height: 1.8,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 28),
+                  Text(
+                    dayData.body.by(hr),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyLarge?.copyWith(height: 1.9),
+                  ),
+                  if (novena.closing != null) ...[
+                    const SizedBox(height: 28),
+                    Text(
+                      novena.closing!.by(hr),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: colors.muted,
+                        fontSize: 17,
+                        height: 1.8,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -333,7 +345,7 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                 ),
               ),
               if (dayDone)
-                Icon(Icons.check, size: 18, color: colors.ink)
+                Icon(Icons.check, size: 18, color: colors.accent)
               else
                 TextButton(
                   onPressed: _finishing ? null : () => _finishDay(day),
@@ -365,7 +377,7 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
 
     Color color;
     if (done) {
-      color = colors.ink;
+      color = colors.accent;
     } else if (unlocked) {
       color = isCurrent ? colors.ink : colors.outline;
     } else {
@@ -378,7 +390,9 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 8),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
           curve: Curves.easeOut,
           height: 4,
           decoration: BoxDecoration(

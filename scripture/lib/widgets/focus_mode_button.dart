@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -22,6 +21,8 @@ class FocusModeButton extends StatelessWidget {
           if (focusOn) {
             // Turn focus mode off immediately (no animation).
             settings.setFocusMode(false, hr: hr);
+          } else if (MediaQuery.disableAnimationsOf(context)) {
+            settings.setFocusMode(true, hr: hr);
           } else {
             _showFocusOverlay(context, hr);
           }
@@ -50,7 +51,10 @@ class FocusModeButton extends StatelessWidget {
       PageRouteBuilder(
         opaque: false,
         barrierDismissible: false,
-        transitionDuration: const Duration(milliseconds: 1500),
+        // The overlay fades itself in and out. A route transition on top would
+        // keep it blocking taps after it has already disappeared.
+        transitionDuration: Duration.zero,
+        reverseTransitionDuration: Duration.zero,
         pageBuilder: (context, _, __) => FocusOverlay(hr: hr),
       ),
     );
@@ -71,7 +75,7 @@ class _RingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
       ..isAntiAlias = true
-      ..color = AppTheme.pureWhite.withValues(alpha: 0.4);
+      ..color = AppColors.dark.ink.withValues(alpha: 0.4);
     canvas.drawArc(
       rect.deflate(0.5),
       -math.pi / 2,
@@ -88,9 +92,9 @@ class _RingPainter extends CustomPainter {
 
 /// The full-screen animated overlay that plays when entering focus mode.
 ///
-/// A single 1.5s choreography: the dark scrim and blur open, the moon mark
-/// settles with a hairline ring drawing around it, the title reveals by
-/// tightening its letter-spacing, then the overlay dissolves to reveal the
+/// A single 1.5s choreography: the dark scrim closes, the moon mark
+/// settles with a hairline ring drawing around it, the title rises into
+/// place, then the overlay dissolves to reveal the
 /// screen already switched into focus mode (the switch happens underneath,
 /// so there is no hard cut at the end).
 class FocusOverlay extends StatefulWidget {
@@ -110,13 +114,11 @@ class _FocusOverlayState extends State<FocusOverlay>
   static const double _switchPoint = 0.8; // focus mode flips under the cover.
 
   late final Animation<double> _scrimFade;
-  late final Animation<double> _scrimBlur;
   late final Animation<double> _moonScale;
   late final Animation<double> _moonRotation;
   late final Animation<double> _ringDraw;
   late final Animation<double> _titleFade;
   late final Animation<double> _titleSlide;
-  late final Animation<double> _titleTracking;
   late final Animation<double> _subtitleFade;
   late final Animation<double> _subtitleSlide;
   late final Animation<double> _hairlineScale;
@@ -138,11 +140,9 @@ class _FocusOverlayState extends State<FocusOverlay>
       duration: const Duration(milliseconds: _totalMs),
     );
 
-    // Scrim: fade to near-black and pull in a soft blur for depth.
+    // Scrim: fade to the night page.
     _scrimFade =
         Tween(begin: 0.0, end: 1.0).animate(_seg(0, 200, Curves.easeOut));
-    _scrimBlur =
-        Tween(begin: 0.0, end: 10.0).animate(_seg(0, 260, Curves.easeOut));
 
     // Moon settles into place — a restrained overshoot, no elastic bounce.
     _moonScale =
@@ -154,13 +154,11 @@ class _FocusOverlayState extends State<FocusOverlay>
     _ringDraw = Tween(begin: 0.0, end: 1.0)
         .animate(_seg(260, 760, Curves.easeOutCubic));
 
-    // Title: fade, rise, and cinch its letter-spacing into place.
+    // Title: fade and rise.
     _titleFade =
         Tween(begin: 0.0, end: 1.0).animate(_seg(420, 720, Curves.easeOut));
     _titleSlide = Tween(begin: 16.0, end: 0.0)
         .animate(_seg(420, 760, Curves.easeOutCubic));
-    _titleTracking = Tween(begin: 12.0, end: 5.5)
-        .animate(_seg(420, 900, Curves.easeOutCubic));
 
     // Subtitle follows with the same language.
     _subtitleFade =
@@ -218,119 +216,111 @@ class _FocusOverlayState extends State<FocusOverlay>
           opacity: exitOpacity,
           child: Transform.scale(
             scale: exitScale,
-            child: ClipRect(
-              child: BackdropFilter(
-                filter: ui.ImageFilter.blur(
-                  sigmaX: _scrimBlur.value,
-                  sigmaY: _scrimBlur.value,
-                ),
-                child: Container(
-                  color: Colors.black.withValues(alpha: 0.9 * _scrimFade.value),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32),
-                    child: Center(
-                      child: Transform.scale(
-                        scale: breathScale,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            // Moon mark with the ring drawing around it.
-                            SizedBox(
-                              width: 184,
-                              height: 184,
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  Positioned.fill(
-                                    child: CustomPaint(
-                                      painter: _RingPainter(_ringDraw.value),
-                                    ),
-                                  ),
-                                  Transform.rotate(
-                                    angle: _moonRotation.value,
-                                    child: Opacity(
-                                      opacity:
-                                          math.min(1.0, _scrimFade.value * 1.5),
-                                      child: Transform.scale(
-                                        scale: _moonScale.value,
-                                        child: const Icon(
-                                          Icons.nightlight_round,
-                                          size: 56,
-                                          color: AppTheme.pureWhite,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+            child: Container(
+              color: AppColors.dark.bg.withValues(alpha: _scrimFade.value),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: Center(
+                  child: Transform.scale(
+                    scale: breathScale,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Moon mark with the ring drawing around it.
+                        SizedBox(
+                          width: 184,
+                          height: 184,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Positioned.fill(
+                                child: CustomPaint(
+                                  painter: _RingPainter(_ringDraw.value),
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 40),
-                            // Title with animated letter-spacing.
-                            Opacity(
-                              opacity: _titleFade.value,
-                              child: Transform.translate(
-                                offset: Offset(0, _titleSlide.value),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    widget.hr ? 'FOKUS NAČIN' : 'FOCUS MODE',
-                                    textAlign: TextAlign.center,
-                                    style: GoogleFonts.inter(
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w300,
-                                      letterSpacing: _titleTracking.value,
-                                      color: AppTheme.pureWhite,
-                                      decoration: TextDecoration.none,
+                              Transform.rotate(
+                                angle: _moonRotation.value,
+                                child: Opacity(
+                                  opacity:
+                                      math.min(1.0, _scrimFade.value * 1.5),
+                                  child: Transform.scale(
+                                    scale: _moonScale.value,
+                                    child: Icon(
+                                      Icons.nightlight_round,
+                                      size: 56,
+                                      color: AppColors.dark.ink,
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 14),
-                            // Subtitle.
-                            Opacity(
-                              opacity: _subtitleFade.value,
-                              child: Transform.translate(
-                                offset: Offset(0, _subtitleSlide.value),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    widget.hr
-                                        ? 'Bez ometanja. Samo Sveto pismo.'
-                                        : 'No distractions. Just Scripture.',
-                                    textAlign: TextAlign.center,
-                                    style: GoogleFonts.inter(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w300,
-                                      letterSpacing: 1.2,
-                                      color: AppTheme.coolGrey,
-                                      decoration: TextDecoration.none,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 22),
-                            // Hairline that draws from its center.
-                            Opacity(
-                              opacity: _subtitleFade.value,
-                              child: ClipRect(
-                                child: SizedBox(
-                                  width: 56,
-                                  height: 1,
-                                  child: FractionallySizedBox(
-                                    widthFactor: _hairlineScale.value,
-                                    alignment: Alignment.center,
-                                    child: Container(
-                                      color: AppTheme.outlineVariant,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
+                        const SizedBox(height: 40),
+                        // Title.
+                        Opacity(
+                          opacity: _titleFade.value,
+                          child: Transform.translate(
+                            offset: Offset(0, _titleSlide.value),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                widget.hr ? 'FOKUS NAČIN' : 'FOCUS MODE',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.inter(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w300,
+                                  letterSpacing: 5.5,
+                                  color: AppColors.dark.ink,
+                                  decoration: TextDecoration.none,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        // Subtitle.
+                        Opacity(
+                          opacity: _subtitleFade.value,
+                          child: Transform.translate(
+                            offset: Offset(0, _subtitleSlide.value),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                widget.hr
+                                    ? 'Bez ometanja. Samo Sveto pismo.'
+                                    : 'No distractions. Just Scripture.',
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.inter(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w300,
+                                  letterSpacing: 1.2,
+                                  color: AppColors.dark.muted,
+                                  decoration: TextDecoration.none,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        // Hairline that draws from its center.
+                        Opacity(
+                          opacity: _subtitleFade.value,
+                          child: ClipRect(
+                            child: SizedBox(
+                              width: 56,
+                              height: 1,
+                              child: FractionallySizedBox(
+                                widthFactor: _hairlineScale.value,
+                                alignment: Alignment.center,
+                                child: Container(
+                                  color: AppColors.dark.outline,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

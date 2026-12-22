@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 /// The semantic colours of the app, one set per theme. Read them with
-/// `context.colors.ink` etc. instead of hard-coding black/white, so the whole
+/// `context.colors.ink` etc. instead of hard-coding colours, so the whole
 /// UI follows the light / night switch.
 @immutable
 class AppColors extends ThemeExtension<AppColors> {
@@ -24,6 +24,10 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Slightly stronger outlines than [line] (decorative rules, borders).
   final Color outline;
 
+  /// The one accent: the heart, the active tab, progress and the short rules
+  /// beside a reference. Everything else stays [ink] or [muted].
+  final Color accent;
+
   /// Destructive actions.
   final Color danger;
 
@@ -34,29 +38,32 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.line,
     required this.surface,
     required this.outline,
+    required this.accent,
     required this.danger,
   });
 
-  /// White page, black text.
+  /// Warm paper, dark brown-black ink.
   static const light = AppColors(
-    bg: AppTheme.pureWhite,
-    ink: AppTheme.pureBlack,
-    muted: Color(0xFF6B6B70),
-    line: Color(0xFFE5E5EA),
-    surface: Color(0xFFF5F5F7),
-    outline: Color(0xFFC7C7CC),
+    bg: Color(0xFFFAF6EE),
+    ink: Color(0xFF231F1A),
+    muted: Color(0xFF6E665A),
+    line: Color(0xFFE6DECF),
+    surface: Color(0xFFF3EDE1),
+    outline: Color(0xFFCFC5B3),
+    accent: Color(0xFF8A3B2E),
     danger: Color(0xFFC62828),
   );
 
-  /// Night mode: pure black for OLED screens, white text.
+  /// Night mode: warm charcoal, cream text.
   static const dark = AppColors(
-    bg: AppTheme.pureBlack,
-    ink: AppTheme.pureWhite,
-    muted: AppTheme.coolGrey,
-    line: AppTheme.deepZinc,
-    surface: AppTheme.darkSurface,
-    outline: AppTheme.outlineVariant,
-    danger: AppTheme.redAccent,
+    bg: Color(0xFF151310),
+    ink: Color(0xFFEAE3D7),
+    muted: Color(0xFF9C9386),
+    line: Color(0xFF2C2823),
+    surface: Color(0xFF1E1B17),
+    outline: Color(0xFF4A443C),
+    accent: Color(0xFFD08A6E),
+    danger: Color(0xFFFF6B6B),
   );
 
   @override
@@ -67,6 +74,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? line,
     Color? surface,
     Color? outline,
+    Color? accent,
     Color? danger,
   }) {
     return AppColors(
@@ -76,6 +84,7 @@ class AppColors extends ThemeExtension<AppColors> {
       line: line ?? this.line,
       surface: surface ?? this.surface,
       outline: outline ?? this.outline,
+      accent: accent ?? this.accent,
       danger: danger ?? this.danger,
     );
   }
@@ -90,6 +99,7 @@ class AppColors extends ThemeExtension<AppColors> {
       line: Color.lerp(line, other.line, t)!,
       surface: Color.lerp(surface, other.surface, t)!,
       outline: Color.lerp(outline, other.outline, t)!,
+      accent: Color.lerp(accent, other.accent, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
     );
   }
@@ -100,16 +110,6 @@ extension AppColorsContext on BuildContext {
 }
 
 class AppTheme {
-  // The raw night-mode palette. Prefer `context.colors` in widgets; these stay
-  // for the few places that are always dark (e.g. the focus-mode overlay).
-  static const Color pureBlack = Color(0xFF000000);
-  static const Color pureWhite = Color(0xFFFFFFFF);
-  static const Color coolGrey = Color(0xFF8E8E93);
-  static const Color deepZinc = Color(0xFF1C1C1E);
-  static const Color darkSurface = Color(0xFF131313);
-  static const Color outlineVariant = Color(0xFF444748);
-  static const Color redAccent = Color(0xFFFF6B6B);
-
   static ThemeData get lightTheme => _build(AppColors.light, Brightness.light);
   static ThemeData get darkTheme => _build(AppColors.dark, Brightness.dark);
 
@@ -182,14 +182,14 @@ class AppTheme {
         labelMedium: GoogleFonts.inter(
           color: c.muted,
           fontSize: 12,
-          fontWeight: FontWeight.w300,
+          fontWeight: FontWeight.w500,
           letterSpacing: 0.2,
         ),
         // Small labels
         labelSmall: GoogleFonts.inter(
           color: c.muted,
-          fontSize: 10,
-          fontWeight: FontWeight.w400,
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
           letterSpacing: 0.05,
         ),
       ),

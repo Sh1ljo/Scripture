@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../database/database_helper.dart';
@@ -51,8 +53,11 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   String? _pendingStream;
   bool _starting = false;
 
-  // Plan days never change, so a finished query can be reused for good.
+  // Plan days never change, so a finished query can be reused for good. The
+  // loaded readings are kept as well: a future needs a frame to deliver even
+  // when it is done, and that frame showed as a flash between days.
   final Map<int, Future<List<ReadingSegment>>> _segmentsCache = {};
+  final Map<int, List<ReadingSegment>> _loadedSegments = {};
 
   @override
   void initState() {
@@ -125,7 +130,8 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
   Future<List<ReadingSegment>> _segmentsFor(int day) =>
       _segmentsCache.putIfAbsent(
         day,
-        () => DatabaseHelper.instance.getPlanForDay(day),
+        () async => _loadedSegments[day] =
+            await DatabaseHelper.instance.getPlanForDay(day),
       );
 
   void _go(int delta, ReadingPlanProvider plan, int latest) {
@@ -220,6 +226,12 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
       _viewedDay = _viewedDay!.clamp(1, latest);
     }
     final day = _viewedDay!;
+
+    // Have the neighbouring days ready before the reader steps to them. A
+    // failure here is shown if that day is actually opened.
+    for (final near in [day - 1, day + 1]) {
+      if (near >= 1 && near <= latest) _segmentsFor(near).ignore();
+    }
 
     final isDone = plan.isDayCompleted(day);
     final transition = MediaQuery.disableAnimationsOf(context)
@@ -635,6 +647,7 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
         key: ValueKey<int>(day),
         child: FutureBuilder<List<ReadingSegment>>(
           future: _segmentsFor(day),
+          initialData: _loadedSegments[day],
           builder: (context, snapshot) {
             if (!snapshot.hasData) {
               if (snapshot.hasError) {
@@ -844,7 +857,7 @@ class _DayPickerSheet extends StatelessWidget {
                     ? 'Pročitano: $read / $planLength'
                     : 'Read: $read / $planLength',
                 style: theme.textTheme.labelSmall?.copyWith(
-                  color: context.colors.outline,
+                  color: context.colors.muted,
                   letterSpacing: 1.5,
                 ),
               ),
@@ -991,7 +1004,7 @@ class _Header extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.local_fire_department,
-                    color: context.colors.ink,
+                    color: context.colors.accent,
                     size: 18,
                   ),
                   const SizedBox(width: 4),
@@ -1024,7 +1037,7 @@ class _Header extends StatelessWidget {
               value: value,
               minHeight: 2,
               backgroundColor: context.colors.line,
-              valueColor: AlwaysStoppedAnimation<Color>(context.colors.ink),
+              valueColor: AlwaysStoppedAnimation<Color>(context.colors.accent),
             ),
           ),
         ),

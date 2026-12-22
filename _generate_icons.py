@@ -1,91 +1,79 @@
-"""Generate Android launcher icons + native splash images from the
-fingerprint logo PNG.
+"""Generate the app icons and native splash images from the fingerprint logo,
+in the app's own colours (see lib/theme/app_theme.dart).
 
-- legacy mipmap-*/ic_launcher.png (white square, artwork fills ~88%)
-- adaptive icon foreground + monochrome (transparent, artwork inside the
-  66dp safe zone of the 108dp canvas)
-- drawable-*/launch_image.png (light) and drawable-night-*/launch_image.png
-  (white lines for dark mode) for the native launch splash
-- copies the master logo to scripture/img/fingerprint_logo.png
+- Android legacy mipmap-*/ic_launcher.png (paper square, ink lines, artwork fills ~88%)
+- Android adaptive foreground + monochrome (transparent, artwork inside the
+  66dp safe zone of the 108dp canvas); the background colour is
+  ic_launcher_background in values/colors.xml
+- Android drawable-*/launch_image.png and drawable-night-*/launch_image.png (ink
+  lines by day, cream at night) for the native launch splash
+- iOS AppIcon.appiconset (paper, ink lines, artwork fills ~78%)
+
+Run:  python _generate_icons.py
 """
+import glob
 import os
 
 import numpy as np
 from PIL import Image
 
-SRC = r"C:\Users\gabys\AppData\Roaming\le-chat-desktop\code-attachments\f953aff4-600e-4185-b32f-0a8d41e953b3\87f5e6a8-60ce-4512-b87b-db6900b954dc\22b86656-a512-428b-bf5a-9e6850729e04-image.png"
-RES = r"C:\Projects\Scripture\scripture\android\app\src\main\res"
-IMG_DIR = r"C:\Projects\Scripture\scripture\img"
+APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripture")
+SRC = f"{APP}/img/fingerprint_logo.png"
+RES = f"{APP}/android/app/src/main/res"
+IOS_ICONS = f"{APP}/ios/Runner/Assets.xcassets/AppIcon.appiconset"
+
+PAPER = (0xFA, 0xF6, 0xEE)  # AppColors.light.bg
+INK = (0x23, 0x1F, 0x1A)  # AppColors.light.ink
+CREAM = (0xEA, 0xE3, 0xD7)  # AppColors.dark.ink
 
 DENSITIES = {"mdpi": 1.0, "hdpi": 1.5, "xhdpi": 2.0, "xxhdpi": 3.0, "xxxhdpi": 4.0}
 
 src = Image.open(SRC).convert("L")
-a = np.asarray(src)
-ys, xs = np.where(a < 128)
+ys, xs = np.where(np.asarray(src) < 128)
 bbox = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
-art = src.crop(bbox)
-aw, ah = art.size
+# Line coverage. The ends of the range are clipped, so faint specks in the white
+# of the master do not show up on the coloured backgrounds.
+mask = src.crop(bbox).point(lambda v: max(0, min(255, round((240 - v) * 255 / 225))))
+aw, ah = mask.size
 print(f"artwork bbox={bbox} size={aw}x{ah} aspect={aw / ah:.3f}")
 
-# Black lines on transparency: alpha = 255 - luminance (keeps anti-aliasing).
-rgba = Image.merge("RGBA", (
-    Image.new("L", art.size, 0),
-    Image.new("L", art.size, 0),
-    Image.new("L", art.size, 0),
-    art.point(lambda v: 255 - v),
-))
 
-# ------------------------------------------------------- 1) legacy launcher
-for d, scale in DENSITIES.items():
-    size = int(round(48 * scale))
-    canvas = Image.new("RGB", (size, size), (255, 255, 255))
-    s = 0.88 * size / max(aw, ah)
-    nw, nh = max(1, round(aw * s)), max(1, round(ah * s))
-    im = art.resize((nw, nh), Image.LANCZOS).convert("RGB")
-    canvas.paste(im, ((size - nw) // 2, (size - nh) // 2))
-    p = f"{RES}/mipmap-{d}/ic_launcher.png"
-    canvas.save(p)
-    print("wrote", p, canvas.size)
+def lines(height, color):
+    """The artwork in [color] on transparency, [height] pixels tall."""
+    alpha = mask.resize((max(1, round(aw * height / ah)), height), Image.LANCZOS)
+    im = Image.new("RGBA", alpha.size, color + (0,))
+    im.putalpha(alpha)
+    return im
 
-# --------------------------------------- 2) adaptive foreground + monochrome
+
+def centered(canvas, im):
+    pos = ((canvas.width - im.width) // 2, (canvas.height - im.height) // 2)
+    canvas.paste(im, pos, im)
+    return canvas
+
+
+def save(im, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    im.save(path)
+    print("wrote", os.path.relpath(path, APP), im.size)
+
+
 for d, scale in DENSITIES.items():
-    canvas_px = int(round(108 * scale))
-    target_h = int(round(66 * scale))  # inside the 66dp safe zone
-    s = target_h / ah
-    nw, nh = max(1, round(aw * s)), target_h
-    im = rgba.resize((nw, nh), Image.LANCZOS)
-    canvas = Image.new("RGBA", (canvas_px, canvas_px), (0, 0, 0, 0))
-    canvas.paste(im, ((canvas_px - nw) // 2, (canvas_px - nh) // 2), im)
+    size = round(48 * scale)
+    save(centered(Image.new("RGB", (size, size), PAPER), lines(round(0.88 * size), INK)),
+         f"{RES}/mipmap-{d}/ic_launcher.png")
+
+    size = round(108 * scale)
+    icon = centered(Image.new("RGBA", (size, size), INK + (0,)), lines(round(66 * scale), INK))
     for name in ("ic_launcher_foreground", "ic_launcher_monochrome"):
-        p = f"{RES}/mipmap-{d}/{name}.png"
-        canvas.save(p)
-        print("wrote", p, canvas.size)
+        save(icon, f"{RES}/mipmap-{d}/{name}.png")
 
-# ---------------------------------------------------- 3) native splash image
-for d, scale in DENSITIES.items():
-    target_w = int(round(160 * scale))
-    s = target_w / aw
-    nw, nh = target_w, max(1, round(ah * s))
-    light = rgba.resize((nw, nh), Image.LANCZOS)
-    os.makedirs(f"{RES}/drawable-{d}", exist_ok=True)
-    p = f"{RES}/drawable-{d}/launch_image.png"
-    light.save(p)
-    print("wrote", p, light.size)
-    alpha = light.split()[3]
-    white = Image.merge("RGBA", (
-        Image.new("L", light.size, 255),
-        Image.new("L", light.size, 255),
-        Image.new("L", light.size, 255),
-        alpha,
-    ))
-    os.makedirs(f"{RES}/drawable-night-{d}", exist_ok=True)
-    p = f"{RES}/drawable-night-{d}/launch_image.png"
-    white.save(p)
-    print("wrote", p, white.size)
+    height = round(160 * scale * ah / aw)
+    save(lines(height, INK), f"{RES}/drawable-{d}/launch_image.png")
+    save(lines(height, CREAM), f"{RES}/drawable-night-{d}/launch_image.png")
 
-# ------------------------------------------------------------- master copy
-master = Image.open(SRC).convert("RGB")
-p = f"{IMG_DIR}/fingerprint_logo.png"
-master.save(p)
-print("wrote", p, master.size)
-print("done")
+# The existing files define which sizes Xcode expects.
+for path in sorted(glob.glob(f"{IOS_ICONS}/*.png")):
+    with Image.open(path) as old:
+        size = old.width
+    save(centered(Image.new("RGB", (size, size), PAPER), lines(round(0.78 * size), INK)), path)

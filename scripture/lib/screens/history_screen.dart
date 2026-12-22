@@ -195,12 +195,12 @@ class _SegmentRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              width: 72,
+              width: 104,
               child: Text(
                 segment.title(language).toUpperCase(),
                 style: theme.textTheme.labelSmall?.copyWith(
-                  letterSpacing: 2.5,
-                  color: context.colors.outline,
+                  letterSpacing: 1.5,
+                  color: context.colors.muted,
                 ),
               ),
             ),

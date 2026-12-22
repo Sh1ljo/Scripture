@@ -26,12 +26,13 @@ class FingerprintLoader extends StatefulWidget {
   State<FingerprintLoader> createState() => _FingerprintLoaderState();
 }
 
-/// One traced ridge: its path, metrics and total length, all precomputed
-/// once so the paint loop only does extractPath per frame.
+/// One traced ridge. The metrics are precomputed for the ridges still being
+/// drawn; finished ridges reuse [path] instead of rebuilding it every frame.
 class _Ridge {
+  final Path path;
   final List<PathMetric> metrics;
 
-  const _Ridge(this.metrics);
+  _Ridge(this.path) : metrics = path.computeMetrics().toList();
 }
 
 class _FingerprintLoaderState extends State<FingerprintLoader>
@@ -63,6 +64,14 @@ class _FingerprintLoaderState extends State<FingerprintLoader>
   void initState() {
     super.initState();
     _loadPaths();
+  }
+
+  /// Starts once the ridges are loaded, so the first ones are not skipped.
+  void _start() {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _draw.value = 1;
+      return;
+    }
     _draw.forward().whenComplete(() {
       if (mounted) _breath.repeat(reverse: true);
     });
@@ -95,7 +104,7 @@ class _FingerprintLoaderState extends State<FingerprintLoader>
         minY = min(minY, y);
         maxY = max(maxY, y);
       }
-      ridges.add(_Ridge(path.computeMetrics().toList()));
+      ridges.add(_Ridge(path));
     }
 
     if (!mounted) return;
@@ -103,6 +112,7 @@ class _FingerprintLoaderState extends State<FingerprintLoader>
       _ridges = ridges;
       _bounds = Rect.fromLTRB(minX, minY, maxX, maxY);
     });
+    _start();
   }
 
   @override
@@ -119,18 +129,20 @@ class _FingerprintLoaderState extends State<FingerprintLoader>
     // Fallback aspect of the artwork, so the layout does not jump while
     // the JSON is still loading.
     final aspect = bounds == null ? 0.68 : bounds.width / bounds.height;
-    return AnimatedBuilder(
-      animation: Listenable.merge([_draw, _breath]),
-      builder: (context, _) => CustomPaint(
-        size: Size(widget.height * aspect, widget.height),
-        painter: _FingerprintPainter(
-          ridges: _ridges,
-          bounds: bounds,
-          strokeWidth: _strokeWidth,
-          progress: _draw.value,
-          breath: Curves.easeInOut.transform(_breath.value),
-          color: colors.ink,
-          isDark: Theme.of(context).brightness == Brightness.dark,
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: Listenable.merge([_draw, _breath]),
+        builder: (context, _) => CustomPaint(
+          size: Size(widget.height * aspect, widget.height),
+          painter: _FingerprintPainter(
+            ridges: _ridges,
+            bounds: bounds,
+            strokeWidth: _strokeWidth,
+            progress: _draw.value,
+            breath: Curves.easeInOut.transform(_breath.value),
+            color: colors.ink,
+            isDark: Theme.of(context).brightness == Brightness.dark,
+          ),
         ),
       ),
     );
@@ -166,17 +178,26 @@ class _FingerprintPainter extends CustomPainter {
     final b = bounds;
     if (ridgeList == null || b == null || ridgeList.isEmpty) return;
 
-    // Soft halo behind the mark once the drawing is well under way.
+    // Soft halo behind the mark once the drawing is well under way. A radial
+    // fade looks the same as a blurred disc and costs far less per frame.
     final haloT = ((progress - 0.55) / 0.45).clamp(0.0, 1.0);
     if (haloT > 0) {
       final haloAlpha = (isDark ? 0.30 : 0.07) * haloT * (0.6 + 0.4 * breath);
+      final halo = Rect.fromCircle(
+        center: Offset(size.width / 2, size.height / 2),
+        radius: size.height * (0.78 + 0.03 * breath),
+      );
       canvas.drawCircle(
-        Offset(size.width / 2, size.height / 2),
-        size.height * (0.42 + 0.03 * breath),
+        halo.center,
+        halo.width / 2,
         Paint()
-          ..color = color.withValues(alpha: haloAlpha)
-          ..maskFilter =
-              MaskFilter.blur(BlurStyle.normal, size.height * 0.18),
+          ..shader = RadialGradient(
+            colors: [
+              for (final strength in const [0.93, 0.82, 0.45, 0.13, 0.0])
+                color.withValues(alpha: haloAlpha * strength),
+            ],
+            stops: const [0, 0.27, 0.54, 0.78, 1],
+          ).createShader(halo),
       );
     }
 
@@ -202,6 +223,10 @@ class _FingerprintPainter extends CustomPainter {
       final start = n > 1 ? (i / (n - 1)) * (1 - _portion) : 0.0;
       final p = ((progress - start) / _portion).clamp(0.0, 1.0);
       if (p <= 0) continue;
+      if (p >= 1) {
+        canvas.drawPath(ridgeList[i].path, paint);
+        continue;
+      }
       final eased = Curves.easeInOut.transform(p);
       for (final metric in ridgeList[i].metrics) {
         canvas.drawPath(metric.extractPath(0, metric.length * eased), paint);

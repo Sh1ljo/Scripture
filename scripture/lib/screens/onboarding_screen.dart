@@ -531,7 +531,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: dark
-                            ? const [Color(0xFF0B0D12), Color(0xFF080A0E)]
+                            ? const [Color(0xFF151310), Color(0xFF0F0D0B)]
                             : const [Color(0xFFFDFBF7), Color(0xFFF6F1E9)],
                       ),
                     ),

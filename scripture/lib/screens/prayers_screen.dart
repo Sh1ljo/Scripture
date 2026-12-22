@@ -323,7 +323,6 @@ class _PrayersScreenState extends State<PrayersScreen> {
         text,
         style: theme.textTheme.labelSmall?.copyWith(
           color: colors.muted,
-          fontSize: 11,
           letterSpacing: 2,
         ),
       ),
@@ -496,7 +495,7 @@ class _PrayersScreenState extends State<PrayersScreen> {
     final colors = context.colors;
     final provider = context.watch<PrayersProvider>();
     final totalDays = novena.days.length;
-    if (provider.isDayCompleted(novena.id, day)) return colors.ink;
+    if (provider.isDayCompleted(novena.id, day)) return colors.accent;
     if (provider.isDayUnlocked(novena.id, day, totalDays)) {
       return colors.outline;
     }

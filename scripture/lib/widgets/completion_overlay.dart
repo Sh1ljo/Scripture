@@ -3,12 +3,18 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'completion_art.dart';
 
+Widget _fadeRoute(BuildContext context, Animation<double> animation,
+        Animation<double> _, Widget child) =>
+    FadeTransition(
+        opacity: animation.drive(CurveTween(curve: Curves.easeInOut)),
+        child: child);
+
 Future<void> showCompletionOverlay(BuildContext context,
     {String? novenaTitle, int dayCount = 9, int? freshDay}) {
   final finale = novenaTitle != null;
   final duration = Duration(milliseconds: finale ? 1630 : 950);
   final reduced = MediaQuery.disableAnimationsOf(context);
-  final transition = Duration(milliseconds: reduced ? 0 : 150);
+  final transition = Duration(milliseconds: reduced ? 0 : 240);
   return Navigator.of(context).push<void>(PageRouteBuilder<void>(
     opaque: finale,
     barrierColor: finale ? null : Colors.black26,
@@ -19,8 +25,7 @@ Future<void> showCompletionOverlay(BuildContext context,
         duration: duration,
         dayCount: dayCount,
         freshDay: freshDay),
-    transitionsBuilder: (context, animation, _, child) =>
-        FadeTransition(opacity: animation, child: child),
+    transitionsBuilder: _fadeRoute,
   ));
 }
 
@@ -39,7 +44,7 @@ Future<void> showNovenaStartOverlay(
       motif: CompletionMotif.beadsEntrance,
       dayCount: dayCount,
     ),
-    transition: const Duration(milliseconds: 140),
+    transition: const Duration(milliseconds: 220),
   );
 }
 
@@ -55,7 +60,7 @@ Future<void> showNovenaDayOverlay(
 }) {
   const duration = Duration(milliseconds: 1100);
   final reduced = MediaQuery.disableAnimationsOf(context);
-  final transition = Duration(milliseconds: reduced ? 0 : 180);
+  final transition = Duration(milliseconds: reduced ? 0 : 240);
   return _showNovenaMoment(
     context,
     _NovenaMoment(
@@ -83,8 +88,7 @@ Future<void> _showNovenaMoment(
     transitionDuration: transition,
     reverseTransitionDuration: transition,
     pageBuilder: (context, _, __) => moment,
-    transitionsBuilder: (context, animation, _, child) =>
-        FadeTransition(opacity: animation, child: child),
+    transitionsBuilder: _fadeRoute,
   ));
 }
 

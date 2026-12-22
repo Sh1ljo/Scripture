@@ -35,7 +35,7 @@ class _ReadingCardState extends State<ReadingCard> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final Color accent =
-        widget.isRead ? context.colors.ink : context.colors.outline;
+        widget.isRead ? context.colors.accent : context.colors.outline;
 
     return InkWell(
       onTap: widget.enabled ? widget.onTap : null,

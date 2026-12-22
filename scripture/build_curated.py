@@ -15,6 +15,11 @@ What this script fixes on top of the raw database text
     title text glued to the front of a Croatian verse is removed.
   * A few chapters are numbered differently in the two translations (Joel,
     Malachi, Isaiah 9 ...); HR_REMAP points at the right Croatian verse.
+    "hr_ref" then carries the Croatian numbering for the reference.
+  * Verses that only make sense together are shown as one passage (PASSAGES),
+    and verses that cannot stand on their own are left out (EXCLUDE).
+  * Quotation marks left open because a speech runs over several verses are
+    closed or removed, and every entry starts with a capital letter.
 
 The app cleans the remaining cosmetic things (trailing , ; : and "$ALEF"-style
 acrostic markers) at display time, see lib/database/models/verse_text.dart.
@@ -33,8 +38,34 @@ OUT = "assets/curated_verses.json"
 MAX_RANGE = 3          # never merge more than this many verses into one entry
 MAX_CHARS = 420        # longer than this is too much for the verse screen
 
-# Dropped on purpose: the Croatian text for these does not exist in the source.
-EXCLUDE = {("Psalm", 150, 6)}
+EXCLUDE = {
+    # The Croatian text does not exist in the source.
+    ("Psalm", 150, 6),
+    # Fragments of a longer sentence that say nothing on their own.
+    ("Romans", 8, 39), ("Galatians", 5, 23), ("Ephesians", 1, 7), ("Ephesians", 2, 5),
+    ("Ephesians", 4, 23), ("1 Thessalonians", 4, 11),
+}
+
+# (book, chapter, first verse) -> last verse. A pick anywhere inside one of these
+# is shown as the whole passage, because the sentence spans all of it.
+PASSAGES = {
+    ("2 Chronicles", 7, 13): 14,
+    ("Psalm", 1, 1): 2,
+    ("Psalm", 23, 2): 3,
+    ("Psalm", 91, 1): 2,
+    ("Proverbs", 23, 17): 18,
+    ("Isaiah", 26, 2): 3,
+    ("Lamentations", 3, 22): 23,
+    ("Matthew", 28, 19): 20,
+    ("John", 7, 37): 38,
+    ("1 Corinthians", 13, 4): 7,
+    ("2 Corinthians", 4, 17): 18,
+    ("Ephesians", 1, 11): 12,
+    ("Ephesians", 3, 17): 19,
+    ("Ephesians", 4, 1): 2,
+    ("Colossians", 2, 6): 7,
+    ("Colossians", 3, 12): 13,
+}
 
 BOOK_MAP = {"Psalm": "Psalms", "Song of Solomon": "Song of Songs"}
 
@@ -54,6 +85,38 @@ HR_REMAP = {
     ("Isaiah", 9, 6): (9, 5),
     ("Isaiah", 64, 8): (64, 7),
     ("Joel", 2, 28): (3, 1),
+    ("Daniel", 6, 22): (6, 23),
+}
+
+# The Croatian sentence starts at the end of the previous verse: put those words
+# back in front.
+HR_LEAD_IN = {
+    ("Joshua", 1, 9): "Nisam li ti zapovjedio: ",
+    ("Psalms", 28, 7): "Jahve mi je zaklon, on štit je moj. ",
+    ("2 Corinthians", 10, 5): "Obaramo mudrovanja ",
+}
+
+# (book, chapter, verse) -> [(language, regex, replacement)]: typos in the source
+# and text that belongs to a neighbouring verse or heading.
+TEXT_FIXES = {
+    ("Numbers", 6, 24): [("hr", r"(mir ti donese!).*", r"\1")],
+    ("2 Samuel", 22, 31): [("hr", r"kušana\. on", "kušana. On")],
+    ("2 Chronicles", 16, 9): [
+        ("en", r"(perfect toward him\.).*", r"\1"),
+        ("hr", r"^(.*?\.).*", r"\1"),
+    ],
+    ("Nehemiah", 9, 17): [("hr", "milosrdđu", "milosrđu")],
+    ("Psalms", 18, 2): [("hr", "utvrdo moja spase", "utvrdo moja, spase")],
+    ("Psalms", 33, 12): [("hr", "Bog, Narodu", "Bog, narodu")],
+    ("Psalms", 90, 17): [("hr", "nad nama daj", "nad nama; daj")],
+    ("Ecclesiastes", 3, 11): [("hr", "koja Boga čini", "koja Bog čini")],
+    ("Habakkuk", 3, 19): [
+        ("en", r"\s*To the chief singer.*", ""),
+        ("hr", r"\s*Zborovođi\..*", ""),
+    ],
+    ("Matthew", 28, 19): [("hr", '"I evo', "I evo")],
+    ("1 Corinthians", 14, 33): [("hr", r"(nego Bog mira).*", r"\1.")],
+    ("2 Corinthians", 5, 7): [("en", r"^\((.*):\)$", r"\1.")],
 }
 
 TITLE_WORDS = (
@@ -68,8 +131,10 @@ PART_RE = re.compile(r"\[\d+[a-z]\]\s*")  # "[6a]" part markers: drop the marker
 # chapter as "[ (Psalms 55:24) text ]" -- we pull those back out by number.
 EXTRA_RE = re.compile(r"\[\s*\(([^)]+?)\s(\d+):(\d+)\)\s*(.*?)\s*\]", re.S)
 BAD_CHARS = set("§#÷[]/")
-# The Croatian source has stray Latin-1 characters in a few words.
-HR_FIXES = {"TÓa": "Ta", "prÓava": "prava"}
+# Stray characters inside Croatian words ("prÓedati"): the word is right without them.
+STRAY_RE = re.compile("[ÓÄ§]")
+# "Selah" is a musical direction, not part of the verse.
+SELAH_RE = re.compile(r"\s*\bSelah\.?")
 HR_ALLOWED = set(
     "abcdefghijklmnopqrstuvwxyzčćžšđABCDEFGHIJKLMNOPQRSTUVWXYZČĆŽŠĐ0123456789 .,;:!?'\"’‘“”-()—–"
 )
@@ -216,15 +281,16 @@ def load_refs():
     """Original curated list first (keeps its order), then EXTRA, de-duplicated."""
     with open("good_verses.json", encoding="utf-8") as f:
         original = json.load(f)
+    picks = [(e["book"], e["chapter"], e["verse"], e["category"]) for e in original] + EXTRA
     refs, seen = [], set()
-    for e in original:
-        if (e["book"], e["chapter"], e["verse"]) in EXCLUDE:
-            continue
-        refs.append((e["book"], e["chapter"], e["verse"], e["category"], None))
-        seen.add((e["book"], e["chapter"], e["verse"]))
-    for t in EXTRA:
+    for t in picks:
         book, ch, v, cat = t[:4]
         end = t[4] if len(t) > 4 else None
+        if (book, ch, v) in EXCLUDE:
+            continue
+        for (pbook, pch, first), last in PASSAGES.items():
+            if (book, ch) == (pbook, pch) and first <= v <= last:
+                v, end = first, last
         if (book, ch, v) in seen:
             continue
         seen.add((book, ch, v))
@@ -276,6 +342,46 @@ def hr_pos(book, ch, v):
     return ch, v
 
 
+def is_elision(text, i):
+    """True when the ' at `i` marks a dropped vowel (k'o, nek', vodit'), not a quote."""
+    if i == 0 or not text[i - 1].isalpha():
+        return False
+    if i + 1 < len(text) and text[i + 1].isalpha():
+        return True
+    word = re.search(r"\w+$", text[:i]).group().lower()
+    return word in {"nek", "al", "il", "nit", "ak", "k", "s", "l", "njeg", "stog"} or word.endswith(("at", "it", "et", "ut", "ać", "ić", "eć", "uć"))
+
+
+def balance_quotes(text):
+    """Close or remove quotation marks whose partner is in another verse."""
+    stack, remove = [], set()
+    for i, c in enumerate(text):
+        if c not in "\"'" or (c == "'" and is_elision(text, i)):
+            continue
+        opening = (i == 0 or text[i - 1] in " (\"'") and i + 1 < len(text) and text[i + 1] != " "
+        if opening and not (stack and text[stack[-1]] == c):
+            stack.append(i)
+        elif stack and text[stack[-1]] == c:
+            stack.pop()
+        elif c == '"' and len(stack) > 1 and text[stack[-2]] == c:
+            remove.add(stack.pop())  # inner ' never closed
+            stack.pop()
+        else:
+            remove.add(i)
+    closing = ""
+    for i in reversed(stack):
+        if text[:i].strip("\"' "):
+            closing += text[i]
+        else:
+            remove.add(i)
+    return ("".join(c for i, c in enumerate(text) if i not in remove).rstrip() + closing).strip()
+
+
+def capitalise(text):
+    """Upper-case the first letter, skipping an opening quote or bracket."""
+    return re.sub(r"^([^\w]*)(\w)", lambda m: m[1] + m[2].upper(), text)
+
+
 def build_entry(bible, ref, report):
     short, ch, v, cat, end = ref
     book = BOOK_MAP.get(short, short)
@@ -293,9 +399,10 @@ def build_entry(bible, ref, report):
         en_parts.append((row[1] or "").strip())
         hch, hv = hr_pos(book, ch, cur)
         hr_parts.append(hr_verse_text(bible, book, hch, hv))
-        if cur >= last and not ends_open(en_parts[-1]):
-            break
-        if cur - v + 1 >= MAX_RANGE:
+        if end:
+            if cur >= last:
+                break
+        elif not ends_open(en_parts[-1]) or cur - v + 1 >= MAX_RANGE:
             break
         cur += 1
     en = " ".join(en_parts)
@@ -304,8 +411,21 @@ def build_entry(bible, ref, report):
     if book == "Psalms" and hr:
         hr = TITLE_RE.sub("", hr)
 
-    for wrong, right in HR_FIXES.items():
-        hr = hr.replace(wrong, right)
+    en = SELAH_RE.sub("", en).strip()
+    hr = STRAY_RE.sub("", hr)
+    if hr:
+        hr = HR_LEAD_IN.get((book, ch, v), "") + hr
+    for lang, wrong, right in TEXT_FIXES.get((book, ch, v), []):
+        before = en if lang == "en" else hr
+        after, count = re.subn(wrong, right, before, count=1)
+        if not count:
+            report.append(f"FIX-NOT-APPLIED ({lang}) {short} {ch}:{v}")
+        if lang == "en":
+            en = after
+        else:
+            hr = after
+    hr = balance_quotes(hr)
+    en, hr = capitalise(en), capitalise(hr)
     if hr and any(c not in HR_ALLOWED for c in hr):
         report.append(f"HR-DROPPED (odd characters {sorted({c for c in hr if c not in HR_ALLOWED})}) {short} {ch}:{v}")
         hr = ""
@@ -327,6 +447,9 @@ def build_entry(bible, ref, report):
     }
     if cur > v:
         entry["end_verse"] = cur
+    hr_first, hr_last = hr_pos(book, ch, v), hr_pos(book, ch, cur)
+    if hr and hr_first != (ch, v):
+        entry["hr_ref"] = f"{hr_first[0]}:{hr_first[1]}" + (f"–{hr_last[1]}" if cur > v else "")
     return entry
 
 

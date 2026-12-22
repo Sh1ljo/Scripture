@@ -10,6 +10,10 @@ class Verse {
   /// Last verse when this entry spans a short passage ("Romans 8:38-39"),
   /// otherwise null.
   final int? endVerse;
+
+  /// "51:12" when Croatian Bibles number this verse differently from the KJV,
+  /// otherwise null.
+  final String? hrRef;
   final String textEn;
   final String textHr;
 
@@ -20,6 +24,7 @@ class Verse {
     required this.chapter,
     required this.verse,
     this.endVerse,
+    this.hrRef,
     required this.textEn,
     required this.textHr,
   });
@@ -32,11 +37,16 @@ class Verse {
       chapter: map['chapter'] as int,
       verse: map['verse'] as int,
       textEn: map['text_en'] as String,
-      textHr: map['text_hr'] as String,
+      textHr: repairCroatianText(map['text_hr'] as String),
     );
   }
 
-  Verse copyWith({String? textEn, String? textHr, int? endVerse}) {
+  Verse copyWith({
+    String? textEn,
+    String? textHr,
+    int? endVerse,
+    String? hrRef,
+  }) {
     return Verse(
       id: id,
       bookNameEn: bookNameEn,
@@ -44,6 +54,7 @@ class Verse {
       chapter: chapter,
       verse: verse,
       endVerse: endVerse ?? this.endVerse,
+      hrRef: hrRef ?? this.hrRef,
       textEn: textEn ?? this.textEn,
       textHr: textHr ?? this.textHr,
     );
@@ -80,13 +91,16 @@ class Verse {
   }
 
   // The text as it should look when a verse is shown on its own: no dangling
-  // comma/semicolon at the end, no stray acrostic markers.
+  // comma/semicolon at the end, no stray acrostic markers, and always a capital
+  // first letter.
   String getDisplayText(String lang) {
     return cleanVerseText(getTextWithFallback(lang));
   }
 
   // Format reference: "John 3:16", "Ivan 3:16" or "Romans 8:38–39"
   String getReference(String lang) {
+    final hrRef = this.hrRef;
+    if (hrRef != null && lang.toLowerCase() == 'hr') return '$bookNameHr $hrRef';
     final end = endVerse;
     final span = (end != null && end > verse) ? '–$end' : '';
     return '${getBookName(lang)} $chapter:$verse$span';

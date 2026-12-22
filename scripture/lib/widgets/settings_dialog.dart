@@ -26,6 +26,10 @@ void showSettingsDialog(BuildContext context, bool hr) {
       alpha: Theme.of(context).brightness == Brightness.dark ? 0.8 : 0.45,
     ),
     transitionDuration: const Duration(milliseconds: 200),
+    transitionBuilder: (context, animation, _, child) => FadeTransition(
+      opacity: animation.drive(CurveTween(curve: Curves.easeOut)),
+      child: child,
+    ),
     pageBuilder: (context, anim1, anim2) {
       return Center(
         child: Material(
@@ -280,51 +284,62 @@ void showSettingsDialog(BuildContext context, bool hr) {
                               ),
                             ],
                           ),
-                          if (settings.reminderEnabled) ...[
-                            const SizedBox(height: 8),
-                            InkWell(
-                              onTap: () async {
-                                final picked = await showTimePicker(
-                                  context: context,
-                                  initialTime: settings.reminderTime,
-                                );
-                                if (picked != null) {
-                                  await settings.setReminderTime(
-                                      picked.hour, picked.minute,
-                                      hr: hr);
-                                }
-                              },
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 8.0),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      hr ? 'Vrijeme' : 'Time',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium
-                                          ?.copyWith(
-                                              color: context.colors.muted),
-                                    ),
-                                    Text(
-                                      '${settings.reminderHour.toString().padLeft(2, '0')}:${settings.reminderMinute.toString().padLeft(2, '0')}',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelLarge
-                                          ?.copyWith(
-                                            color: context.colors.ink,
-                                            letterSpacing: 2.0,
-                                            fontWeight: FontWeight.w600,
+                          AnimatedSize(
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : const Duration(milliseconds: 200),
+                            curve: Curves.easeOutCubic,
+                            alignment: Alignment.topCenter,
+                            child: !settings.reminderEnabled
+                                ? const SizedBox(width: double.infinity)
+                                : Column(
+                                    children: [
+                                      const SizedBox(height: 8),
+                                      InkWell(
+                                        onTap: () async {
+                                          final picked = await showTimePicker(
+                                            context: context,
+                                            initialTime: settings.reminderTime,
+                                          );
+                                          if (picked != null) {
+                                            await settings.setReminderTime(
+                                                picked.hour, picked.minute,
+                                                hr: hr);
+                                          }
+                                        },
+                                        child: Padding(
+                                          padding:
+                                              const EdgeInsets.symmetric(vertical: 8.0),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Text(
+                                                hr ? 'Vrijeme' : 'Time',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelMedium
+                                                    ?.copyWith(
+                                                        color: context.colors.muted),
+                                              ),
+                                              Text(
+                                                '${settings.reminderHour.toString().padLeft(2, '0')}:${settings.reminderMinute.toString().padLeft(2, '0')}',
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .labelLarge
+                                                    ?.copyWith(
+                                                      color: context.colors.ink,
+                                                      letterSpacing: 2.0,
+                                                      fontWeight: FontWeight.w600,
+                                                    ),
+                                              ),
+                                            ],
                                           ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                          ),
                         ],
                       ),
                     ),

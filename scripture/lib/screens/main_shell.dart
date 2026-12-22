@@ -20,7 +20,10 @@ class MainShell extends StatefulWidget {
 class _MainShellState extends State<MainShell>
     with SingleTickerProviderStateMixin {
   late final AnimationController _fade = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 165), value: 1);
+      vsync: this, duration: const Duration(milliseconds: 220), value: 1);
+  late final Animation<double> _fadeIn =
+      _fade.drive(CurveTween(curve: Curves.easeOutCubic));
+
   @override
   void dispose() {
     _fade.dispose();
@@ -49,7 +52,7 @@ class _MainShellState extends State<MainShell>
       body: FadeTransition(
           opacity: MediaQuery.disableAnimationsOf(context)
               ? const AlwaysStoppedAnimation(1.0)
-              : _fade,
+              : _fadeIn,
           child: IndexedStack(
             index: _index,
             // Keep hidden tabs mounted while pausing their animations.
@@ -70,7 +73,7 @@ class _MainShellState extends State<MainShell>
             if (i != _index) {
               setState(() => _index = i);
               if (!MediaQuery.disableAnimationsOf(context)) {
-                _fade.forward(from: .38);
+                _fade.forward(from: 0);
               }
             }
             // Dismiss the keyboard when switching tabs (e.g. Bible search).
@@ -79,12 +82,14 @@ class _MainShellState extends State<MainShell>
           backgroundColor: context.colors.bg,
           type: BottomNavigationBarType.fixed,
           elevation: 0,
-          selectedItemColor: context.colors.ink,
+          selectedItemColor: context.colors.accent,
           unselectedItemColor: context.colors.muted,
-          selectedLabelStyle: theme.textTheme.labelSmall
-              ?.copyWith(letterSpacing: 1.5, color: context.colors.ink),
-          unselectedLabelStyle:
-              theme.textTheme.labelSmall?.copyWith(letterSpacing: 1.5),
+          // Smaller than other labels: SPREMLJENO has to fit a fifth of the
+          // screen.
+          selectedLabelStyle: theme.textTheme.labelSmall?.copyWith(
+              fontSize: 10, letterSpacing: 0.5, color: context.colors.accent),
+          unselectedLabelStyle: theme.textTheme.labelSmall
+              ?.copyWith(fontSize: 10, letterSpacing: 0.5),
           items: [
             BottomNavigationBarItem(
               icon: const Icon(Icons.auto_stories_outlined),

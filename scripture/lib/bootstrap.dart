@@ -67,6 +67,9 @@ class _BootstrapState extends State<Bootstrap> {
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 600),
       switchInCurve: Curves.easeOut,
+      // Keep the splash solid underneath while the app fades in over it;
+      // fading both would let the bare window show through.
+      switchOutCurve: const Threshold(0),
       child: _ready
           ? MultiProvider(
               key: const ValueKey('app'),

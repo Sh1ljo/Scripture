@@ -29,14 +29,17 @@ class VerseDisplay extends StatelessWidget {
     return AnimatedSwitcher(
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
-          : const Duration(milliseconds: 300),
+          : const Duration(milliseconds: 420),
       reverseDuration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
           : const Duration(milliseconds: 140),
-      switchInCurve: Curves.easeOutCubic,
+      // The old verse is gone before the new one appears, so the two texts are
+      // never readable on top of each other.
+      switchInCurve: const Interval(0.3, 1, curve: Curves.easeOut),
       switchOutCurve: Curves.easeInCubic,
       child: Container(
-        key: ValueKey<int>(verse.id), // Change triggers transition
+        // A new verse or a language switch triggers the transition.
+        key: ValueKey('${verse.id}-$language'),
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: SingleChildScrollView(
           child: Column(
@@ -79,8 +82,8 @@ class VerseDisplay extends StatelessWidget {
                 children: [
                   Container(
                     width: 32.0,
-                    height: 0.5,
-                    color: context.colors.outline,
+                    height: 1,
+                    color: context.colors.accent,
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -93,8 +96,8 @@ class VerseDisplay extends StatelessWidget {
                   ),
                   Container(
                     width: 32.0,
-                    height: 0.5,
-                    color: context.colors.outline,
+                    height: 1,
+                    color: context.colors.accent,
                   ),
                 ],
               ),
