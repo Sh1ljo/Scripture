@@ -5,7 +5,9 @@ import '../providers/journal_provider.dart';
 import '../providers/verse_provider.dart';
 import '../services/secure_screen.dart';
 import '../theme/app_theme.dart';
+import '../widgets/completion_overlay.dart';
 import '../widgets/current_pin_entry.dart';
+import '../widgets/fade_page_route.dart';
 import '../widgets/pin_entry.dart';
 import '../widgets/privacy_cover.dart';
 import 'journal_editor_screen.dart';
@@ -88,7 +90,25 @@ class _JournalScreenState extends State<JournalScreen>
         _view = _View.locked;
       });
 
-  /// The password was right and its animation is over.
+  /// The password was right: the notebook opens over the lock, and the entries
+  /// take its place underneath.
+  Future<void> _open() async {
+    var revealed = false;
+    void reveal() {
+      if (revealed || !mounted) return;
+      revealed = true;
+      _reveal();
+    }
+
+    await showJournalOpenOverlay(
+      context,
+      hr: context.read<VerseProvider>().currentLanguage == 'hr',
+      onCovered: reveal,
+    );
+    // Going back before the page was covered skips [onCovered].
+    reveal();
+  }
+
   void _reveal() {
     // The app may have gone to the background, and locked, in the meantime.
     if (_journal.isUnlocked) {
@@ -190,7 +210,7 @@ class _JournalScreenState extends State<JournalScreen>
           ),
         );
       case _View.setup:
-        return JournalSetupView(hr: hr, onDone: _reveal);
+        return JournalSetupView(hr: hr, onDone: _open);
       case _View.locked:
         return CurrentPinEntry(
           hr: hr,
@@ -198,7 +218,7 @@ class _JournalScreenState extends State<JournalScreen>
           message: hr ? 'Unesi lozinku.' : 'Enter your password.',
           check: _journal.unlock,
           onCorrect: PinReply.open,
-          onOpened: _reveal,
+          onOpened: _open,
           footer: TextButton(
             onPressed: () => setState(() => _view = _View.recovery),
             child: Text(
@@ -210,7 +230,7 @@ class _JournalScreenState extends State<JournalScreen>
       case _View.recovery:
         return JournalRecoveryView(
           hr: hr,
-          onRecovered: _reveal,
+          onRecovered: _open,
           onErased: () => setState(() => _view = _View.setup),
         );
       case _View.journal:
@@ -227,7 +247,7 @@ class _EntryList extends StatelessWidget {
   void _openEditor(BuildContext context, [JournalEntry? entry]) {
     Navigator.push(
       context,
-      MaterialPageRoute<void>(
+      FadePageRoute<void>(
         builder: (_) => JournalEditorScreen(hr: hr, entry: entry),
       ),
     );

@@ -10,7 +10,7 @@ enum PinBeadsPhase {
   /// The thread closes into a ring and turns while the password is checked.
   checking,
 
-  /// The ring folds into a cross and lights up.
+  /// The ring comes to rest and sends out one ripple.
   opening,
 }
 
@@ -54,7 +54,7 @@ class _PinBeadsState extends State<PinBeads> with TickerProviderStateMixin {
   late final _spin = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 2600));
   late final _open = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 1500));
+      vsync: this, duration: const Duration(milliseconds: 460));
   late final _shake = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 440));
 
@@ -112,7 +112,11 @@ class _PinBeadsState extends State<PinBeads> with TickerProviderStateMixin {
       // The check can finish before the ring has closed.
       await _curl.forward().orCancel.catchError((_) {});
       if (!mounted || widget.phase != PinBeadsPhase.opening) return;
-      _spin.stop();
+      // Slow down onto the next bead position instead of stopping dead.
+      final step = 1 / _beads.length;
+      final rest = ((_spin.value / step).floor() + 1) * step;
+      _spin.animateTo(math.min(rest, 1),
+          duration: _open.duration, curve: Curves.easeOutCubic);
       await _open.forward(from: 0).orCancel.catchError((_) {});
     }
     if (mounted && widget.phase == PinBeadsPhase.opening) {
@@ -161,7 +165,7 @@ class _BeadsPainter extends CustomPainter {
   final List<double> beads; // 0 empty .. 1 full
   final double curl; // 0 straight thread .. 1 closed ring
   final double spin; // turns, 0..1
-  final double open; // 0 ring .. 1 glowing cross
+  final double open; // 0 turning ring .. 1 at rest
   final double shake;
   final AppColors colors;
 
@@ -177,49 +181,9 @@ class _BeadsPainter extends CustomPainter {
   static const _spacing = 34.0;
   static const _beadRadius = 6.0;
 
-  /// The cross outline, starting at the top and running counter-clockwise,
-  /// the same way round as the ring.
-  static const _cross = [
-    Offset(0, -46),
-    Offset(-3, -46),
-    Offset(-3, -18),
-    Offset(-28, -18),
-    Offset(-28, -12),
-    Offset(-3, -12),
-    Offset(-3, 46),
-    Offset(3, 46),
-    Offset(3, -12),
-    Offset(28, -12),
-    Offset(28, -18),
-    Offset(3, -18),
-    Offset(3, -46),
-    Offset(0, -46),
-  ];
-  static final List<double> _crossDistances = () {
-    final distances = [0.0];
-    for (var i = 1; i < _cross.length; i++) {
-      distances.add(distances.last + (_cross[i] - _cross[i - 1]).distance);
-    }
-    return distances;
-  }();
-
-  double _phase(double from, double to) => Curves.easeInOutCubic
-      .transform(((open - from) / (to - from)).clamp(0.0, 1.0));
-
-  static Offset _onCross(double fraction) {
-    final distance = fraction * _crossDistances.last;
-    var i = 0;
-    while (i < _cross.length - 2 && _crossDistances[i + 1] < distance) {
-      i++;
-    }
-    final length = _crossDistances[i + 1] - _crossDistances[i];
-    return Offset.lerp(
-        _cross[i], _cross[i + 1], (distance - _crossDistances[i]) / length)!;
-  }
-
   /// The position at [fraction] of the thread. Bending a line of fixed length
   /// by a growing angle turns it into a ring without stretching it.
-  Offset _onThread(double fraction, double fold) {
+  Offset _onThread(double fraction) {
     final length = _spacing * beads.length;
     final along = (fraction - 0.5) * length;
     final bend = 2 * math.pi * curl;
@@ -233,70 +197,46 @@ class _BeadsPainter extends CustomPainter {
         radius * math.sin(along / radius),
         -radius * (1 - math.cos(along / radius)) + ringRadius * curl,
       );
-      // Settle to the nearest upright position as the thread opens out or
-      // folds into the cross.
+      // Settle to the nearest upright position as the thread opens out.
       final turn = (spin > 0.5 ? spin - 1 : spin) * 2 * math.pi;
-      final angle = turn * curl * (1 - fold);
+      final angle = turn * curl;
       position = Offset(
         position.dx * math.cos(angle) - position.dy * math.sin(angle),
         position.dx * math.sin(angle) + position.dy * math.cos(angle),
       );
     }
-    return fold == 0
-        ? position
-        : Offset.lerp(position, _onCross(fraction), fold)!;
+    return position;
   }
 
   @override
   void paint(Canvas canvas, Size size) {
-    final fold = _phase(0, .55);
-    final solid = _phase(.38, .62);
-    final glow = _phase(.45, .85);
-    final ripple = ((open - .5) / .5).clamp(0.0, 1.0);
-
     canvas.save();
     canvas.translate(
       size.width / 2 + math.sin(shake * math.pi * 6) * 9 * (1 - shake),
       size.height / 2,
     );
 
-    if (glow > 0) {
-      canvas.drawCircle(
-        const Offset(0, -15),
-        34 + 14 * glow,
-        Paint()
-          ..color = colors.accent.withValues(alpha: .28 * glow)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 24),
-      );
-    }
+    final ripple = Curves.easeOut.transform(open);
     if (ripple > 0 && ripple < 1) {
       canvas.drawCircle(
-        const Offset(0, -15),
-        30 + 34 * Curves.easeOut.transform(ripple),
+        Offset.zero,
+        _spacing * beads.length / (2 * math.pi) + 6 + 18 * ripple,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..color = colors.accent
-              .withValues(alpha: .45 * math.sin(math.pi * ripple)),
+          ..strokeWidth = .9
+          ..color =
+              colors.ink.withValues(alpha: .24 * math.sin(math.pi * ripple)),
       );
     }
 
     // The thread runs from the first bead to the last; its loose ends grow to
     // meet each other as the ring closes.
     final inset = (0.5 / beads.length) * (1 - curl);
-    final fractions = <double>{
-      for (var i = 0; i <= 96; i++) inset + (1 - 2 * inset) * i / 96,
-      // Keep the corners of the cross sharp.
-      if (fold > 0)
-        for (final d in _crossDistances) d / _crossDistances.last,
-    }.toList()
-      ..sort();
     final thread = Path()
-      ..addPolygon([for (final f in fractions) _onThread(f, fold)], fold > 0);
-    if (solid > 0) {
-      canvas.drawPath(
-          thread, Paint()..color = colors.ink.withValues(alpha: solid));
-    }
+      ..addPolygon([
+        for (var i = 0; i <= 96; i++)
+          _onThread(inset + (1 - 2 * inset) * i / 96),
+      ], false);
     canvas.drawPath(
       thread,
       Paint()
@@ -304,31 +244,26 @@ class _BeadsPainter extends CustomPainter {
         ..strokeWidth = 1.2
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = Color.lerp(colors.outline, colors.ink, fold)!,
+        ..color = Color.lerp(colors.outline, colors.ink, open)!,
     );
 
-    final shrink = 1 - _phase(.32, .55);
-    if (shrink > 0) {
-      for (var i = 0; i < beads.length; i++) {
-        final center = _onThread((i + .5) / beads.length, fold);
-        final fill = beads[i];
-        // A bead swells for a moment as its digit lands.
-        final radius =
-            _beadRadius * shrink * (1 + .35 * math.sin(math.pi * fill));
-        canvas.drawCircle(center, radius, Paint()..color = colors.bg);
-        if (fill > 0) {
-          canvas.drawCircle(
-              center, radius * fill, Paint()..color = colors.ink);
-        }
-        canvas.drawCircle(
-          center,
-          radius,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.3
-            ..color = Color.lerp(colors.muted, colors.ink, fill)!,
-        );
+    for (var i = 0; i < beads.length; i++) {
+      final center = _onThread((i + .5) / beads.length);
+      final fill = beads[i];
+      // A bead swells for a moment as its digit lands.
+      final radius = _beadRadius * (1 + .35 * math.sin(math.pi * fill));
+      canvas.drawCircle(center, radius, Paint()..color = colors.bg);
+      if (fill > 0) {
+        canvas.drawCircle(center, radius * fill, Paint()..color = colors.ink);
       }
+      canvas.drawCircle(
+        center,
+        radius,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.3
+          ..color = Color.lerp(colors.muted, colors.ink, fill)!,
+      );
     }
     canvas.restore();
   }

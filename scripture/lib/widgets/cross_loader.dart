@@ -1,6 +1,5 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
 import 'fingerprint_loader.dart';
 
@@ -165,7 +164,8 @@ class SplashScreen extends StatelessWidget {
               ),
               child: Text(
                 'SCRIPTURE',
-                style: GoogleFonts.crimsonPro(
+                style: TextStyle(
+                  fontFamily: AppTheme.serif,
                   color: colors.ink,
                   fontSize: 20,
                   letterSpacing: 6,

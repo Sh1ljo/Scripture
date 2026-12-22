@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show setEquals;
 import '../theme/app_theme.dart';
 
-enum CompletionMotif { candle, beads, beadsEntrance, cross, book, moon }
+enum CompletionMotif { candle, beads, beadsEntrance, cross, book, moon, journal }
 
 class CompletionArt extends StatelessWidget {
   final CompletionMotif motif;
@@ -80,6 +80,8 @@ class _MotifPainter extends CustomPainter {
         drawBeads(canvas);
       case CompletionMotif.book:
         drawBook(canvas);
+      case CompletionMotif.journal:
+        drawJournal(canvas);
     }
     canvas.restore();
   }
@@ -308,6 +310,102 @@ class _MotifPainter extends CustomPainter {
         ..close();
       canvas.drawPath(ribbon, fill(ink));
     }
+  }
+
+  /// A closed notebook that opens to its first page, where a quill writes.
+  void drawJournal(Canvas canvas) {
+    const width = 42.0, half = 31.0;
+    final open = phase(.26, .66);
+    // Closed, the notebook is centred; open, its spine is.
+    final spine = -width / 2 * (1 - open);
+
+    if (open > 0) {
+      for (final offset in [2.5 * math.min(1.0, open * 5), 0.0]) {
+        final page = Rect.fromLTRB(
+            spine, -half + offset, spine + width + offset, half + offset);
+        canvas.drawRect(page, fill(paper));
+        canvas.drawRect(page, pen());
+      }
+    }
+
+    // The cover swings over on its spine; its free edge comes nearer midway.
+    final turn = math.cos(math.pi * open);
+    final near = 1 + .16 * math.sin(math.pi * open);
+    Offset onCover(double across, double y) => Offset(
+        spine + width * across * turn, y * (1 + (near - 1) * across));
+    final cover = Path()
+      ..addPolygon([
+        onCover(0, -half),
+        onCover(1, -half),
+        onCover(1, half),
+        onCover(0, half),
+      ], true);
+    if (open > 0) canvas.drawPath(cover, fill(paper));
+    trace(canvas, cover, phase(0, .28), pen());
+    if (turn > 0) {
+      final cross = phase(.1, .28);
+      for (final (from, to) in [
+        (onCover(.5, -13), onCover(.5, 13)),
+        (onCover(.32, -5), onCover(.68, -5)),
+      ]) {
+        if (cross > 0) {
+          canvas.drawLine(from, Offset.lerp(from, to, cross)!, pen());
+        }
+      }
+    }
+
+    final quill = phase(.5, .62);
+    if (quill <= 0) return;
+    const rows = 4;
+    // The pen spends most of each row writing, the rest moving to the next.
+    const writing = .8;
+    Offset script(int row, double t) {
+      final length = row == rows - 1 ? 17.0 : 29.0;
+      final x = length * t;
+      return Offset(
+        spine + 6.5 + x,
+        -17 +
+            row * 10 +
+            1.7 * math.sin(x * 1.7) * (.6 + .4 * math.sin(x * .45 + row * 2)),
+      );
+    }
+
+    final at = phase(.56, 1) * rows;
+    final row = math.min(at.floor(), rows - 1);
+    final within = row == rows - 1 && at >= rows ? 1.0 : at - row;
+    for (var i = 0; i <= row; i++) {
+      final amount =
+          i < row ? 1.0 : (within / writing).clamp(0.0, 1.0).toDouble();
+      if (amount <= 0) continue;
+      canvas.drawPath(
+        Path()
+          ..addPolygon(
+              [for (var j = 0; j <= 60; j++) script(i, amount * j / 60)], false),
+        pen(.85)..color = ink.withValues(alpha: .6),
+      );
+    }
+
+    final tip = within <= writing || row == rows - 1
+        ? script(row, (within / writing).clamp(0.0, 1.0).toDouble())
+        : Offset.lerp(script(row, 1), script(row + 1, 0),
+            Curves.easeInOut.transform((within - writing) / (1 - writing)))!;
+    canvas.save();
+    canvas.translate(tip.dx, tip.dy - 5 * (1 - quill));
+    final feather = Path()
+      ..moveTo(4, -7)
+      ..cubicTo(2, -18, 9, -29, 20, -35)
+      ..cubicTo(21, -23, 16, -12, 4, -7)
+      ..close();
+    final line = pen(1.1)..color = ink.withValues(alpha: quill);
+    canvas.drawPath(feather, fill(paper.withValues(alpha: quill)));
+    canvas.drawPath(feather, line);
+    canvas.drawPath(
+        Path()
+          ..moveTo(0, 0)
+          ..lineTo(4, -7)
+          ..quadraticBezierTo(8, -18, 15, -27),
+        line);
+    canvas.restore();
   }
 
   @override

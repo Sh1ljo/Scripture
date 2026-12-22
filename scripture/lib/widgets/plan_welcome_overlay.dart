@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../theme/app_theme.dart';
 
@@ -174,7 +173,8 @@ class _PlanWelcomeOverlayState extends State<PlanWelcomeOverlay>
                                     children: [
                                       Text(
                                         '1',
-                                        style: GoogleFonts.crimsonPro(
+                                        style: TextStyle(
+                                          fontFamily: AppTheme.serif,
                                           fontSize: 54,
                                           fontWeight: FontWeight.w600,
                                           height: 1.0,
@@ -184,7 +184,8 @@ class _PlanWelcomeOverlayState extends State<PlanWelcomeOverlay>
                                       const SizedBox(height: 6),
                                       Text(
                                         widget.hr ? 'DAN' : 'DAY',
-                                        style: GoogleFonts.inter(
+                                        style: TextStyle(
+                                          fontFamily: AppTheme.sans,
                                           fontSize: 9,
                                           fontWeight: FontWeight.w500,
                                           letterSpacing: 3.0,
@@ -208,7 +209,8 @@ class _PlanWelcomeOverlayState extends State<PlanWelcomeOverlay>
                               child: Text(
                                 widget.hr ? 'PLAN JE POČEO' : 'THE PLAN BEGINS',
                                 textAlign: TextAlign.center,
-                                style: GoogleFonts.inter(
+                                style: TextStyle(
+                                  fontFamily: AppTheme.sans,
                                   fontSize: 20,
                                   fontWeight: FontWeight.w300,
                                   letterSpacing: _tracking.value,
@@ -228,7 +230,8 @@ class _PlanWelcomeOverlayState extends State<PlanWelcomeOverlay>
                                   ? 'Jedan dan, svaki dan.'
                                   : 'One day at a time.',
                               textAlign: TextAlign.center,
-                              style: GoogleFonts.inter(
+                              style: TextStyle(
+                                fontFamily: AppTheme.sans,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w300,
                                 letterSpacing: 1.2,

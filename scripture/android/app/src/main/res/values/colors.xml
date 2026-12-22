@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Both same as AppColors.light.bg in lib/theme/app_theme.dart -->
-    <color name="ic_launcher_background">#FAF6EE</color>
-    <color name="launch_background">#FAF6EE</color>
+    <color name="ic_launcher_background">#F4EBDA</color>
+    <color name="launch_background">#F4EBDA</color>
 </resources>

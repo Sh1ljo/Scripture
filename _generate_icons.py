@@ -1,16 +1,16 @@
 """Generate the app icons and native splash images from the fingerprint logo,
 in the app's own colours (see lib/theme/app_theme.dart).
 
-- Android legacy mipmap-*/ic_launcher.png (paper square, ink lines, artwork fills ~88%)
+- Android legacy mipmap-*/ic_launcher.png (paper square, accent lines, artwork fills ~88%)
 - Android adaptive foreground + monochrome (transparent, artwork inside the
   66dp safe zone of the 108dp canvas); the background colour is
   ic_launcher_background in values/colors.xml
-- Android drawable-*/launch_image.png and drawable-night-*/launch_image.png (ink
-  lines by day, cream at night) for the native launch splash before Android 12
+- Android drawable-*/launch_image.png and drawable-night-*/launch_image.png (dark
+  accent by day, light accent at night) for the native launch splash before Android 12
 - Android drawable-*/launch_icon.png and drawable-night-*/launch_icon.png for the
   Android 12+ system splash, which needs a square canvas: it stretches anything
   else to a square and shows only the middle circle
-- iOS AppIcon.appiconset (paper, ink lines, artwork fills ~78%)
+- iOS AppIcon.appiconset (paper, accent lines, artwork fills ~78%)
 
 Run:  python _generate_icons.py
 """
@@ -25,9 +25,9 @@ SRC = f"{APP}/img/fingerprint_logo.png"
 RES = f"{APP}/android/app/src/main/res"
 IOS_ICONS = f"{APP}/ios/Runner/Assets.xcassets/AppIcon.appiconset"
 
-PAPER = (0xFA, 0xF6, 0xEE)  # AppColors.light.bg
-INK = (0x23, 0x1F, 0x1A)  # AppColors.light.ink
-CREAM = (0xEA, 0xE3, 0xD7)  # AppColors.dark.ink
+PAPER = (0xF4, 0xEB, 0xDA)  # AppColors.light.bg
+ACCENT = (0x8A, 0x3B, 0x2E)  # AppColors.light.accent
+NIGHT_ACCENT = (0xD0, 0x8A, 0x6E)  # AppColors.dark.accent
 
 # The print is drawn wider than the master, so it fills a square icon instead of
 # leaving empty sides. Keep in step with FingerprintLoader._widen.
@@ -70,17 +70,17 @@ def save(im, path):
 
 for d, scale in DENSITIES.items():
     size = round(48 * scale)
-    save(centered(Image.new("RGB", (size, size), PAPER), lines(round(0.88 * size), INK)),
+    save(centered(Image.new("RGB", (size, size), PAPER), lines(round(0.88 * size), ACCENT)),
          f"{RES}/mipmap-{d}/ic_launcher.png")
 
     size = round(108 * scale)
-    icon = centered(Image.new("RGBA", (size, size), INK + (0,)), lines(round(62 * scale), INK))
+    icon = centered(Image.new("RGBA", (size, size), ACCENT + (0,)), lines(round(62 * scale), ACCENT))
     for name in ("ic_launcher_foreground", "ic_launcher_monochrome"):
         save(icon, f"{RES}/mipmap-{d}/{name}.png")
 
     height = round(SPLASH_DP * scale)
     size = round(288 * scale)
-    for folder, color in (("drawable", INK), ("drawable-night", CREAM)):
+    for folder, color in (("drawable", ACCENT), ("drawable-night", NIGHT_ACCENT)):
         mark = lines(height, color)
         save(mark, f"{RES}/{folder}-{d}/launch_image.png")
         square = Image.new("RGBA", (size, size), color + (0,))
@@ -90,4 +90,4 @@ for d, scale in DENSITIES.items():
 for path in sorted(glob.glob(f"{IOS_ICONS}/*.png")):
     with Image.open(path) as old:
         size = old.width
-    save(centered(Image.new("RGB", (size, size), PAPER), lines(round(0.78 * size), INK)), path)
+    save(centered(Image.new("RGB", (size, size), PAPER), lines(round(0.78 * size), ACCENT)), path)

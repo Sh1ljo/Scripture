@@ -87,9 +87,9 @@ class _MainShellState extends State<MainShell>
           // Smaller than other labels: SPREMLJENO has to fit a fifth of the
           // screen.
           selectedLabelStyle: theme.textTheme.labelSmall?.copyWith(
-              fontSize: 10, letterSpacing: 0.5, color: context.colors.accent),
+              fontSize: 9.5, letterSpacing: 0.2, color: context.colors.accent),
           unselectedLabelStyle: theme.textTheme.labelSmall
-              ?.copyWith(fontSize: 10, letterSpacing: 0.5),
+              ?.copyWith(fontSize: 9.5, letterSpacing: 0.2),
           items: [
             BottomNavigationBarItem(
               icon: const Icon(Icons.auto_stories_outlined),

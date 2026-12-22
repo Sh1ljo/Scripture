@@ -144,7 +144,7 @@ class _FingerprintLoaderState extends State<FingerprintLoader>
             strokeWidth: _strokeWidth,
             progress: _draw.value,
             breath: Curves.easeInOut.transform(_breath.value),
-            color: colors.ink,
+            color: colors.accent,
             isDark: Theme.of(context).brightness == Brightness.dark,
           ),
         ),

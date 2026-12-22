@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// The semantic colours of the app, one set per theme. Read them with
 /// `context.colors.ink` etc. instead of hard-coding colours, so the whole
@@ -24,7 +23,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Slightly stronger outlines than [line] (decorative rules, borders).
   final Color outline;
 
-  /// The one accent: the heart, the active tab, progress and the short rules
+  /// The one accent: the fingerprint, the heart, the active tab, progress and the short rules
   /// beside a reference. Everything else stays [ink] or [muted].
   final Color accent;
 
@@ -42,16 +41,16 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.danger,
   });
 
-  /// Warm paper, dark brown-black ink.
+  /// Beige papyrus, dark brown-black ink.
   static const light = AppColors(
-    bg: Color(0xFFFAF6EE),
+    bg: Color(0xFFF4EBDA),
     ink: Color(0xFF231F1A),
-    muted: Color(0xFF6E665A),
-    line: Color(0xFFE6DECF),
-    surface: Color(0xFFF3EDE1),
-    outline: Color(0xFFCFC5B3),
+    muted: Color(0xFF665D50),
+    line: Color(0xFFDFD3BC),
+    surface: Color(0xFFECE1CC),
+    outline: Color(0xFFC8BA9F),
     accent: Color(0xFF8A3B2E),
-    danger: Color(0xFFC62828),
+    danger: Color(0xFFB3261E),
   );
 
   /// Night mode: warm charcoal, cream text.
@@ -110,6 +109,13 @@ extension AppColorsContext on BuildContext {
 }
 
 class AppTheme {
+  /// Scripture and titles. Both families are bundled (see pubspec.yaml), so they
+  /// work offline.
+  static const serif = 'CrimsonPro';
+
+  /// Buttons, labels and everything else.
+  static const sans = 'Inter';
+
   static ThemeData get lightTheme => _build(AppColors.light, Brightness.light);
   static ThemeData get darkTheme => _build(AppColors.dark, Brightness.dark);
 
@@ -138,55 +144,63 @@ class AppTheme {
 
     return ThemeData(
       brightness: brightness,
+      fontFamily: sans,
       scaffoldBackgroundColor: c.bg,
       primaryColor: c.ink,
       colorScheme: scheme,
       extensions: [c],
-      // Set text theme using Playfair Display for Scripture and Inter for UI
+      // Set text theme using Crimson Pro for Scripture and Inter for UI
       textTheme: TextTheme(
         // Large title for scripture
-        displayLarge: GoogleFonts.crimsonPro(
+        displayLarge: TextStyle(
+          fontFamily: serif,
           color: c.ink,
           fontSize: 48,
           fontWeight: FontWeight.bold,
           letterSpacing: -0.02,
         ),
         // Screen titles
-        headlineLarge: GoogleFonts.crimsonPro(
+        headlineLarge: TextStyle(
+          fontFamily: serif,
           color: c.ink,
           fontSize: 32,
           fontWeight: FontWeight.w600,
           letterSpacing: 0.15,
         ),
         // Secondary title
-        headlineMedium: GoogleFonts.crimsonPro(
+        headlineMedium: TextStyle(
+          fontFamily: serif,
           color: c.ink,
           fontSize: 28,
           fontWeight: FontWeight.w600,
         ),
         // Primary Scripture reading text
-        bodyLarge: GoogleFonts.crimsonPro(
+        bodyLarge: TextStyle(
+          fontFamily: serif,
           color: c.ink,
           fontSize: 22,
           height: 1.8,
           fontWeight: FontWeight.w400,
         ),
         // Label for UI buttons
-        labelLarge: GoogleFonts.inter(
+        labelLarge: TextStyle(
+          fontFamily: sans,
           color: c.ink,
           fontSize: 14,
           fontWeight: FontWeight.w500,
           letterSpacing: 0.1,
         ),
         // Metadata / Reference labels
-        labelMedium: GoogleFonts.inter(
+        labelMedium: TextStyle(
+          fontFamily: sans,
           color: c.muted,
           fontSize: 12,
           fontWeight: FontWeight.w500,
           letterSpacing: 0.2,
         ),
         // Small labels
-        labelSmall: GoogleFonts.inter(
+        labelSmall: TextStyle(
+          fontFamily: sans,
           color: c.muted,
           fontSize: 12,
           fontWeight: FontWeight.w500,

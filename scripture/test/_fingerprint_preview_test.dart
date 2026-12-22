@@ -14,9 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:scripture/theme/app_theme.dart';
 import 'package:scripture/widgets/fingerprint_loader.dart';
 
-// Plain themes with just the AppColors extension: the loader paints no
-// text, and AppTheme's GoogleFonts text theme would try to download fonts
-// over HTTP, which widget tests block.
+// Plain themes with just the AppColors extension: the loader paints no text.
 ThemeData _theme(bool dark) => ThemeData(
       brightness: dark ? Brightness.dark : Brightness.light,
       scaffoldBackgroundColor: dark ? AppColors.dark.bg : AppColors.light.bg,
