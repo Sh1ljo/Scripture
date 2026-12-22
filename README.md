@@ -16,7 +16,7 @@ every Android phone still in use.
 
 ## Build it yourself
 
-You need Flutter 3.47.5, Java 17 and the signing key (below).
+You need Flutter 3.27.1, Java 17 and the signing key (below).
 
 ```
 cd scripture
