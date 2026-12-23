@@ -51,10 +51,28 @@ jobs:
           fi
           mkdir -p ~/.android
           echo "$KEYSTORE" | base64 -d > ~/.android/debug.keystore
+          # Without this, Gradle looks in another folder on GitHub's machines and
+          # quietly signs with a new key, which phones refuse as an update.
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
 
       - name: Build the APK
         if: github.ref == 'refs/heads/main'
         run: dart run tool/build_apk.dart
+
+      - name: Check that the APK has the shared signing key
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -o pipefail
+          expected=$(keytool -exportcert -alias androiddebugkey -storepass android \
+            -keystore ~/.android/debug.keystore | sha256sum | cut -d' ' -f1)
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          actual=$("$apksigner" verify --print-certs ../dist/scripture.apk \
+            | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          echo "::notice::Signing key: expected $expected, APK has $actual"
+          if [ "$expected" != "$actual" ]; then
+            echo "::error::The APK is signed with the wrong key. Phones would refuse it."
+            exit 1
+          fi
 
       - name: Publish the release
         if: github.ref == 'refs/heads/main'
