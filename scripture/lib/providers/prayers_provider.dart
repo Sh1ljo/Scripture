@@ -25,6 +25,9 @@ class PrayersProvider extends ChangeNotifier {
   /// How many times this prayer has been prayed.
   int countFor(String id) => _counts[id] ?? 0;
 
+  /// How many prayers have been prayed in total.
+  int get totalPrayed => _counts.values.fold(0, (sum, count) => sum + count);
+
   /// True once the user has started this novena.
   bool isStarted(String id) => (_starts[id] ?? 0) > 0;
 

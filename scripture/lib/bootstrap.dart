@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'app.dart';
 import 'providers/favorites_provider.dart';
 import 'providers/journal_provider.dart';
+import 'providers/milestones_provider.dart';
 import 'providers/prayers_provider.dart';
 import 'providers/reading_plan_provider.dart';
 import 'providers/settings_provider.dart';
@@ -35,6 +36,12 @@ class _BootstrapState extends State<Bootstrap> {
   final _readingPlan = ReadingPlanProvider();
   final _prayers = PrayersProvider();
   final _journal = JournalProvider();
+  late final _milestones = MilestonesProvider(
+    prayers: _prayers,
+    favorites: _favorites,
+    plan: _readingPlan,
+    journal: _journal,
+  );
   bool _ready = false;
 
   @override
@@ -50,6 +57,7 @@ class _BootstrapState extends State<Bootstrap> {
       await _favorites.loadFavorites();
       await _readingPlan.init();
       await _prayers.load();
+      await _milestones.load();
       await Haptics.init(); // probe the vibrator once
       await NotificationService.init();
       // Re-arm the daily reminder (if on) with the current language.
@@ -86,6 +94,8 @@ class _BootstrapState extends State<Bootstrap> {
                     value: _readingPlan),
                 ChangeNotifierProvider<PrayersProvider>.value(value: _prayers),
                 ChangeNotifierProvider<JournalProvider>.value(value: _journal),
+                ChangeNotifierProvider<MilestonesProvider>.value(
+                    value: _milestones),
                 ChangeNotifierProvider<SettingsProvider>.value(
                     value: widget.settings),
               ],

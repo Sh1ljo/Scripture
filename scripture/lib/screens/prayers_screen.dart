@@ -5,7 +5,9 @@ import '../providers/verse_provider.dart';
 import '../services/haptics.dart';
 import '../services/prayers_data.dart';
 import '../theme/app_theme.dart';
+import '../widgets/fade_page_route.dart';
 import '../widgets/journal_button.dart';
+import 'milestones_screen.dart';
 import 'novena_detail_screen.dart';
 import 'prayer_detail_screen.dart';
 
@@ -112,6 +114,19 @@ class _PrayersScreenState extends State<PrayersScreen> {
                 fontWeight: FontWeight.w400,
               ),
             ),
+            actions: [
+              IconButton(
+                tooltip: hr ? 'Prekretnice' : 'Milestones',
+                icon: Icon(Icons.landscape_outlined, color: colors.muted),
+                onPressed: () {
+                  _searchFocusNode.unfocus();
+                  Navigator.of(context).push(FadePageRoute<void>(
+                    builder: (_) => const MilestonesScreen(),
+                  ));
+                },
+              ),
+              const SizedBox(width: 4),
+            ],
           ),
         ),
       ),
