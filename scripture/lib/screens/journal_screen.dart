@@ -222,10 +222,21 @@ class _JournalScreenState extends State<JournalScreen>
   }
 }
 
-class _EntryList extends StatelessWidget {
+class _EntryList extends StatefulWidget {
   final bool hr;
 
   const _EntryList({required this.hr});
+
+  @override
+  State<_EntryList> createState() => _EntryListState();
+}
+
+class _EntryListState extends State<_EntryList> {
+  bool get hr => widget.hr;
+
+  /// The desk is drawn once after each unlock; a later one (the first entry
+  /// written, or the last one deleted) appears finished.
+  bool _drawn = false;
 
   void _openEditor(BuildContext context, [JournalEntry? entry]) {
     Navigator.push(
@@ -307,6 +318,8 @@ class _EntryList extends StatelessWidget {
     final journal = context.watch<JournalProvider>();
     final entries = journal.entries;
     final unreadable = journal.unreadableEntries;
+    final drawn = _drawn;
+    _drawn = true;
 
     return Column(
       children: [
@@ -334,7 +347,7 @@ class _EntryList extends StatelessWidget {
                         Flexible(
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 326),
-                            child: const PenDrawing(journalDesk),
+                            child: PenDrawing(journalDesk, drawn: drawn),
                           ),
                         ),
                         const SizedBox(height: 28),
@@ -357,13 +370,13 @@ class _EntryList extends StatelessWidget {
               // and scrolls away with them.
               : CustomScrollView(
                   slivers: [
-                    const SliverToBoxAdapter(
+                    SliverToBoxAdapter(
                       child: Padding(
-                        padding: EdgeInsets.only(top: 16),
+                        padding: const EdgeInsets.only(top: 16),
                         child: Center(
                           child: SizedBox(
                             width: 260,
-                            child: PenDrawing(journalDesk, drawn: true),
+                            child: PenDrawing(journalDesk, drawn: drawn),
                           ),
                         ),
                       ),
