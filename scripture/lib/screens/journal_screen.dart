@@ -236,6 +236,70 @@ class _EntryList extends StatelessWidget {
     );
   }
 
+  /// One entry, under its date if it is the first of that day.
+  Widget _buildEntry(
+      BuildContext context, List<JournalEntry> entries, int i) {
+    final theme = Theme.of(context);
+    final colors = context.colors;
+    final entry = entries[i];
+    final ref = entry.ref;
+    final newDay = i == 0 ||
+        !DateUtils.isSameDay(entry.createdAt, entries[i - 1].createdAt);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (newDay)
+          Padding(
+            padding: const EdgeInsets.only(top: 24, bottom: 4),
+            child: Text(
+              journalDate(entry.createdAt, hr),
+              style:
+                  theme.textTheme.labelMedium?.copyWith(color: colors.accent),
+            ),
+          ),
+        InkWell(
+          onTap: () => _openEditor(context, entry),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: colors.line, width: 0.5),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (ref != null) ...[
+                  Text(
+                    ref.label(hr),
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      fontStyle: FontStyle.italic,
+                      color: colors.accent,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                ],
+                if (entry.text.isNotEmpty)
+                  Text(
+                    entry.text,
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyLarge
+                        ?.copyWith(fontSize: 18, height: 1.5),
+                  ),
+                const SizedBox(height: 6),
+                Text(
+                  journalTime(entry.createdAt),
+                  style: theme.textTheme.labelSmall,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -289,58 +353,30 @@ class _EntryList extends StatelessWidget {
                     ),
                   ),
                 )
-              : ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                  itemCount: entries.length,
-                  itemBuilder: (context, i) {
-                    final entry = entries[i];
-                    final newDay = i == 0 ||
-                        !DateUtils.isSameDay(
-                            entry.createdAt, entries[i - 1].createdAt);
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (newDay)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 24, bottom: 4),
-                            child: Text(
-                              journalDate(entry.createdAt, hr),
-                              style: theme.textTheme.labelMedium
-                                  ?.copyWith(color: colors.accent),
-                            ),
-                          ),
-                        InkWell(
-                          onTap: () => _openEditor(context, entry),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            decoration: BoxDecoration(
-                              border: Border(
-                                bottom:
-                                    BorderSide(color: colors.line, width: 0.5),
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  entry.text,
-                                  maxLines: 4,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.bodyLarge
-                                      ?.copyWith(fontSize: 18, height: 1.5),
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  journalTime(entry.createdAt),
-                                  style: theme.textTheme.labelSmall,
-                                ),
-                              ],
-                            ),
+              // The drawing stays on top of the page once there are entries,
+              // and scrolls away with them.
+              : CustomScrollView(
+                  slivers: [
+                    const SliverToBoxAdapter(
+                      child: Padding(
+                        padding: EdgeInsets.only(top: 16),
+                        child: Center(
+                          child: SizedBox(
+                            width: 260,
+                            child: PenDrawing(journalDesk),
                           ),
                         ),
-                      ],
-                    );
-                  },
+                      ),
+                    ),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                      sliver: SliverList.builder(
+                        itemCount: entries.length,
+                        itemBuilder: (context, i) =>
+                            _buildEntry(context, entries, i),
+                      ),
+                    ),
+                  ],
                 ),
         ),
         Container(

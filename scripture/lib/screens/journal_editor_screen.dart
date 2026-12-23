@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 import '../providers/journal_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/confirm_dialog.dart';
+import '../widgets/fade_page_route.dart';
 import '../widgets/privacy_cover.dart';
+import 'verse_ref_picker_screen.dart';
 
 const _monthsHr = [
   'siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', //
@@ -21,7 +23,7 @@ String journalDate(DateTime date, bool hr) => hr
 String journalTime(DateTime date) =>
     '${date.hour}:${date.minute.toString().padLeft(2, '0')}';
 
-/// Writes a new entry or edits [entry]. There is no save button: the text is
+/// Writes a new entry or edits [entry]. There is no save button: the entry is
 /// saved when the page is left and when the journal locks.
 class JournalEditorScreen extends StatefulWidget {
   final bool hr;
@@ -38,6 +40,7 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
   late final _controller = TextEditingController(text: widget.entry?.text);
   late final DateTime _date = widget.entry?.createdAt ?? DateTime.now();
   late JournalEntry? _entry = widget.entry;
+  late VerseRef? _ref = widget.entry?.ref;
   Future<void>? _saving;
   bool _leaving = false;
 
@@ -62,15 +65,28 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
   Future<void> _write() async {
     final text = _controller.text.trim();
     // An existing entry is never emptied silently; _leave asks about that.
-    if (text.isEmpty || text == _entry?.text) return;
-    _entry = await _journal.saveEntry(text, existing: _entry);
+    // Locking never drops its text either, even if a verse would remain.
+    final dropsText = text.isEmpty && (_entry?.text.isNotEmpty ?? false);
+    if (text.isEmpty && (_ref == null || (dropsText && !_leaving))) return;
+    if (text == _entry?.text && _ref == _entry?.ref) return;
+    _entry = await _journal.saveEntry(text, ref: _ref, existing: _entry);
+  }
+
+  Future<void> _pickRef() async {
+    final ref = await Navigator.push(
+      context,
+      FadePageRoute<VerseRef>(
+        builder: (_) => VerseRefPickerScreen(hr: widget.hr),
+      ),
+    );
+    if (ref != null && mounted) setState(() => _ref = ref);
   }
 
   Future<void> _leave() async {
     if (_leaving) return;
     _leaving = true;
     try {
-      if (_controller.text.trim().isEmpty && _entry != null) {
+      if (_controller.text.trim().isEmpty && _ref == null && _entry != null) {
         await _delete();
         return;
       }
@@ -127,6 +143,43 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
     );
   }
 
+  /// The optional Bible passage, kept above the keyboard.
+  Widget _buildRefBar(ThemeData theme, AppColors colors, bool hr) {
+    final ref = _ref;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 4, 8, 4),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: colors.line, width: 0.5)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: _pickRef,
+                icon: Icon(Icons.menu_book_outlined, color: colors.accent),
+                label: Text(
+                  ref?.label(hr) ??
+                      (hr ? 'Dodaj redak iz Biblije' : 'Add a Bible verse'),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: ref == null ? colors.muted : colors.ink,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (ref != null)
+            IconButton(
+              tooltip: hr ? 'Ukloni redak' : 'Remove verse',
+              icon: Icon(Icons.close, color: colors.muted, size: 18),
+              onPressed: () => setState(() => _ref = null),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final hr = widget.hr;
@@ -162,29 +215,38 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
             ],
           ),
           body: SafeArea(
-            child: TextField(
-              controller: _controller,
-              autofocus: widget.entry == null,
-              expands: true,
-              maxLines: null,
-              textAlignVertical: TextAlignVertical.top,
-              textCapitalization: TextCapitalization.sentences,
-              // Keep private words out of the keyboard's learned suggestions.
-              enableIMEPersonalizedLearning: false,
-              cursorColor: colors.accent,
-              style: theme.textTheme.bodyLarge
-                  ?.copyWith(fontSize: 20, height: 1.6),
-              decoration: InputDecoration(
-                hintText: hr ? 'Gospodine…' : 'Lord…',
-                hintStyle: theme.textTheme.bodyLarge?.copyWith(
-                  fontSize: 20,
-                  height: 1.6,
-                  fontStyle: FontStyle.italic,
-                  color: colors.muted,
+            child: Column(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _controller,
+                    autofocus: widget.entry == null,
+                    expands: true,
+                    maxLines: null,
+                    textAlignVertical: TextAlignVertical.top,
+                    textCapitalization: TextCapitalization.sentences,
+                    // Keep private words out of the keyboard's learned
+                    // suggestions.
+                    enableIMEPersonalizedLearning: false,
+                    cursorColor: colors.accent,
+                    style: theme.textTheme.bodyLarge
+                        ?.copyWith(fontSize: 20, height: 1.6),
+                    decoration: InputDecoration(
+                      hintText: hr ? 'Gospodine…' : 'Lord…',
+                      hintStyle: theme.textTheme.bodyLarge?.copyWith(
+                        fontSize: 20,
+                        height: 1.6,
+                        fontStyle: FontStyle.italic,
+                        color: colors.muted,
+                      ),
+                      border: InputBorder.none,
+                      contentPadding:
+                          const EdgeInsets.fromLTRB(28, 12, 28, 28),
+                    ),
+                  ),
                 ),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.fromLTRB(28, 12, 28, 28),
-              ),
+                _buildRefBar(theme, colors, hr),
+              ],
             ),
           ),
         ),

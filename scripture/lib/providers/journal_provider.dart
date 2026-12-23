@@ -27,15 +27,57 @@ enum PinResult {
   deviceSecretMissing,
 }
 
+/// The Bible passage noted with an entry: a verse, or a whole chapter when
+/// [verse] is null.
+class VerseRef {
+  final String bookEn;
+  final String bookHr;
+  final int chapter;
+  final int? verse;
+
+  const VerseRef({
+    required this.bookEn,
+    required this.bookHr,
+    required this.chapter,
+    this.verse,
+  });
+
+  factory VerseRef.fromJson(Map<String, dynamic> json) => VerseRef(
+        bookEn: json['en'] as String,
+        bookHr: json['hr'] as String,
+        chapter: json['ch'] as int,
+        verse: json['v'] as int?,
+      );
+
+  Map<String, dynamic> toJson() =>
+      {'en': bookEn, 'hr': bookHr, 'ch': chapter, 'v': verse};
+
+  /// "Matthew 4:13" or "Psalms 23".
+  String label(bool hr) =>
+      '${hr ? bookHr : bookEn} $chapter${verse == null ? '' : ':$verse'}';
+
+  @override
+  bool operator ==(Object other) =>
+      other is VerseRef &&
+      other.bookEn == bookEn &&
+      other.chapter == chapter &&
+      other.verse == verse;
+
+  @override
+  int get hashCode => Object.hash(bookEn, chapter, verse);
+}
+
 class JournalEntry {
   final int id;
   final DateTime createdAt;
   final String text;
+  final VerseRef? ref;
 
   const JournalEntry({
     required this.id,
     required this.createdAt,
     required this.text,
+    this.ref,
   });
 }
 
@@ -189,14 +231,16 @@ class JournalProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  /// Adds an entry, or replaces the text of [existing].
-  Future<JournalEntry> saveEntry(String text, {JournalEntry? existing}) async {
+  /// Adds an entry, or replaces the text and passage of [existing].
+  Future<JournalEntry> saveEntry(String text,
+      {VerseRef? ref, JournalEntry? existing}) async {
     final key = _requireKey();
     final createdAt = existing?.createdAt ?? DateTime.now();
     final data = await JournalCrypto.encrypt(
       utf8.encode(jsonEncode({
         'at': createdAt.millisecondsSinceEpoch,
         'text': text,
+        if (ref != null) 'ref': ref.toJson(),
       })),
       key,
     );
@@ -207,7 +251,8 @@ class JournalProvider with ChangeNotifier {
       id = existing.id;
       await _store.updateEntry(id, data);
     }
-    final entry = JournalEntry(id: id, createdAt: createdAt, text: text);
+    final entry =
+        JournalEntry(id: id, createdAt: createdAt, text: text, ref: ref);
     if (isUnlocked) {
       _entries = _sorted([..._entries.where((e) => e.id != id), entry]);
       notifyListeners();
@@ -301,6 +346,9 @@ class JournalProvider with ChangeNotifier {
         id: id,
         createdAt: DateTime.fromMillisecondsSinceEpoch(json['at'] as int),
         text: json['text'] as String,
+        ref: json['ref'] == null
+            ? null
+            : VerseRef.fromJson(json['ref'] as Map<String, dynamic>),
       ));
     }
     if (request != _lockRequests) {

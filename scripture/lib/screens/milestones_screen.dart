@@ -7,23 +7,10 @@ import '../theme/app_theme.dart';
 import '../widgets/hill_prayer_art.dart';
 import 'journal_editor_screen.dart' show journalDate;
 
-/// The quiet landmarks of a life of prayer, listed over a drawing of Jesus
+/// The quiet landmarks of a life of prayer, listed under a drawing of Jesus
 /// praying on a hill.
-class MilestonesScreen extends StatefulWidget {
+class MilestonesScreen extends StatelessWidget {
   const MilestonesScreen({super.key});
-
-  @override
-  State<MilestonesScreen> createState() => _MilestonesScreenState();
-}
-
-class _MilestonesScreenState extends State<MilestonesScreen> {
-  final _scroll = ScrollController();
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,12 +22,17 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
         'hr';
     final milestones = context.watch<MilestonesProvider>();
     final artWidth = math.min(MediaQuery.sizeOf(context).width, 520.0);
-    final artHeight = HillPrayerArt.heightFor(artWidth);
 
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        // The moonlight reaches up behind the title.
-        backgroundColor: Colors.transparent,
+        // Clear at the top, so the moonlight reaches up behind the title, and
+        // solid once the page scrolls under it.
+        backgroundColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.scrolledUnder)
+              ? colors.bg
+              : Colors.transparent,
+        ),
         toolbarHeight: 64,
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
@@ -57,39 +49,30 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
           ),
         ),
       ),
-      body: SafeArea(
-        child: Stack(
-          children: [
-            // The drawing stays in place and steps back as the list comes over
-            // it, so the text is always easy to read.
-            Align(
-              alignment: Alignment.topCenter,
-              child: AnimatedBuilder(
-                animation: _scroll,
-                child: HillPrayerArt(width: artWidth),
-                builder: (context, child) {
-                  final offset = _scroll.hasClients ? _scroll.offset : 0.0;
-                  return Opacity(
-                    opacity: 1 - .85 * (offset / (artHeight * .6)).clamp(0, 1),
-                    child: child,
-                  );
-                },
+      // The drawing scrolls away with the list, so the two never overlap.
+      body: Builder(
+        builder: (context) => SingleChildScrollView(
+          // Room for the app bar and the system bars.
+          padding: MediaQuery.paddingOf(context),
+          child: Column(
+            children: [
+              HillPrayerArt(width: artWidth),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(32, 8, 32, 32),
+                child: Column(
+                  children: [
+                    for (final milestone in Milestone.values)
+                      _MilestoneRow(
+                        title: milestone.title.by(hr),
+                        reached: milestones.isReached(milestone),
+                        date: milestones.dateOf(milestone),
+                        hr: hr,
+                      ),
+                  ],
+                ),
               ),
-            ),
-            ListView(
-              controller: _scroll,
-              padding: EdgeInsets.fromLTRB(32, artHeight + 8, 32, 32),
-              children: [
-                for (final milestone in Milestone.values)
-                  _MilestoneRow(
-                    title: milestone.title.by(hr),
-                    reached: milestones.isReached(milestone),
-                    date: milestones.dateOf(milestone),
-                    hr: hr,
-                  ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

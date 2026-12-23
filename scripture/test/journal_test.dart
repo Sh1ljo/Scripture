@@ -88,6 +88,22 @@ void main() {
     expect(reopened.entries.single.text, 'Hvala na današnjem danu.');
   });
 
+  test('the noted Bible verse is saved, encrypted, with its entry', () async {
+    final journal = await restart();
+    await journal.create(_pin, _code);
+    const ref = VerseRef(
+        bookEn: 'Matthew', bookHr: 'Matej', chapter: 4, verse: 13);
+    await journal.saveEntry('Thought', ref: ref);
+
+    final stored = utf8.decode(store.rows.values.single, allowMalformed: true);
+    expect(stored, isNot(contains('Matthew')));
+
+    final reopened = await restart();
+    expect(await reopened.unlock(_pin), PinResult.correct);
+    expect(reopened.entries.single.ref, ref);
+    expect(reopened.entries.single.ref!.label(true), 'Matej 4:13');
+  });
+
   test('changing the password keeps the entries', () async {
     final journal = await restart();
     await journal.create(_pin, _code);
