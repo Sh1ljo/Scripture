@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'ambience.dart';
 import 'completion_art.dart';
 
 /// Every "moment" in the app (a prayer finished, a day read, focus mode, the
@@ -25,7 +26,13 @@ Future<void> showCompletionOverlay(
       title: novenaTitle ?? 'Amen.',
       subtitle: subtitle,
       draw: Duration(milliseconds: finale ? 1800 : 1500),
-      hold: Duration(milliseconds: finale ? 900 : 700),
+      // The light needs a moment to travel through the page.
+      hold: Duration(milliseconds: finale ? 1500 : 1300),
+      ambience: finale
+          // The cross fills with ink.
+          ? const Ambience(origin: Offset.zero, start: 1.2)
+          // The wick catches fire.
+          : const Ambience(origin: Offset(0, -39), start: .65, rising: true),
       dayCount: dayCount,
       freshDay: freshDay,
       // "Amen." is one word, so it can be large.
@@ -91,7 +98,9 @@ Future<void> showJournalOpenOverlay(
       title: hr ? 'Tvoj dnevnik' : 'Your journal',
       // Seen on every visit, so it is short.
       draw: const Duration(milliseconds: 1500),
-      hold: const Duration(milliseconds: 100),
+      hold: const Duration(milliseconds: 500),
+      // The cover begins to lift.
+      ambience: const Ambience(origin: Offset.zero, start: .5),
       onCovered: onCovered,
     ),
   );
@@ -168,6 +177,7 @@ class _Moment extends StatefulWidget {
   final Set<int> completed;
   final int? freshDay;
   final double titleSize;
+  final Ambience? ambience;
   final VoidCallback? onCovered;
 
   const _Moment({
@@ -180,6 +190,7 @@ class _Moment extends StatefulWidget {
     this.completed = const {},
     this.freshDay,
     this.titleSize = 32,
+    this.ambience,
     this.onCovered,
   });
 
@@ -187,7 +198,7 @@ class _Moment extends StatefulWidget {
   State<_Moment> createState() => _MomentState();
 }
 
-class _MomentState extends State<_Moment> with SingleTickerProviderStateMixin {
+class _MomentState extends State<_Moment> with TickerProviderStateMixin {
   /// Runs for the drawing and the rest after it; finishing closes the moment.
   /// It keeps its length with motion off, when the page is simply still.
   late final AnimationController _clock = AnimationController(
@@ -196,16 +207,26 @@ class _MomentState extends State<_Moment> with SingleTickerProviderStateMixin {
     animationBehavior: AnimationBehavior.preserve,
   );
 
+  /// Seconds since the start, for the ambience. It outlasts [_clock], so the
+  /// page keeps moving while it fades away.
+  late final AnimationController _seconds;
+
   Animation<double>? _entrance;
   bool _covered = false, _closing = false;
 
   @override
   void initState() {
     super.initState();
+    _seconds = AnimationController(
+      vsync: this,
+      upperBound: 10,
+      duration: const Duration(seconds: 10),
+    );
     _clock.addStatusListener((status) {
       if (status == AnimationStatus.completed) _dismiss();
     });
     _clock.forward();
+    if (widget.ambience != null) _seconds.forward();
   }
 
   @override
@@ -237,6 +258,7 @@ class _MomentState extends State<_Moment> with SingleTickerProviderStateMixin {
   void dispose() {
     _entrance?.removeStatusListener(_onEntrance);
     _clock.dispose();
+    _seconds.dispose();
     super.dispose();
   }
 
@@ -266,6 +288,7 @@ class _MomentState extends State<_Moment> with SingleTickerProviderStateMixin {
     final colors = context.colors;
     final still = MediaQuery.disableAnimationsOf(context);
     final rule = _part(.45, .85);
+    final ambience = widget.ambience;
 
     return Material(
       type: MaterialType.transparency,
@@ -284,21 +307,31 @@ class _MomentState extends State<_Moment> with SingleTickerProviderStateMixin {
                       Tween(begin: .96, end: 1.0)
                           .chain(CurveTween(curve: Curves.easeOutCubic))),
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    DecoratedBox(
-                      // The same soft light the fingerprint has on start-up.
-                      decoration: BoxDecoration(
-                        gradient: RadialGradient(colors: [
-                          colors.ink.withValues(alpha: .07),
-                          colors.ink.withValues(alpha: 0),
-                        ]),
+                    CustomPaint(
+                      painter: ambience == null || still
+                          ? null
+                          : AmbiencePainter(
+                              ambience: ambience,
+                              time: _seconds,
+                              color: colors.accent,
+                              extent: MediaQuery.sizeOf(context).longestSide,
+                            ),
+                      child: DecoratedBox(
+                        // The same soft light the fingerprint has on start-up.
+                        decoration: BoxDecoration(
+                          gradient: RadialGradient(colors: [
+                            colors.ink.withValues(alpha: .07),
+                            colors.ink.withValues(alpha: 0),
+                          ]),
+                        ),
+                        child: CompletionArt(
+                            motif: widget.motif,
+                            duration: widget.draw,
+                            dayCount: widget.dayCount,
+                            freshDay: widget.freshDay,
+                            completed: widget.completed,
+                            width: 244),
                       ),
-                      child: CompletionArt(
-                          motif: widget.motif,
-                          duration: widget.draw,
-                          dayCount: widget.dayCount,
-                          freshDay: widget.freshDay,
-                          completed: widget.completed,
-                          width: 244),
                     ),
                     const SizedBox(height: 24),
                     _rise(
