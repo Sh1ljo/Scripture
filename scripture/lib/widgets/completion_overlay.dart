@@ -32,7 +32,7 @@ Future<void> showCompletionOverlay(
           // The cross fills with ink.
           ? const Ambience(origin: Offset.zero, start: 1.2)
           // The wick catches fire.
-          : const Ambience(origin: Offset(0, -39), start: .65, rising: true),
+          : const Ambience(origin: Offset(0, -39), start: .65),
       dayCount: dayCount,
       freshDay: freshDay,
       // "Amen." is one word, so it can be large.
