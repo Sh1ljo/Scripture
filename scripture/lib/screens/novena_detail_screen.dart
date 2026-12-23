@@ -6,6 +6,8 @@ import '../services/haptics.dart';
 import '../services/prayers_data.dart';
 import '../theme/app_theme.dart';
 import '../widgets/completion_overlay.dart';
+import '../widgets/pen_drawing.dart';
+import '../widgets/pen_drawings.dart';
 import '../widgets/completion_art.dart';
 
 /// One novena, day by day. A day unlocks on each calendar day of prayer;
@@ -139,6 +141,11 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
         child: Column(
           children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 290),
+              child: const PenDrawing(novenaDove),
+            ),
+            const SizedBox(height: 22),
             Text(
               novena.title.by(hr),
               textAlign: TextAlign.center,

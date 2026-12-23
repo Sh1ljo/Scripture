@@ -8,6 +8,8 @@ import '../theme/app_theme.dart';
 import '../widgets/completion_overlay.dart';
 import '../widgets/current_pin_entry.dart';
 import '../widgets/fade_page_route.dart';
+import '../widgets/pen_drawing.dart';
+import '../widgets/pen_drawings.dart';
 import '../widgets/pin_entry.dart';
 import '../widgets/privacy_cover.dart';
 import 'journal_editor_screen.dart';
@@ -278,17 +280,31 @@ class _EntryList extends StatelessWidget {
           child: entries.isEmpty
               ? Center(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 40),
-                    child: Text(
-                      hr
-                          ? 'Zapiši današnju molitvu ili misao.'
-                          : "Write down today's prayer or a thought.",
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontStyle: FontStyle.italic,
-                        color: colors.muted,
-                        fontSize: 18,
-                      ),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 32, vertical: 16),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Gives way to the text on a short screen.
+                        Flexible(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 326),
+                            child: const PenDrawing(journalDesk),
+                          ),
+                        ),
+                        const SizedBox(height: 28),
+                        Text(
+                          hr
+                              ? 'Zapiši današnju molitvu ili misao.'
+                              : "Write down today's prayer or a thought.",
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontStyle: FontStyle.italic,
+                            color: colors.muted,
+                            fontSize: 18,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 )
