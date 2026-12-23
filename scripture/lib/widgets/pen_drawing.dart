@@ -198,6 +198,175 @@ class _PenPainter extends CustomPainter {
       old.sketch != sketch || old.colors != colors;
 }
 
+/// The same pen for pictures that move: whoever holds it works out the shapes
+/// for each frame. Lengths are multiplied by [scale], but the pen gets only a
+/// little thinner in a small picture. The same seed gives the same unevenness,
+/// so a moving line stays calm.
+class HandPen {
+  final Canvas canvas;
+  final AppColors colors;
+  final double scale;
+
+  const HandPen(this.canvas, this.colors, {this.scale = 1});
+
+  double get _thickness => math.min(1.0, .5 + scale * .5);
+
+  /// Draws [points] as far as [amount]. A [single] line has no second, lighter
+  /// one beside it. Without [corners] the pen never lifts, for lines whose
+  /// corners come and go.
+  void line(
+    List<Offset> points, {
+    double width = 1.25,
+    double alpha = .95,
+    double amount = 1,
+    bool accent = false,
+    bool single = false,
+    bool corners = true,
+    int seed = 1,
+  }) {
+    if (amount <= 0 || alpha <= 0) return;
+    final scaled = [for (final point in points) point * scale];
+    final dice = _seeded(seed);
+    final firm = _Marks(), faint = _Marks();
+    for (final piece in corners ? _splitAtCorners(scaled) : [scaled]) {
+      firm.add(piece, width * _thickness, 1, dice);
+      if (!single) faint.add(piece, width * _thickness * .62, 2.1, dice);
+    }
+    final color = accent ? colors.accent : colors.ink;
+    canvas.drawPath(
+        firm.upTo(amount), Paint()..color = color.withValues(alpha: alpha));
+    if (!single) {
+      canvas.drawPath(faint.upTo(amount),
+          Paint()..color = color.withValues(alpha: alpha * .4));
+    }
+  }
+
+  /// Shades [area] with short parallel strokes, [gap] apart.
+  void hatch(
+    List<Offset> area,
+    double degrees,
+    double gap, {
+    double width = .8,
+    double alpha = .5,
+    double amount = 1,
+    bool accent = false,
+    int seed = 1,
+  }) {
+    if (amount <= 0 || alpha <= 0) return;
+    final along = Offset.fromDirection(degrees * math.pi / 180);
+    final across = Offset(-along.dy, along.dx);
+    double dot(Offset a, Offset b) => a.dx * b.dx + a.dy * b.dy;
+
+    final depths = [for (final point in area) dot(point, across)];
+    final end = depths.reduce(math.max);
+    final dice = _seeded(seed);
+    final marks = _Marks();
+    for (var depth = depths.reduce(math.min) + gap * .6;
+        depth < end;
+        depth += gap) {
+      final crossings = <double>[];
+      for (var i = 0; i < area.length; i++) {
+        final j = (i + 1) % area.length;
+        final a = depths[i] - depth, b = depths[j] - depth;
+        if ((a < 0) != (b < 0)) {
+          crossings.add(
+              dot(Offset.lerp(area[i], area[j], a / (a - b))!, along));
+        }
+      }
+      crossings.sort();
+      for (var i = 0; i + 1 < crossings.length; i += 2) {
+        final from = crossings[i] + dice.roll() * 1.2;
+        final to = crossings[i + 1] - dice.roll() * 2.4;
+        final slant = (dice.roll() - .5) * gap * .45;
+        if (to - from <= 1) continue;
+        marks.add([
+          (along * from + across * depth) * scale,
+          (along * to + across * (depth + slant)) * scale,
+        ], width * _thickness, 1, dice);
+      }
+    }
+    canvas.drawPath(
+        marks.upTo(amount),
+        Paint()
+          ..color =
+              (accent ? colors.accent : colors.ink).withValues(alpha: alpha));
+  }
+
+  void fill(List<Offset> area, Color color) => canvas.drawPath(
+      Path()..addPolygon([for (final point in area) point * scale], true),
+      Paint()..color = color);
+
+  /// Warm light around [center].
+  void glow(Offset center, double radius, double alpha) {
+    if (radius <= 0 || alpha <= 0) return;
+    final area =
+        Rect.fromCircle(center: center * scale, radius: radius * scale);
+    canvas.drawCircle(
+      area.center,
+      area.width / 2,
+      Paint()
+        ..shader = RadialGradient(colors: [
+          colors.accent.withValues(alpha: alpha),
+          colors.accent.withValues(alpha: 0),
+        ]).createShader(area),
+    );
+  }
+
+  /// Short strokes of light around [center]; [ray] gives the angle in degrees,
+  /// both ends, and how far it is drawn.
+  void rays(
+    Offset center,
+    int count,
+    (double, double, double, double) Function(int i) ray, {
+    int seed = 1,
+  }) {
+    for (var i = 0; i < count; i++) {
+      final (degrees, from, to, amount) = ray(i);
+      final direction = Offset.fromDirection(degrees * math.pi / 180);
+      line([center + direction * from, center + direction * to],
+          width: 1,
+          alpha: .65,
+          amount: amount,
+          accent: true,
+          single: true,
+          seed: seed + i);
+    }
+  }
+
+  /// A circle from the top, slightly uneven, with its ends overlapping.
+  static List<Offset> circle(Offset center, double radius, int seed) {
+    final dice = _seeded(seed);
+    final start = -math.pi / 2 + (dice.roll() - .5) * 1.2;
+    final uneven = .05 * dice.roll(), turn = dice.roll() * 6;
+    return [
+      for (var i = 0; i <= 30; i++)
+        center +
+            Offset.fromDirection(
+                start + i / 30 * 6.7,
+                radius *
+                    (1 +
+                        uneven * math.sin(2 * (start + i / 30 * 6.7) + turn) +
+                        .015 * i / 30)),
+    ];
+  }
+
+  /// The lines of a path written as in [PenStroke.path].
+  static List<List<Offset>> path(String path) =>
+      [for (final contour in _flatten(path, _Dice(1))) contour.points];
+
+  static List<Offset> curve(Offset a, Offset b, Offset c, Offset d) =>
+      [a, ..._curve(a, b, c, d)];
+
+  static _Dice _seeded(int seed) {
+    final dice = _Dice(seed * 7919 + 5);
+    // Neighbouring seeds start out alike.
+    for (var i = 0; i < 3; i++) {
+      dice.roll();
+    }
+    return dice;
+  }
+}
+
 /// [data] turned into uneven pen marks. A drawing always comes out the same.
 class _Sketch {
   final PenDrawingData data;
@@ -360,17 +529,8 @@ List<_Contour> _flatten(String path, _Dice dice) {
         contours.last.points.add(contours.last.points.first);
       case 'C':
         final points = contours.last.points;
-        final a = points.last;
-        final b = Offset(n[0], n[1]);
-        final c = Offset(n[2], n[3]);
-        final d = Offset(n[4], n[5]);
-        for (var i = 1; i <= 14; i++) {
-          final t = i / 14, u = 1 - t;
-          points.add(a * (u * u * u) +
-              b * (3 * u * u * t) +
-              c * (3 * u * t * t) +
-              d * (t * t * t));
-        }
+        points.addAll(_curve(points.last, Offset(n[0], n[1]),
+            Offset(n[2], n[3]), Offset(n[4], n[5])));
       case 'O':
         final start = dice.roll() * 2 * math.pi;
         final uneven = .12 * dice.roll(), turn = dice.roll() * 6;
@@ -392,6 +552,15 @@ List<_Contour> _flatten(String path, _Dice dice) {
   }
   return contours;
 }
+
+/// The Bézier curve from [a] to [d], without [a] itself.
+List<Offset> _curve(Offset a, Offset b, Offset c, Offset d) => [
+      for (var i = 1; i <= 14; i++)
+        a * math.pow(1 - i / 14, 3).toDouble() +
+            b * (3 * (1 - i / 14) * (1 - i / 14) * i / 14) +
+            c * (3 * (1 - i / 14) * i / 14 * i / 14) +
+            d * math.pow(i / 14, 3).toDouble(),
+    ];
 
 Path _polygons(List<_Contour> contours) {
   final path = Path();

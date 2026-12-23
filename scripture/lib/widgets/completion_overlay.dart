@@ -316,22 +316,13 @@ class _MomentState extends State<_Moment> with TickerProviderStateMixin {
                               color: colors.accent,
                               extent: MediaQuery.sizeOf(context).longestSide,
                             ),
-                      child: DecoratedBox(
-                        // The same soft light the fingerprint has on start-up.
-                        decoration: BoxDecoration(
-                          gradient: RadialGradient(colors: [
-                            colors.ink.withValues(alpha: .07),
-                            colors.ink.withValues(alpha: 0),
-                          ]),
-                        ),
-                        child: CompletionArt(
-                            motif: widget.motif,
-                            duration: widget.draw,
-                            dayCount: widget.dayCount,
-                            freshDay: widget.freshDay,
-                            completed: widget.completed,
-                            width: 244),
-                      ),
+                      child: CompletionArt(
+                          motif: widget.motif,
+                          duration: widget.draw,
+                          dayCount: widget.dayCount,
+                          freshDay: widget.freshDay,
+                          completed: widget.completed,
+                          width: 244),
                     ),
                     const SizedBox(height: 24),
                     _rise(
