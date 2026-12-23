@@ -213,58 +213,44 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  for (final goBack in [false, true]) {
-    testWidgets(
-        'the right password leads to the entries'
-        '${goBack ? ', even when going back mid-animation' : ''}',
-        (tester) async {
-      tester.view.physicalSize = const Size(390, 844);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          const MethodChannel('scripture/secure_screen'), (_) async => null);
-      final journal = (await tester.runAsync(() async {
-        final journal = await restart();
-        await journal.create(_pin, _code);
-        await journal.saveEntry('Hvala.');
-        await journal.lock();
-        return journal;
-      }))!;
-      await tester.pumpWidget(MultiProvider(
-        providers: [
-          ChangeNotifierProvider<JournalProvider>.value(value: journal),
-          ChangeNotifierProvider(create: (_) => VerseProvider(language: 'en')),
-        ],
-        child: MaterialApp(
-          theme: ThemeData(extensions: const [AppColors.light]),
-          home: const JournalScreen(),
-        ),
-      ));
-      for (final digit in _pin.split('')) {
-        await tester.tap(find.text(digit));
-        await tester.pump();
-      }
-      await tester.pump(const Duration(milliseconds: 250));
-      // The password is checked in a real isolate.
-      for (var i = 0; i < 200 && !journal.isUnlocked; i++) {
-        await tester.runAsync(
-            () => Future<void>.delayed(const Duration(milliseconds: 50)));
-        await tester.pump();
-      }
-      expect(journal.isUnlocked, isTrue);
+  testWidgets('the right password leads to the entries', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        const MethodChannel('scripture/secure_screen'), (_) async => null);
+    final journal = (await tester.runAsync(() async {
+      final journal = await restart();
+      await journal.create(_pin, _code);
+      await journal.saveEntry('Hvala.');
+      await journal.lock();
+      return journal;
+    }))!;
+    await tester.pumpWidget(MultiProvider(
+      providers: [
+        ChangeNotifierProvider<JournalProvider>.value(value: journal),
+        ChangeNotifierProvider(create: (_) => VerseProvider(language: 'en')),
+      ],
+      child: MaterialApp(
+        theme: ThemeData(extensions: const [AppColors.light]),
+        home: const JournalScreen(),
+      ),
+    ));
+    for (final digit in _pin.split('')) {
+      await tester.tap(find.text(digit));
+      await tester.pump();
+    }
+    await tester.pump(const Duration(milliseconds: 250));
+    // The password is checked in a real isolate.
+    for (var i = 0; i < 200 && !journal.isUnlocked; i++) {
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+    expect(journal.isUnlocked, isTrue);
 
-      if (goBack) {
-        final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-        for (var i = 0; i < 100 && !navigator.canPop(); i++) {
-          await tester.pump(const Duration(milliseconds: 16));
-        }
-        expect(navigator.canPop(), isTrue);
-        await tester.pump(const Duration(milliseconds: 100));
-        navigator.pop();
-      }
-      await tester.pumpAndSettle();
-      expect(find.text('Hvala.'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
-  }
+    await tester.pumpAndSettle();
+    expect(find.text('Hvala.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

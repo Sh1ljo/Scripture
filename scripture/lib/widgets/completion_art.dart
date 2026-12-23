@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart' show setEquals;
 import '../theme/app_theme.dart';
 import 'pen_drawing.dart';
 
-enum CompletionMotif { candle, beads, beadsEntrance, cross, book, moon, journal }
+enum CompletionMotif { candle, beads, beadsEntrance, cross, book, moon }
 
 class CompletionArt extends StatelessWidget {
   final CompletionMotif motif;
@@ -82,8 +82,6 @@ class _MotifPainter extends CustomPainter {
         drawCross();
       case CompletionMotif.book:
         drawBook();
-      case CompletionMotif.journal:
-        drawJournal();
     }
     canvas.restore();
   }
@@ -429,134 +427,6 @@ class _MotifPainter extends CustomPainter {
     pen.fill(ribbon, colors.accent.withValues(alpha: .28));
     pen.line(ribbon, accent: true, width: 1.1, single: true, seed: 18);
     pen.hatch(ribbon, -50, 2.4, accent: true, alpha: .7, seed: 19);
-  }
-
-  /// A closed notebook that opens to its first page, where a quill writes.
-  void drawJournal() {
-    const width = 42.0, half = 31.0;
-    final open = phase(.26, .66);
-    // Closed, the notebook is centred; open, its spine is.
-    final spine = -width / 2 * (1 - open);
-    final light = phase(.4, 1);
-    pen.glow(Offset.zero, 66 * light, .18 * light);
-
-    if (open > 0) {
-      for (final (i, offset) in [2.5 * math.min(1.0, open * 5), 0.0].indexed) {
-        final page = [
-          Offset(spine, -half + offset),
-          Offset(spine + width + offset, -half + offset),
-          Offset(spine + width + offset, half + offset),
-          Offset(spine, half + offset),
-          Offset(spine, -half + offset),
-        ];
-        pen.fill(page, colors.bg);
-        pen.line(page, width: 1.15, single: true, seed: 3 + i);
-      }
-    }
-
-    // The cover swings over on its spine; its free edge comes nearer midway.
-    final turn = math.cos(math.pi * open);
-    final near = 1 + .16 * math.sin(math.pi * open);
-    Offset onCover(double across, double y) => Offset(
-        spine + width * across * turn, y * (1 + (near - 1) * across));
-    final cover = [
-      onCover(0, -half),
-      onCover(1, -half),
-      onCover(1, half),
-      onCover(0, half),
-      onCover(0, -half),
-    ];
-    if (open > 0) pen.fill(cover, colors.bg);
-    pen.line(cover, amount: phase(0, .28), width: 1.35, seed: 6);
-    if (turn > 0) {
-      final cross = phase(.1, .28);
-      pen.line([onCover(.5, -13), onCover(.5, 13)],
-          amount: cross, accent: true, width: 1.4, seed: 7);
-      pen.line([onCover(.32, -5), onCover(.68, -5)],
-          amount: cross, accent: true, width: 1.4, seed: 8);
-      pen.hatch([
-        onCover(.02, -half + 1),
-        onCover(.13, -half + 1),
-        onCover(.13, half - 1),
-        onCover(.02, half - 1),
-      ], -40, 2.8, amount: cross, seed: 9);
-    } else {
-      pen.hatch([
-        onCover(.55, half - 1),
-        onCover(.98, half - 20),
-        onCover(.98, half - 1),
-      ], -40, 3, alpha: .42, seed: 10);
-      pen.hatch([
-        onCover(.02, -half + 2),
-        onCover(.12, -half + 2),
-        onCover(.1, half - 2),
-        onCover(.02, half - 2),
-      ], 35, 3, alpha: .45, seed: 12);
-    }
-    pen.hatch([
-      Offset(spine + .5, -half + 1),
-      Offset(spine + width * .1, -half + 1),
-      Offset(spine + width * .08, half - 1),
-      Offset(spine + .5, half - 1),
-    ], -35, 3, alpha: .42 * open, seed: 13);
-
-    final quill = phase(.5, .62);
-    if (quill <= 0) return;
-    const rows = 4;
-    // The pen spends most of each row writing, the rest moving to the next.
-    const writing = .8;
-    Offset script(int row, double t) {
-      final length = row == rows - 1 ? 17.0 : 29.0;
-      final x = length * t;
-      return Offset(
-        spine + 6.5 + x,
-        -17 +
-            row * 10 +
-            1.7 * math.sin(x * 1.7) * (.6 + .4 * math.sin(x * .45 + row * 2)),
-      );
-    }
-
-    final canvas = pen.canvas;
-    final at = phase(.56, 1) * rows;
-    final row = math.min(at.floor(), rows - 1);
-    final within = row == rows - 1 && at >= rows ? 1.0 : at - row;
-    for (var i = 0; i <= row; i++) {
-      final amount =
-          i < row ? 1.0 : (within / writing).clamp(0.0, 1.0).toDouble();
-      if (amount <= 0) continue;
-      canvas.drawPath(
-        Path()
-          ..addPolygon([
-            for (var j = 0; j <= 60; j++) script(i, amount * j / 60) * pen.scale
-          ], false),
-        Paint()
-          ..color = colors.ink.withValues(alpha: .7)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.25
-          ..strokeJoin = StrokeJoin.round
-          ..strokeCap = StrokeCap.round,
-      );
-    }
-
-    final tip = within <= writing || row == rows - 1
-        ? script(row, (within / writing).clamp(0.0, 1.0).toDouble())
-        : Offset.lerp(script(row, 1), script(row + 1, 0),
-            Curves.easeInOut.transform((within - writing) / (1 - writing)))!;
-    canvas.save();
-    canvas.translate(
-        tip.dx * pen.scale, (tip.dy - 5 * (1 - quill)) * pen.scale);
-    final feather = path('M4 -7C1 -18 8 -30 21 -37C23 -24 17 -12 4 -7Z').first;
-    pen.fill(feather, colors.bg.withValues(alpha: quill));
-    pen.line(feather, alpha: quill, width: 1.15, seed: 14);
-    pen.line(path('M0 0L4 -7C8 -18 13 -25 19 -33').first,
-        alpha: quill, width: 1.1, single: true, seed: 15);
-    for (final (i, barb) in path('M6 -11L4 -17M8 -16L7 -23M11 -21L11 -28'
-            'M7 -12L13 -14M10 -17L17 -20M13 -23L19 -26')
-        .indexed) {
-      pen.line(barb,
-          alpha: .55 * quill, width: .8, single: true, seed: 16 + i);
-    }
-    canvas.restore();
   }
 
   @override

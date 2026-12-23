@@ -4,8 +4,8 @@ import 'ambience.dart';
 import 'completion_art.dart';
 
 /// Every "moment" in the app (a prayer finished, a day read, focus mode, the
-/// journal opening, the novena beads) is the same full page: a drawing that makes itself in the
-/// middle, then the title and a short accent rule rising in beneath it. It fades
+/// novena beads) is the same full page: a drawing that makes itself in the middle,
+/// then the title and a short accent rule rising in beneath it. It fades
 /// over the screen and away again, so nothing underneath ever moves.
 
 /// The end of a prayer ("Amen."), or of a whole novena when [novenaTitle] is
@@ -74,33 +74,6 @@ Future<void> showFocusModeOverlay(
           : 'No distractions. Just Scripture.',
       draw: const Duration(milliseconds: 1400),
       hold: const Duration(milliseconds: 500),
-      onCovered: onCovered,
-    ),
-  );
-}
-
-/// The journal unlocking. [onCovered] is where the lock underneath gives way to
-/// the entries.
-Future<void> showJournalOpenOverlay(
-  BuildContext context, {
-  required bool hr,
-  required VoidCallback onCovered,
-}) async {
-  if (MediaQuery.disableAnimationsOf(context)) {
-    onCovered();
-    return;
-  }
-
-  await _show(
-    context,
-    _Moment(
-      motif: CompletionMotif.journal,
-      title: hr ? 'Tvoj dnevnik' : 'Your journal',
-      // Seen on every visit, so it is short.
-      draw: const Duration(milliseconds: 1500),
-      hold: const Duration(milliseconds: 500),
-      // The cover begins to lift.
-      ambience: const Ambience(origin: Offset.zero, start: .5),
       onCovered: onCovered,
     ),
   );
