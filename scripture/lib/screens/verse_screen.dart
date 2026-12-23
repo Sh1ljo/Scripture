@@ -5,6 +5,7 @@ import '../providers/favorites_provider.dart';
 import '../providers/settings_provider.dart';
 import '../widgets/verse_display.dart';
 import '../widgets/bottom_controls.dart';
+import '../widgets/calendar_row.dart';
 import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import '../theme/app_theme.dart';
@@ -80,6 +81,7 @@ class _VerseScreenState extends State<VerseScreen> {
       body: SafeArea(
         child: Column(
           children: [
+            CalendarRow(hr: hr),
             Expanded(
               child: verseProvider.isLoading && currentVerse == null
                   ? Center(
