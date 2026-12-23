@@ -39,6 +39,8 @@ class _MilestonesScreenState extends State<MilestonesScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        // The moonlight reaches up behind the title.
+        backgroundColor: Colors.transparent,
         toolbarHeight: 64,
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
