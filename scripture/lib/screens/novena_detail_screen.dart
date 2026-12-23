@@ -142,7 +142,11 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
         child: Column(
           children: [
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 290),
+              // Smaller on a short screen, to keep the button in reach.
+              constraints: BoxConstraints(
+                maxWidth: 290,
+                maxHeight: MediaQuery.sizeOf(context).height * .2,
+              ),
               child: const PenDrawing(novenaDove),
             ),
             const SizedBox(height: 22),

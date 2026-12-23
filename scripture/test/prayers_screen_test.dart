@@ -275,6 +275,9 @@ void main() {
     expect(find.text('START NOVENA'), findsOneWidget);
     expect(find.text('FINISH DAY'), findsNothing);
 
+    // The test font is much wider than the real one, so the page scrolls.
+    await tester.ensureVisible(find.text('START NOVENA'));
+    await tester.pump();
     await tester.tap(find.text('START NOVENA'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 240));
@@ -303,6 +306,9 @@ void main() {
       child: NovenaDetailScreen(novena: PrayersContent.novenas.first),
     );
 
+    // The test font is much wider than the real one, so the page scrolls.
+    await tester.ensureVisible(find.text('START NOVENA'));
+    await tester.pump();
     await tester.tap(find.text('START NOVENA'));
     await tester.pump();
     await tester.pump();
