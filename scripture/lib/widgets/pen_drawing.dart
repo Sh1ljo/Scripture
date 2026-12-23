@@ -71,11 +71,13 @@ class PenStroke {
 }
 
 /// Draws [data] once, stroke by stroke, as if by hand, and then rests. It waits
-/// until its page is the one in front.
+/// until its page is the one in front. With [drawn] it is finished from the
+/// start.
 class PenDrawing extends StatefulWidget {
   final PenDrawingData data;
+  final bool drawn;
 
-  const PenDrawing(this.data, {super.key});
+  const PenDrawing(this.data, {super.key, this.drawn = false});
 
   @override
   State<PenDrawing> createState() => _PenDrawingState();
@@ -96,7 +98,7 @@ class _PenDrawingState extends State<PenDrawing>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (widget.drawn || MediaQuery.disableAnimationsOf(context)) {
       _draw.value = 1;
     } else if (_draw.value == 0 &&
         (ModalRoute.of(context)?.isCurrent ?? true)) {

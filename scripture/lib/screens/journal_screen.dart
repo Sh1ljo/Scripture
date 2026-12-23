@@ -363,7 +363,7 @@ class _EntryList extends StatelessWidget {
                         child: Center(
                           child: SizedBox(
                             width: 260,
-                            child: PenDrawing(journalDesk),
+                            child: PenDrawing(journalDesk, drawn: true),
                           ),
                         ),
                       ),
