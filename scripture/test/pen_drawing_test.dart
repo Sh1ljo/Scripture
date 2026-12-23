@@ -8,6 +8,7 @@ void main() {
   for (final (name, data) in [
     ('journal desk', journalDesk),
     ('novena dove', novenaDove),
+    ('hill prayer', hillPrayer),
   ]) {
     testWidgets('the $name draws itself once and then rests', (tester) async {
       await tester.pumpWidget(MaterialApp(
