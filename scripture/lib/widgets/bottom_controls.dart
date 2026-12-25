@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/haptics.dart';
 import '../theme/app_theme.dart';
+import 'tour_target.dart';
 
 class BottomControls extends StatefulWidget {
   final String currentLanguage;
@@ -26,8 +27,7 @@ class BottomControls extends StatefulWidget {
 
 class _BottomControlsState extends State<BottomControls>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 260));
+  late final AnimationController _pulse;
   late final Animation<double> _scale = TweenSequence<double>([
     TweenSequenceItem(
         tween: Tween(begin: 1.0, end: 1.15)
@@ -38,6 +38,15 @@ class _BottomControlsState extends State<BottomControls>
             .chain(CurveTween(curve: Curves.easeInOut)),
         weight: 60),
   ]).animate(_pulse);
+
+  @override
+  void initState() {
+    super.initState();
+    // Not lazily: with animations off, dispose would be the first to use it.
+    _pulse = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 260));
+  }
+
   @override
   void dispose() {
     _pulse.dispose();
@@ -54,84 +63,96 @@ class _BottomControlsState extends State<BottomControls>
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Language Button (EN | HR)
-          TextButton(
-            onPressed: widget.onLanguageToggle,
-            style: TextButton.styleFrom(
-              foregroundColor: context.colors.muted,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            ),
-            child: Text(
-              'EN | HR',
-              style: theme.textTheme.labelSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-                letterSpacing: 2.0,
-                // Highlight active language style if desired, or keep it clean
-                color: context.colors.muted,
+          TourTarget(
+            spot: TourSpot.language,
+            child: TextButton(
+              onPressed: widget.onLanguageToggle,
+              style: TextButton.styleFrom(
+                foregroundColor: context.colors.muted,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              ),
+              child: Text(
+                'EN | HR',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 2.0,
+                  // Highlight active language style if desired, or keep it clean
+                  color: context.colors.muted,
+                ),
               ),
             ),
           ),
 
           // Favorite Button (♡ / ♥)
-          IconButton(
-            onPressed: () {
-              // Buzz only when liking (not when un-liking).
-              if (!widget.isFavorite) {
-                Haptics.select();
-                if (!MediaQuery.disableAnimationsOf(context)) {
-                  _pulse.forward(from: 0);
+          TourTarget(
+            spot: TourSpot.heart,
+            child: IconButton(
+              onPressed: () {
+                // Buzz only when liking (not when un-liking).
+                if (!widget.isFavorite) {
+                  Haptics.select();
+                  if (!MediaQuery.disableAnimationsOf(context)) {
+                    _pulse.forward(from: 0);
+                  }
                 }
-              }
-              widget.onFavoriteToggle();
-            },
-            padding: const EdgeInsets.all(12),
-            icon: ScaleTransition(
-                scale: MediaQuery.disableAnimationsOf(context)
-                    ? const AlwaysStoppedAnimation(1.0)
-                    : _scale,
-                child: Icon(
-                  widget.isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: widget.isFavorite
-                      ? context.colors.accent
-                      : context.colors.muted,
-                  size: 24,
-                )),
+                widget.onFavoriteToggle();
+              },
+              padding: const EdgeInsets.all(12),
+              icon: ScaleTransition(
+                  scale: MediaQuery.disableAnimationsOf(context)
+                      ? const AlwaysStoppedAnimation(1.0)
+                      : _scale,
+                  child: Icon(
+                    widget.isFavorite ? Icons.favorite : Icons.favorite_border,
+                    color: widget.isFavorite
+                        ? context.colors.accent
+                        : context.colors.muted,
+                    size: 24,
+                  )),
+            ),
           ),
 
           // Share Button
-          IconButton(
-            onPressed: widget.onShareTap,
-            padding: const EdgeInsets.all(12),
-            icon: Icon(
-              Icons.ios_share,
-              color: context.colors.muted,
-              size: 24,
+          TourTarget(
+            spot: TourSpot.share,
+            child: IconButton(
+              onPressed: widget.onShareTap,
+              padding: const EdgeInsets.all(12),
+              icon: Icon(
+                Icons.ios_share,
+                color: context.colors.muted,
+                size: 24,
+              ),
             ),
           ),
 
           // Next Button (next →)
-          TextButton(
-            onPressed: widget.onNextVerse,
-            style: TextButton.styleFrom(
-              foregroundColor: context.colors.ink,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'next',
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    color: context.colors.ink,
-                    letterSpacing: 1.5,
+          TourTarget(
+            spot: TourSpot.nextVerse,
+            child: TextButton(
+              onPressed: widget.onNextVerse,
+              style: TextButton.styleFrom(
+                foregroundColor: context.colors.ink,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'next',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: context.colors.ink,
+                      letterSpacing: 1.5,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Icon(
-                  Icons.arrow_forward,
-                  color: context.colors.ink,
-                  size: 14,
-                ),
-              ],
+                  const SizedBox(width: 8),
+                  Icon(
+                    Icons.arrow_forward,
+                    color: context.colors.ink,
+                    size: 14,
+                  ),
+                ],
+              ),
             ),
           ),
         ],

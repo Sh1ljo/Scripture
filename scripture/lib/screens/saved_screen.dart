@@ -6,6 +6,7 @@ import '../widgets/saved_verse_item.dart';
 import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import '../theme/app_theme.dart';
+import '../widgets/tour_target.dart';
 
 class SavedScreen extends StatefulWidget {
   const SavedScreen({super.key});
@@ -77,58 +78,61 @@ class _SavedScreenState extends State<SavedScreen> {
         ),
       ),
       body: SafeArea(
-        child: favoritesProvider.isLoading
-            ? Center(
-                child: CircularProgressIndicator(color: context.colors.ink))
-            : favorites.isEmpty
-                ? Center(
-                    child: Text(
-                      hr
-                          ? 'Još nema spremljenih stihova.'
-                          : 'No saved verses yet.',
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontStyle: FontStyle.italic,
-                        color: context.colors.muted,
-                        fontSize: 16,
+        child: TourTarget(
+          spot: TourSpot.savedVerses,
+          child: favoritesProvider.isLoading
+              ? Center(
+                  child: CircularProgressIndicator(color: context.colors.ink))
+              : favorites.isEmpty
+                  ? Center(
+                      child: Text(
+                        hr
+                            ? 'Još nema spremljenih stihova.'
+                            : 'No saved verses yet.',
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          fontStyle: FontStyle.italic,
+                          color: context.colors.muted,
+                          fontSize: 16,
+                        ),
                       ),
-                    ),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                    itemCount: favorites.length,
-                    itemBuilder: (context, index) {
-                      final verse = favorites[index];
-                      return RepaintBoundary(
-                        child: SavedVerseItem(
-                          verse: verse,
-                          language: lang,
-                          onDelete: () {
-                            favoritesProvider.removeFavorite(verse.id);
-                            ScaffoldMessenger.of(context).clearSnackBars();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                backgroundColor: context.colors.surface,
-                                content: Text(
-                                  hr
-                                      ? 'Uklonjeno iz favorita.'
-                                      : 'Removed from favorites.',
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: context.colors.ink,
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                      itemCount: favorites.length,
+                      itemBuilder: (context, index) {
+                        final verse = favorites[index];
+                        return RepaintBoundary(
+                          child: SavedVerseItem(
+                            verse: verse,
+                            language: lang,
+                            onDelete: () {
+                              favoritesProvider.removeFavorite(verse.id);
+                              ScaffoldMessenger.of(context).clearSnackBars();
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  backgroundColor: context.colors.surface,
+                                  content: Text(
+                                    hr
+                                        ? 'Uklonjeno iz favorita.'
+                                        : 'Removed from favorites.',
+                                    style: theme.textTheme.labelMedium?.copyWith(
+                                      color: context.colors.ink,
+                                    ),
+                                  ),
+                                  duration: const Duration(seconds: 2),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.zero,
+                                    side: BorderSide(
+                                        color: context.colors.line, width: 0.5),
                                   ),
                                 ),
-                                duration: const Duration(seconds: 2),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.zero,
-                                  side: BorderSide(
-                                      color: context.colors.line, width: 0.5),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      );
-                    },
-                  ),
+                              );
+                            },
+                          ),
+                        );
+                      },
+                    ),
+        ),
       ),
     );
   }

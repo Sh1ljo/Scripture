@@ -8,6 +8,7 @@ import '../providers/settings_provider.dart';
 import '../providers/verse_provider.dart';
 import '../services/haptics.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_tour.dart';
 import 'main_shell.dart';
 
 /// The three onboarding steps, shown one at a time.
@@ -266,6 +267,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       final prefs = await SharedPreferences.getInstance();
       await settings.setDisplayName(_name.text);
       await verses.setLanguage(_language);
+      await prefs.setBool(AppTour.pendingPreference, true);
       if (!await prefs.setBool(OnboardingScreen.completedPreference, true)) {
         throw StateError('Could not save onboarding completion.');
       }
@@ -286,7 +288,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       PageRouteBuilder<void>(
         transitionDuration:
             reduceMotion ? Duration.zero : const Duration(milliseconds: 440),
-        pageBuilder: (_, __, ___) => const MainShell(),
+        pageBuilder: (_, __, ___) => const MainShell(withTour: true),
         transitionsBuilder: (_, animation, __, child) => FadeTransition(
           opacity: animation.drive(CurveTween(curve: Curves.easeInOut)),
           child: child,

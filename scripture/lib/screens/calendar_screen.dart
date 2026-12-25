@@ -4,6 +4,7 @@ import '../services/calendar_text.dart';
 import '../services/church_calendar.dart';
 import '../services/name_days.dart';
 import '../theme/app_theme.dart';
+import '../widgets/tour_target.dart';
 
 /// A month of the Church year, with the feasts and name days of the chosen day.
 class CalendarScreen extends StatefulWidget {
@@ -62,9 +63,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           children: [
-            _monthHeader(theme, hr),
-            const SizedBox(height: 8),
-            _month(theme, hr),
+            TourTarget(
+              spot: TourSpot.calendarMonth,
+              child: Column(
+                children: [
+                  _monthHeader(theme, hr),
+                  const SizedBox(height: 8),
+                  _month(theme, hr),
+                ],
+              ),
+            ),
             const SizedBox(height: 16),
             const Divider(),
             const SizedBox(height: 20),

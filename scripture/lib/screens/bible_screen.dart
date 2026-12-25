@@ -8,6 +8,7 @@ import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import 'chapter_picker_screen.dart';
 import 'reader_screen.dart';
+import '../widgets/tour_target.dart';
 
 /// Main Bible browser: book list with integrated search.
 class BibleScreen extends StatefulWidget {
@@ -161,59 +162,65 @@ class _BibleScreenState extends State<BibleScreen> {
             // Search bar
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
-              child: TextField(
-                controller: _searchController,
-                focusNode: _searchFocusNode,
-                onChanged: _onSearchChanged,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: context.colors.ink,
-                ),
-                decoration: InputDecoration(
-                  hintText: hr ? 'Pretraži…' : 'Search…',
-                  hintStyle: theme.textTheme.labelLarge?.copyWith(
-                    color: context.colors.muted,
+              child: TourTarget(
+                spot: TourSpot.bibleSearch,
+                child: TextField(
+                  controller: _searchController,
+                  focusNode: _searchFocusNode,
+                  onChanged: _onSearchChanged,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: context.colors.ink,
                   ),
-                  prefixIcon:
-                      Icon(Icons.search, color: context.colors.muted, size: 20),
-                  suffixIcon: _searchController.text.isNotEmpty
-                      ? IconButton(
-                          icon: Icon(Icons.clear,
-                              color: context.colors.muted, size: 18),
-                          onPressed: () {
-                            _searchController.clear();
-                            _onSearchChanged('');
-                          },
-                        )
-                      : null,
-                  filled: true,
-                  fillColor: context.colors.surface,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(color: context.colors.outline),
+                  decoration: InputDecoration(
+                    hintText: hr ? 'Pretraži…' : 'Search…',
+                    hintStyle: theme.textTheme.labelLarge?.copyWith(
+                      color: context.colors.muted,
+                    ),
+                    prefixIcon:
+                        Icon(Icons.search, color: context.colors.muted, size: 20),
+                    suffixIcon: _searchController.text.isNotEmpty
+                        ? IconButton(
+                            icon: Icon(Icons.clear,
+                                color: context.colors.muted, size: 18),
+                            onPressed: () {
+                              _searchController.clear();
+                              _onSearchChanged('');
+                            },
+                          )
+                        : null,
+                    filled: true,
+                    fillColor: context.colors.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.zero,
+                      borderSide: BorderSide(color: context.colors.outline),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.zero,
+                      borderSide: BorderSide(color: context.colors.outline),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.zero,
+                      borderSide: BorderSide(color: context.colors.ink),
+                    ),
+                    contentPadding:
+                        const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                   ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(color: context.colors.outline),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.zero,
-                    borderSide: BorderSide(color: context.colors.ink),
-                  ),
-                  contentPadding:
-                      const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                 ),
               ),
             ),
 
             // Content
             Expanded(
-              child: _loading
-                  ? Center(
-                      child:
-                          CircularProgressIndicator(color: context.colors.ink))
-                  : _hasSearched && _searchController.text.isNotEmpty
-                      ? _buildSearchResults(theme, hr)
-                      : _buildBookList(theme, hr),
+              child: TourTarget(
+                spot: TourSpot.bibleBooks,
+                child: _loading
+                    ? Center(
+                        child:
+                            CircularProgressIndicator(color: context.colors.ink))
+                    : _hasSearched && _searchController.text.isNotEmpty
+                        ? _buildSearchResults(theme, hr)
+                        : _buildBookList(theme, hr),
+              ),
             ),
           ],
         ),

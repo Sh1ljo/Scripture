@@ -7,10 +7,12 @@ import '../providers/journal_provider.dart';
 import '../providers/reading_plan_provider.dart';
 import '../providers/settings_provider.dart';
 import '../screens/change_journal_pin_screen.dart';
+import '../screens/main_shell.dart';
 import '../screens/onboarding_screen.dart';
 import '../services/haptics.dart';
 import '../theme/app_theme.dart';
 import 'plan_actions.dart';
+import 'tour_target.dart';
 
 /// Shows the app settings dialog modally.
 void showSettingsDialog(BuildContext context, bool hr) {
@@ -96,100 +98,106 @@ void showSettingsDialog(BuildContext context, bool hr) {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Consumer<SettingsProvider>(
-                      builder: (context, settings, _) => Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            hr ? 'VELIČINA FONTA' : 'FONT SIZE',
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                          ),
-                          const SizedBox(height: 8),
-                          Row(
-                            children: [
-                              Text(
-                                'A',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                      fontSize: 14,
-                                      color: context.colors.muted,
-                                    ),
-                              ),
-                              Expanded(
-                                child: Slider(
-                                  value: settings.verseFontSize,
-                                  min: 14.0,
-                                  max: 34.0,
-                                  divisions: 10,
-                                  activeColor: context.colors.ink,
-                                  inactiveColor: context.colors.outline,
-                                  thumbColor: context.colors.ink,
-                                  onChanged: (v) =>
-                                      settings.setVerseFontSize(v),
-                                ),
-                              ),
-                              Text(
-                                'A',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge
-                                    ?.copyWith(
-                                      fontSize: 28,
-                                      color: context.colors.ink,
-                                    ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    Consumer<SettingsProvider>(
-                      builder: (context, settings, _) => Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                    TourTarget(
+                      spot: TourSpot.settingsFont,
+                      child: Consumer<SettingsProvider>(
+                        builder: (context, settings, _) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              hr ? 'VELIČINA FONTA' : 'FONT SIZE',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
                               children: [
                                 Text(
-                                  hr ? 'NOĆNI NAČIN' : 'NIGHT MODE',
+                                  'A',
                                   style: Theme.of(context)
                                       .textTheme
-                                      .labelMedium
-                                      ?.copyWith(fontWeight: FontWeight.bold),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  hr
-                                      ? 'Crna pozadina s bijelim tekstom, ugodnija za oči u mraku.'
-                                      : 'A black background with white text, easier on the eyes in the dark.',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
+                                      .bodyLarge
                                       ?.copyWith(
+                                        fontSize: 14,
                                         color: context.colors.muted,
-                                        height: 1.4,
+                                      ),
+                                ),
+                                Expanded(
+                                  child: Slider(
+                                    value: settings.verseFontSize,
+                                    min: 14.0,
+                                    max: 34.0,
+                                    divisions: 10,
+                                    activeColor: context.colors.ink,
+                                    inactiveColor: context.colors.outline,
+                                    thumbColor: context.colors.ink,
+                                    onChanged: (v) =>
+                                        settings.setVerseFontSize(v),
+                                  ),
+                                ),
+                                Text(
+                                  'A',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge
+                                      ?.copyWith(
+                                        fontSize: 28,
+                                        color: context.colors.ink,
                                       ),
                                 ),
                               ],
                             ),
-                          ),
-                          const SizedBox(width: 12),
-                          Switch(
-                            value: settings.nightMode,
-                            onChanged: (v) => settings.setNightMode(v),
-                            activeColor: context.colors.bg,
-                            activeTrackColor: context.colors.ink,
-                            inactiveThumbColor: context.colors.muted,
-                            inactiveTrackColor: context.colors.surface,
-                          ),
-                        ],
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    TourTarget(
+                      spot: TourSpot.settingsNight,
+                      child: Consumer<SettingsProvider>(
+                        builder: (context, settings, _) => Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    hr ? 'NOĆNI NAČIN' : 'NIGHT MODE',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(fontWeight: FontWeight.bold),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Text(
+                                    hr
+                                        ? 'Crna pozadina s bijelim tekstom, ugodnija za oči u mraku.'
+                                        : 'A black background with white text, easier on the eyes in the dark.',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .labelMedium
+                                        ?.copyWith(
+                                          color: context.colors.muted,
+                                          height: 1.4,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Switch(
+                              value: settings.nightMode,
+                              onChanged: (v) => settings.setNightMode(v),
+                              activeColor: context.colors.bg,
+                              activeTrackColor: context.colors.ink,
+                              inactiveThumbColor: context.colors.muted,
+                              inactiveTrackColor: context.colors.surface,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -237,112 +245,115 @@ void showSettingsDialog(BuildContext context, bool hr) {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    Consumer<SettingsProvider>(
-                      builder: (context, settings, _) => Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      hr
-                                          ? 'DNEVNI PODSJETNIK'
-                                          : 'DAILY REMINDER',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium
-                                          ?.copyWith(
-                                              fontWeight: FontWeight.bold),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      hr
-                                          ? 'Nježni dnevni podsjetnik za stih dana.'
-                                          : 'A gentle daily nudge for your verse of the day.',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium
-                                          ?.copyWith(
-                                            color: context.colors.muted,
-                                            height: 1.4,
-                                          ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Switch(
-                                value: settings.reminderEnabled,
-                                onChanged: (v) =>
-                                    settings.setReminderEnabled(v, hr: hr),
-                                activeColor: context.colors.bg,
-                                activeTrackColor: context.colors.ink,
-                                inactiveThumbColor: context.colors.muted,
-                                inactiveTrackColor: context.colors.surface,
-                              ),
-                            ],
-                          ),
-                          AnimatedSize(
-                            duration: MediaQuery.disableAnimationsOf(context)
-                                ? Duration.zero
-                                : const Duration(milliseconds: 200),
-                            curve: Curves.easeOutCubic,
-                            alignment: Alignment.topCenter,
-                            child: !settings.reminderEnabled
-                                ? const SizedBox(width: double.infinity)
-                                : Column(
+                    TourTarget(
+                      spot: TourSpot.settingsReminder,
+                      child: Consumer<SettingsProvider>(
+                        builder: (context, settings, _) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
+                                      Text(
+                                        hr
+                                            ? 'DNEVNI PODSJETNIK'
+                                            : 'DAILY REMINDER',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelMedium
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.bold),
+                                      ),
                                       const SizedBox(height: 8),
-                                      InkWell(
-                                        onTap: () async {
-                                          final picked = await showTimePicker(
-                                            context: context,
-                                            initialTime: settings.reminderTime,
-                                          );
-                                          if (picked != null) {
-                                            await settings.setReminderTime(
-                                                picked.hour, picked.minute,
-                                                hr: hr);
-                                          }
-                                        },
-                                        child: Padding(
-                                          padding:
-                                              const EdgeInsets.symmetric(vertical: 8.0),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Text(
-                                                hr ? 'Vrijeme' : 'Time',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .labelMedium
-                                                    ?.copyWith(
-                                                        color: context.colors.muted),
-                                              ),
-                                              Text(
-                                                '${settings.reminderHour.toString().padLeft(2, '0')}:${settings.reminderMinute.toString().padLeft(2, '0')}',
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .labelLarge
-                                                    ?.copyWith(
-                                                      color: context.colors.ink,
-                                                      letterSpacing: 2.0,
-                                                      fontWeight: FontWeight.w600,
-                                                    ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
+                                      Text(
+                                        hr
+                                            ? 'Nježni dnevni podsjetnik za stih dana.'
+                                            : 'A gentle daily nudge for your verse of the day.',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelMedium
+                                            ?.copyWith(
+                                              color: context.colors.muted,
+                                              height: 1.4,
+                                            ),
                                       ),
                                     ],
                                   ),
-                          ),
-                        ],
+                                ),
+                                const SizedBox(width: 12),
+                                Switch(
+                                  value: settings.reminderEnabled,
+                                  onChanged: (v) =>
+                                      settings.setReminderEnabled(v, hr: hr),
+                                  activeColor: context.colors.bg,
+                                  activeTrackColor: context.colors.ink,
+                                  inactiveThumbColor: context.colors.muted,
+                                  inactiveTrackColor: context.colors.surface,
+                                ),
+                              ],
+                            ),
+                            AnimatedSize(
+                              duration: MediaQuery.disableAnimationsOf(context)
+                                  ? Duration.zero
+                                  : const Duration(milliseconds: 200),
+                              curve: Curves.easeOutCubic,
+                              alignment: Alignment.topCenter,
+                              child: !settings.reminderEnabled
+                                  ? const SizedBox(width: double.infinity)
+                                  : Column(
+                                      children: [
+                                        const SizedBox(height: 8),
+                                        InkWell(
+                                          onTap: () async {
+                                            final picked = await showTimePicker(
+                                              context: context,
+                                              initialTime: settings.reminderTime,
+                                            );
+                                            if (picked != null) {
+                                              await settings.setReminderTime(
+                                                  picked.hour, picked.minute,
+                                                  hr: hr);
+                                            }
+                                          },
+                                          child: Padding(
+                                            padding:
+                                                const EdgeInsets.symmetric(vertical: 8.0),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                Text(
+                                                  hr ? 'Vrijeme' : 'Time',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .labelMedium
+                                                      ?.copyWith(
+                                                          color: context.colors.muted),
+                                                ),
+                                                Text(
+                                                  '${settings.reminderHour.toString().padLeft(2, '0')}:${settings.reminderMinute.toString().padLeft(2, '0')}',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .labelLarge
+                                                      ?.copyWith(
+                                                        color: context.colors.ink,
+                                                        letterSpacing: 2.0,
+                                                        fontWeight: FontWeight.w600,
+                                                      ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -431,6 +442,36 @@ void showSettingsDialog(BuildContext context, bool hr) {
                     ),
                     const SizedBox(height: 24),
                     _JournalPasswordSection(hr: hr),
+                    TourTarget(
+                      spot: TourSpot.settingsTour,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            hr ? 'VODIČ KROZ APLIKACIJU' : 'APP TOUR',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: OutlinedButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                                MainShell.startTour(hostContext);
+                              },
+                              child: Text(
+                                hr ? 'POKRENI VODIČ' : 'START THE TOUR',
+                                style: const TextStyle(letterSpacing: 3.0),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
                     Text(
                       hr ? 'O APLIKACIJI' : 'ABOUT',
                       style: Theme.of(context)

@@ -7,6 +7,7 @@ import 'screens/main_shell.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/route_observer.dart';
 import 'theme/app_theme.dart';
+import 'widgets/app_tour.dart';
 
 class ScriptureApp extends StatelessWidget {
   const ScriptureApp({super.key});
@@ -51,6 +52,7 @@ class _AppGate extends StatefulWidget {
 
 class _AppGateState extends State<_AppGate> {
   bool? _showOnboarding;
+  bool _tourPending = false;
 
   @override
   void initState() {
@@ -62,7 +64,11 @@ class _AppGateState extends State<_AppGate> {
     final prefs = await SharedPreferences.getInstance();
     final complete =
         prefs.getBool(OnboardingScreen.completedPreference) ?? false;
-    if (mounted) setState(() => _showOnboarding = !complete);
+    if (!mounted) return;
+    setState(() {
+      _showOnboarding = !complete;
+      _tourPending = prefs.getBool(AppTour.pendingPreference) ?? false;
+    });
   }
 
   @override
@@ -72,6 +78,8 @@ class _AppGateState extends State<_AppGate> {
       // moment it takes to read one preference.
       return Scaffold(backgroundColor: context.colors.bg);
     }
-    return _showOnboarding! ? const OnboardingScreen() : const MainShell();
+    return _showOnboarding!
+        ? const OnboardingScreen()
+        : MainShell(withTour: _tourPending);
   }
 }

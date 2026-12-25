@@ -18,6 +18,7 @@ import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import 'history_screen.dart';
 import 'reading_screen.dart';
+import '../widgets/tour_target.dart';
 
 /// The daily reading plan home: shows a day's Old Testament, New Testament and
 /// Psalm readings, with left/right arrows to step through any day of the plan.
@@ -162,11 +163,14 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                   top: false,
                   child: Padding(
                       padding: const EdgeInsets.fromLTRB(24, 8, 24, 12),
-                      child: FilledButton(
-                        onPressed: _starting ? null : _startPlan,
-                        child: Text(plan.completedDays == 0
-                            ? (hr ? 'Započni prvi dan' : 'Start day one')
-                            : (hr ? 'Nastavi plan' : 'Resume plan')),
+                      child: TourTarget(
+                        spot: TourSpot.planActions,
+                        child: FilledButton(
+                          onPressed: _starting ? null : _startPlan,
+                          child: Text(plan.completedDays == 0
+                              ? (hr ? 'Započni prvi dan' : 'Start day one')
+                              : (hr ? 'Nastavi plan' : 'Resume plan')),
+                        ),
                       ))),
     );
   }
@@ -248,7 +252,10 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
                           _behindNotice(context, plan, hr),
                       ]))),
         const SizedBox(height: 12),
-        _readings(context, plan, day, preview, lang),
+        TourTarget(
+          spot: TourSpot.planReadings,
+          child: _readings(context, plan, day, preview, lang),
+        ),
         if (preview) ...[
           const SizedBox(height: 4),
           Text(
@@ -292,12 +299,15 @@ class _TodayScreenState extends State<TodayScreen> with WidgetsBindingObserver {
           // height so the day fits without scrolling. A Wrap, so narrow
           // phones with the longer Croatian labels drop to two lines
           // instead of overflowing.
-          Wrap(
-            alignment: WrapAlignment.center,
-            children: [
-              FocusModeButton(hr: hr),
-              _historyButton(context, hr),
-            ],
+          TourTarget(
+            spot: TourSpot.planActions,
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              children: [
+                FocusModeButton(hr: hr),
+                _historyButton(context, hr),
+              ],
+            ),
           ),
         ],
       ],

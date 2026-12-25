@@ -10,6 +10,7 @@ import '../widgets/journal_button.dart';
 import 'milestones_screen.dart';
 import 'novena_detail_screen.dart';
 import 'prayer_detail_screen.dart';
+import '../widgets/tour_target.dart';
 
 enum _PrayerCategory {
   all(L10nText('Sve', 'All')),
@@ -115,15 +116,18 @@ class _PrayersScreenState extends State<PrayersScreen> {
               ),
             ),
             actions: [
-              IconButton(
-                tooltip: hr ? 'Prekretnice' : 'Milestones',
-                icon: Icon(Icons.landscape_outlined, color: colors.muted),
-                onPressed: () {
-                  _searchFocusNode.unfocus();
-                  Navigator.of(context).push(FadePageRoute<void>(
-                    builder: (_) => const MilestonesScreen(),
-                  ));
-                },
+              TourTarget(
+                spot: TourSpot.milestonesButton,
+                child: IconButton(
+                  tooltip: hr ? 'Prekretnice' : 'Milestones',
+                  icon: Icon(Icons.landscape_outlined, color: colors.muted),
+                  onPressed: () {
+                    _searchFocusNode.unfocus();
+                    Navigator.of(context).push(FadePageRoute<void>(
+                      builder: (_) => const MilestonesScreen(),
+                    ));
+                  },
+                ),
               ),
               const SizedBox(width: 4),
             ],
@@ -180,34 +184,40 @@ class _PrayersScreenState extends State<PrayersScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Wrap(
-                  spacing: 6,
-                  children: [
-                    for (final category in _PrayerCategory.values)
-                      ChoiceChip(
-                        selected: category == _category,
-                        showCheckmark: false,
-                        labelPadding: const EdgeInsets.symmetric(horizontal: 2),
-                        label: Text(category.label.by(hr)),
-                        labelStyle: theme.textTheme.labelMedium?.copyWith(
-                          color: category == _category ? colors.bg : colors.ink,
+                child: TourTarget(
+                  spot: TourSpot.prayerKinds,
+                  child: Wrap(
+                    spacing: 6,
+                    children: [
+                      for (final category in _PrayerCategory.values)
+                        ChoiceChip(
+                          selected: category == _category,
+                          showCheckmark: false,
+                          labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+                          label: Text(category.label.by(hr)),
+                          labelStyle: theme.textTheme.labelMedium?.copyWith(
+                            color: category == _category ? colors.bg : colors.ink,
+                          ),
+                          backgroundColor: colors.bg,
+                          selectedColor: colors.ink,
+                          side: BorderSide(color: colors.outline),
+                          shape: const StadiumBorder(),
+                          onSelected: (_) {
+                            if (category == _category) return;
+                            _searchFocusNode.unfocus();
+                            setState(() => _category = category);
+                          },
                         ),
-                        backgroundColor: colors.bg,
-                        selectedColor: colors.ink,
-                        side: BorderSide(color: colors.outline),
-                        shape: const StadiumBorder(),
-                        onSelected: (_) {
-                          if (category == _category) return;
-                          _searchFocusNode.unfocus();
-                          setState(() => _category = category);
-                        },
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
             Expanded(
-              child: _buildList(context, provider, hr),
+              child: TourTarget(
+                spot: TourSpot.prayerList,
+                child: _buildList(context, provider, hr),
+              ),
             ),
           ],
         ),

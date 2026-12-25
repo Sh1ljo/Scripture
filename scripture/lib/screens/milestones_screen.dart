@@ -6,6 +6,7 @@ import '../providers/verse_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/hill_prayer_art.dart';
 import 'journal_editor_screen.dart' show journalDate;
+import '../widgets/tour_target.dart';
 
 /// The quiet landmarks of a life of prayer, listed under a drawing of Jesus
 /// praying on a hill.
@@ -56,7 +57,10 @@ class MilestonesScreen extends StatelessWidget {
           padding: MediaQuery.paddingOf(context),
           child: Column(
             children: [
-              HillPrayerArt(width: artWidth),
+              TourTarget(
+                spot: TourSpot.milestonesArt,
+                child: HillPrayerArt(width: artWidth),
+              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(32, 8, 32, 32),
                 child: Column(

@@ -14,6 +14,7 @@ import '../widgets/privacy_cover.dart';
 import 'journal_editor_screen.dart';
 import 'journal_recovery_view.dart';
 import 'journal_setup_view.dart';
+import '../widgets/tour_target.dart';
 
 enum _View { loading, setup, locked, recovery, journal }
 
@@ -146,22 +147,25 @@ class _JournalScreenState extends State<JournalScreen>
             ),
           ),
           body: SafeArea(
-            child: AnimatedSwitcher(
-              duration: MediaQuery.disableAnimationsOf(context)
-                  ? Duration.zero
-                  : const Duration(milliseconds: 600),
-              switchInCurve: Curves.easeOutCubic,
-              switchOutCurve: Curves.easeInCubic,
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: ScaleTransition(
-                  scale: Tween(begin: .97, end: 1.0).animate(animation),
-                  child: child,
+            child: TourTarget(
+              spot: TourSpot.journalPage,
+              child: AnimatedSwitcher(
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 600),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, animation) => FadeTransition(
+                  opacity: animation,
+                  child: ScaleTransition(
+                    scale: Tween(begin: .97, end: 1.0).animate(animation),
+                    child: child,
+                  ),
                 ),
-              ),
-              child: KeyedSubtree(
-                key: ValueKey((_view, _locks)),
-                child: _buildView(context, hr),
+                child: KeyedSubtree(
+                  key: ValueKey((_view, _locks)),
+                  child: _buildView(context, hr),
+                ),
               ),
             ),
           ),

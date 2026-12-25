@@ -10,6 +10,7 @@ import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
 import '../theme/app_theme.dart';
 import 'share_verse_screen.dart';
+import '../widgets/tour_target.dart';
 
 class VerseScreen extends StatefulWidget {
   const VerseScreen({super.key});
@@ -59,7 +60,10 @@ class _VerseScreenState extends State<VerseScreen> {
             backgroundColor: context.colors.bg,
             elevation: 0,
             automaticallyImplyLeading: false,
-            leading: JournalButton(hr: hr),
+            leading: TourTarget(
+              spot: TourSpot.journalButton,
+              child: JournalButton(hr: hr),
+            ),
             title: Text(
               'SCRIPTURE',
               style: theme.textTheme.headlineMedium?.copyWith(
@@ -70,9 +74,12 @@ class _VerseScreenState extends State<VerseScreen> {
             ),
             centerTitle: true,
             actions: [
-              IconButton(
-                icon: Icon(Icons.settings, color: context.colors.muted),
-                onPressed: () => showSettingsDialog(context, hr),
+              TourTarget(
+                spot: TourSpot.settingsButton,
+                child: IconButton(
+                  icon: Icon(Icons.settings, color: context.colors.muted),
+                  onPressed: () => showSettingsDialog(context, hr),
+                ),
               ),
             ],
           ),
@@ -81,7 +88,10 @@ class _VerseScreenState extends State<VerseScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            CalendarRow(hr: hr),
+            TourTarget(
+              spot: TourSpot.calendarRow,
+              child: CalendarRow(hr: hr),
+            ),
             Expanded(
               child: verseProvider.isLoading && currentVerse == null
                   ? Center(
@@ -91,17 +101,20 @@ class _VerseScreenState extends State<VerseScreen> {
                       ? Center(
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 24.0),
-                            child: VerseDisplay(
-                              verse: currentVerse,
-                              language: verseProvider.currentLanguage,
-                              caption: verseProvider.currentIsDaily
-                                  ? (hr ? 'Stih dana' : 'Verse of the day')
-                                  : null,
-                              greeting: verseProvider.currentIsDaily &&
-                                      name.isNotEmpty
-                                  ? (hr ? 'Bok, $name.' : 'Hi, $name.')
-                                  : null,
-                              fontSize: settings.verseFontSize,
+                            child: TourTarget(
+                              spot: TourSpot.verse,
+                              child: VerseDisplay(
+                                verse: currentVerse,
+                                language: verseProvider.currentLanguage,
+                                caption: verseProvider.currentIsDaily
+                                    ? (hr ? 'Stih dana' : 'Verse of the day')
+                                    : null,
+                                greeting: verseProvider.currentIsDaily &&
+                                        name.isNotEmpty
+                                    ? (hr ? 'Bok, $name.' : 'Hi, $name.')
+                                    : null,
+                                fontSize: settings.verseFontSize,
+                              ),
                             ),
                           ),
                         )

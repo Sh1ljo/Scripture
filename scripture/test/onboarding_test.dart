@@ -12,6 +12,7 @@ import 'package:scripture/providers/verse_provider.dart';
 import 'package:scripture/screens/main_shell.dart';
 import 'package:scripture/screens/onboarding_screen.dart';
 import 'package:scripture/theme/app_theme.dart';
+import 'package:scripture/widgets/app_tour.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -138,6 +139,7 @@ void main() {
 
     await _tapText(tester, 'Otvori Scripture');
     expect(find.byType(MainShell), findsOneWidget);
+    expect(prefs.getBool(AppTour.pendingPreference), isTrue);
     expect(find.text('Bok, Željka.'), findsOneWidget);
     expect(prefs.getBool(OnboardingScreen.completedPreference), isTrue);
     expect(prefs.getString('current_language'), 'hr');
@@ -182,6 +184,9 @@ void main() {
     await _tapText(tester, 'Preskoči');
     await _tapText(tester, 'Nastavi');
     await _tapText(tester, 'Otvori Scripture');
+    // The tour of the app begins; it is tested in app_tour_test.dart.
+    expect(find.text('Prošećimo aplikacijom'), findsOneWidget);
+    await _tapText(tester, 'Preskoči');
     expect(find.text('STIH DANA'), findsOneWidget);
 
     final verseScreen = find.byType(MainShell);
