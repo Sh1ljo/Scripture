@@ -306,4 +306,45 @@ void main() {
     await _settle(tester);
     expect(find.text(tourSteps.first.title.hr), findsOneWidget);
   });
+
+  testWidgets('the light glides without jumps, even after a slow frame',
+      (tester) async {
+    await open(tester);
+    await tester.tap(find.text('Krenimo'));
+
+    final tour = tester.state<AppTourState>(find.byType(AppTour));
+    var last = tour.light;
+    var moved = false;
+    for (var i = 0; i < 90; i++) {
+      // One frame in the middle takes a fifth of a second.
+      await tester.pump(Duration(milliseconds: i == 6 ? 200 : 16));
+      final light = tour.light;
+      if (last != null && light != null) {
+        final step = (light.left - last.left).abs();
+        if (step > 0) moved = true;
+        expect(step, lessThan(45), reason: 'frame $i');
+      }
+      last = light;
+    }
+    expect(moved, isTrue);
+    // It comes to rest exactly on its place.
+    expect(last!.center.dx,
+        moreOrLessEquals(TourTarget.rectOf(TourSpot.verse)!.center.dx));
+  });
+
+  testWidgets('waits until the page has finished opening', (tester) async {
+    await open(tester, withTour: false);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.pushReplacement(PageRouteBuilder<void>(
+      transitionDuration: const Duration(milliseconds: 440),
+      pageBuilder: (_, __, ___) => const MainShell(withTour: true),
+      transitionsBuilder: (_, animation, __, child) =>
+          FadeTransition(opacity: animation, child: child),
+    ));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text(tourSteps.first.title.hr), findsNothing);
+    await _settle(tester);
+    expect(find.text(tourSteps.first.title.hr), findsOneWidget);
+  });
 }

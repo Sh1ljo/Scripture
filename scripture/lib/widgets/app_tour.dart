@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -62,9 +63,16 @@ enum _Stage {
   done,
 }
 
-class AppTourState extends State<AppTour> with TickerProviderStateMixin {
-  static const _seekAtLeast = .22, _stillFor = .1, _giveUpAfter = 1.6;
-  static const _reactFor = .45, _tapFailedAfter = 1.2;
+class AppTourState extends State<AppTour> with SingleTickerProviderStateMixin {
+  static const _seekAtLeast = .2, _stillFor = .05, _giveUpAfter = 1.6;
+  static const _tapFailedAfter = 1.2;
+
+  /// How long the card and the dark take to come and go, in seconds.
+  static const _cardIn = .42, _cardOut = .15, _shadeIn = .5, _shadeOut = .36;
+
+  /// The longest step an animation takes in one frame. After a slow frame it
+  /// carries on from where it was instead of jumping ahead.
+  static const _longestStep = 1 / 30;
 
   late final Ticker _ticker;
   Duration _lastTick = Duration.zero;
@@ -72,15 +80,15 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
   /// Repaints the light on every frame without rebuilding the card.
   final _frame = ValueNotifier<double>(0);
 
-  late final _scrim = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 520));
-  late final _glide = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 460), value: 1);
-  late final _card = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 620),
-    reverseDuration: const Duration(milliseconds: 170),
-  );
+  /// Everything moves on this one clock. 0 is gone and 1 is fully there.
+  final _card = ValueNotifier<double>(0);
+  double _shade = 0;
+  bool _cardOpen = false;
+  final _light = _Light();
+
+  /// Whether the page below has come to rest, so the tour can begin.
+  bool _started = false;
+  bool _gone = false;
 
   var _stage = _Stage.seeking;
 
@@ -96,8 +104,8 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
   double _stillSince = 0;
   bool _scrolled = false;
 
-  /// The light glides from [_from] to [_to]. Null means no light.
-  Rect? _from, _to;
+  /// Where the light belongs. Null means no light.
+  Rect? _to;
 
   /// Whether the lit place takes taps in this step.
   bool _tappable = false;
@@ -122,7 +130,6 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     _ticker = createTicker(_tick)..start();
-    _scrim.forward();
   }
 
   @override
@@ -135,8 +142,6 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
   void dispose() {
     _ticker.dispose();
     _frame.dispose();
-    _scrim.dispose();
-    _glide.dispose();
     _card.dispose();
     super.dispose();
   }
@@ -144,6 +149,11 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
   void _tick(Duration now) {
     final dt = (now - _lastTick).inMicroseconds / 1e6;
     _lastTick = now;
+    if (_gone) return;
+    if (!_started) {
+      if (!_homeAtRest) return;
+      setState(() => _started = true);
+    }
     _inStage += dt;
     _sinceMiss += dt;
 
@@ -153,7 +163,7 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
       case _Stage.shown:
         _follow();
       case _Stage.tapped:
-        if (_inStage >= _reactFor && _hasReacted) {
+        if (_inStage >= _reactFor && _hasReacted && _card.value == 0) {
           _next();
         } else if (_inStage >= _tapFailedAfter) {
           // The button did not take the tap: ask again.
@@ -162,8 +172,31 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
       case _Stage.done:
         break;
     }
-    _frame.value += dt;
+    _animate(math.min(dt, _longestStep));
   }
+
+  /// Nothing moves while the page with the tabs is still sliding or fading in.
+  bool get _homeAtRest => widget.home.animation?.isCompleted ?? true;
+
+  void _animate(double dt) {
+    double toward(double value, bool up, double rise, double fall) =>
+        _reduceMotion
+            ? (up ? 1 : 0)
+            : (value + (up ? dt / rise : -dt / fall)).clamp(0.0, 1.0);
+
+    _card.value = toward(_card.value, _cardOpen, _cardIn, _cardOut);
+    _shade = toward(_shade, _stage != _Stage.done, _shadeIn, _shadeOut);
+    _light.move(_to, _reduceMotion ? null : dt);
+    _frame.value += dt;
+
+    if (_stage == _Stage.done && _shade == 0) {
+      _gone = true;
+      widget.onGone();
+    }
+  }
+
+  /// Time to see what a tap did: a verse changes, or a heart fills.
+  double get _reactFor => _step.action == TourAction.tryIt ? .4 : 0;
 
   void _enter(_Stage stage) {
     _stage = stage;
@@ -197,14 +230,30 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
   }
 
   void _seek(double dt) {
+    // The next card is laid out while none is visible, so that no frame of its
+    // entrance has to wait for that.
+    if (_onCard != _index && _card.value == 0) {
+      setState(() {
+        _onCard = _index;
+        _hint = _step.action != TourAction.read && !_wouldUnsave;
+        _button = !_leadsSomewhere;
+      });
+      return;
+    }
+    final ready = _onCard == _index && _inStage >= _seekAtLeast;
     if (_step.spots.isEmpty) {
-      if (_inStage >= _seekAtLeast) _show(null);
+      _to = null;
+      if (ready) _show(null);
       return;
     }
     final rect = _measure();
-    if (rect != null && !_scrolled) {
-      _scrolled = true;
-      if (_step.onPage) _scrollTo(_step.spots.first);
+    if (rect != null) {
+      // The light sets off at once and follows the place if it still moves.
+      _to = rect;
+      if (!_scrolled) {
+        _scrolled = true;
+        if (_step.onPage) _scrollTo(_step.spots.first);
+      }
     }
     if (rect != _seen) {
       _seen = rect;
@@ -215,9 +264,7 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
     final found = rect != null && _stillSince >= _stillFor;
     // Never leave the reader in the dark: without its place, the step is still
     // explained in the middle of the screen.
-    if (_inStage >= _seekAtLeast && found || _inStage >= _giveUpAfter) {
-      _show(rect);
-    }
+    if (ready && (found || _inStage >= _giveUpAfter)) _show(rect);
   }
 
   void _scrollTo(TourSpot spot) {
@@ -270,38 +317,24 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
   }
 
   void _show(Rect? rect) {
-    final light = _light;
     setState(() {
       _enter(_Stage.shown);
       _onCard = _index;
-      _from = light;
       _to = rect;
       _tappable =
           rect != null && _step.action != TourAction.read && !_wouldUnsave;
       _hint = _tappable;
       _button = !_leadsSomewhere || rect == null;
       _anchor = rect;
+      _cardOpen = true;
     });
-    if (_reduceMotion) {
-      _glide.value = 1;
-      _card.value = 1;
-    } else {
-      _glide.forward(from: 0);
-      _card.forward(from: 0);
-    }
-  }
-
-  void _hideCard() {
-    if (_reduceMotion) {
-      _card.value = 0;
-    } else {
-      _card.reverse();
-    }
   }
 
   void _onTap() {
-    setState(() => _enter(_Stage.tapped));
-    _hideCard();
+    setState(() {
+      _enter(_Stage.tapped);
+      _cardOpen = false;
+    });
   }
 
   void _onMiss() {
@@ -333,8 +366,8 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
       _stillSince = 0;
       _scrolled = false;
       _tappable = false;
+      _cardOpen = false;
     });
-    _hideCard();
     if (closePage) _closePages();
   }
 
@@ -347,23 +380,14 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
   /// Ends the tour from any step.
   void _finish() {
     if (_stage == _Stage.done) return;
-    final light = _light;
     setState(() {
       _enter(_Stage.done);
-      _from = light;
       _to = null;
       _tappable = false;
+      _cardOpen = false;
     });
-    _hideCard();
     _closePages();
     widget.onFinished();
-    if (_reduceMotion) {
-      _scrim.value = 0;
-      widget.onGone();
-      return;
-    }
-    _glide.forward(from: 0);
-    _scrim.reverse().then((_) => widget.onGone());
   }
 
   /// The system back button while the tabs are in front.
@@ -371,16 +395,9 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
 
   // Drawing -------------------------------------------------------------------
 
-  /// Where the light is right now. It opens from, and closes to, a point.
-  Rect? get _light {
-    final from = _from, to = _to;
-    if (from == null && to == null) return null;
-    Rect point(Rect rect) =>
-        Rect.fromCenter(center: rect.center, width: 0, height: 0);
-    final t = Curves.easeInOutCubic.transform(_glide.value);
-    final light = Rect.lerp(from ?? point(to!), to ?? point(from!), t)!;
-    return light.width < 1 ? null : light;
-  }
+  /// Where the light is right now.
+  @visibleForTesting
+  Rect? get light => _light.rect;
 
   @override
   Widget build(BuildContext context) {
@@ -402,7 +419,8 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
             child: CustomPaint(painter: _LightPainter(this, dark: dark)),
           ),
         ),
-        CustomSingleChildLayout(
+        if (_started)
+          CustomSingleChildLayout(
           delegate: _CardPlace(
             light: _anchor,
             safe: media.viewPadding,
@@ -428,6 +446,56 @@ class AppTourState extends State<AppTour> with TickerProviderStateMixin {
         ),
       ],
     );
+  }
+}
+
+/// The lit area. Each edge moves like a damped spring, so it sets off and lands
+/// softly, and can be sent somewhere else at any moment without a jolt.
+class _Light {
+  static const _stiffness = 13.0;
+
+  /// Left, top, right and bottom, with their speeds.
+  final _at = List.filled(4, 0.0), _speed = List.filled(4, 0.0);
+  bool _on = false;
+
+  Rect? get rect => _on && _at[2] - _at[0] >= 1 && _at[3] - _at[1] >= 1
+      ? Rect.fromLTRB(_at[0], _at[1], _at[2], _at[3])
+      : null;
+
+  /// Moves towards [target] for [dt] seconds, or straight there if it is null.
+  /// The light opens from a point, and without a target closes to one.
+  void move(Rect? target, double? dt) {
+    if (target == null && !_on) return;
+    if (dt == null) {
+      _on = target != null;
+      if (target != null) _set(target);
+      return;
+    }
+    if (!_on) {
+      _on = true;
+      _set(Rect.fromCenter(center: target!.center, width: 0, height: 0));
+    }
+    final x = (_at[0] + _at[2]) / 2, y = (_at[1] + _at[3]) / 2;
+    final goal = target == null
+        ? [x, y, x, y]
+        : [target.left, target.top, target.right, target.bottom];
+    final decay = math.exp(-_stiffness * dt);
+    var resting = true;
+    for (var i = 0; i < 4; i++) {
+      final off = _at[i] - goal[i];
+      final pull = (_speed[i] + _stiffness * off) * dt;
+      _speed[i] = (_speed[i] - _stiffness * pull) * decay;
+      _at[i] = goal[i] + (off + pull) * decay;
+      if ((_at[i] - goal[i]).abs() > .1 || _speed[i].abs() > 2) resting = false;
+    }
+    if (!resting) return;
+    _on = target != null;
+    if (target != null) _set(target);
+  }
+
+  void _set(Rect rect) {
+    _at.setAll(0, [rect.left, rect.top, rect.right, rect.bottom]);
+    _speed.fillRange(0, 4, 0);
   }
 }
 
@@ -510,12 +578,12 @@ class _LightPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final screen = Offset.zero & size;
-    final shade = Curves.easeOut.transform(tour._scrim.value);
+    final shade = Curves.easeInOut.transform(tour._shade);
     final scrim = Paint()
       ..color =
           const Color(0xFF0E0B08).withValues(alpha: (dark ? .8 : .66) * shade);
 
-    final light = tour._light;
+    final light = tour._light.rect;
     if (light == null) {
       canvas.drawRect(screen, scrim);
       return;
@@ -533,13 +601,7 @@ class _LightPainter extends CustomPainter {
           rect, Radius.circular(math.min(rect.shortestSide / 2, 16 + grow)));
     }
 
-    canvas.drawPath(
-      Path()
-        ..fillType = PathFillType.evenOdd
-        ..addRect(screen)
-        ..addRRect(shape(0)),
-      scrim,
-    );
+    canvas.drawDRRect(RRect.fromRectAndRadius(screen, Radius.zero), shape(0), scrim);
 
     // The surroundings are dark in both themes, so the night accent fits both.
     final color = AppColors.dark.accent;
@@ -564,7 +626,9 @@ class _LightPainter extends CustomPainter {
     } else if (tour._tappable && !tour._reduceMotion) {
       for (final delay in const [0.0, .5]) {
         final t = (tour._frame.value / 1.9 + delay) % 1.0;
-        ring(20 * Curves.easeOut.transform(t), .7 * (1 - t), 1.6);
+        // They grow out of nothing and arrive together with the card.
+        final alpha = .7 * (1 - t) * math.min(1, t * 8) * tour._card.value;
+        ring(20 * Curves.easeOut.transform(t), alpha, 1.6);
       }
     }
   }
@@ -617,8 +681,8 @@ class _TourCard extends StatelessWidget {
   final TourStep step;
   final int index;
   final bool hr;
-  final Animation<double> entrance;
-  final ValueNotifier<double> time;
+  final ValueListenable<double> entrance;
+  final ValueListenable<double> time;
   final bool reduceMotion;
   final bool tapHint;
   final bool button;
@@ -638,28 +702,6 @@ class _TourCard extends StatelessWidget {
     required this.onSkip,
   });
 
-  /// Lets a line rise into place, a little after the one before it.
-  Widget _rise(double start, Widget child) {
-    final curve = CurveTween(
-        curve: Interval(start, math.min(1, start + .55),
-            curve: Curves.easeOutCubic));
-    return AnimatedBuilder(
-      animation: entrance,
-      child: child,
-      builder: (context, child) {
-        // Going out, the whole card fades at once.
-        final t = entrance.status == AnimationStatus.reverse
-            ? 1.0
-            : curve.transform(entrance.value);
-        return Opacity(
-          opacity: t,
-          child: Transform.translate(
-              offset: Offset(0, 12 * (1 - t)), child: child),
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -670,7 +712,7 @@ class _TourCard extends StatelessWidget {
     final card = Material(
       color: colors.bg,
       // Lifts the card off a lit page, which has the same colour.
-      elevation: 14,
+      elevation: 10,
       shadowColor: Colors.black,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
@@ -682,17 +724,17 @@ class _TourCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TweenAnimationBuilder<double>(
-            tween: Tween(end: (index + 1) / tourSteps.length),
-            duration: reduceMotion
-                ? Duration.zero
-                : const Duration(milliseconds: 600),
-            curve: Curves.easeOutCubic,
-            builder: (context, value, _) => LinearProgressIndicator(
-              value: value,
-              minHeight: 3,
-              backgroundColor: colors.line,
-              valueColor: AlwaysStoppedAnimation(colors.accent),
+          // Grows by one step as the card appears.
+          RepaintBoundary(
+            child: ValueListenableBuilder<double>(
+              valueListenable: entrance,
+              builder: (context, t, _) => LinearProgressIndicator(
+                value: (index + Curves.easeInOut.transform(t)) /
+                    tourSteps.length,
+                minHeight: 3,
+                backgroundColor: colors.line,
+                valueColor: AlwaysStoppedAnimation(colors.accent),
+              ),
             ),
           ),
           Flexible(
@@ -704,15 +746,17 @@ class _TourCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (first || last) ...[
+                    // Already finished: drawing it stroke by stroke takes too
+                    // much of each frame while the card is moving.
                     const Center(
-                      child:
-                          SizedBox(width: 190, child: PenDrawing(novenaDove)),
+                      child: SizedBox(
+                        width: 190,
+                        child: PenDrawing(novenaDove, drawn: true),
+                      ),
                     ),
                     const SizedBox(height: 14),
                   ],
-                  _rise(
-                    .05,
-                    Text(
+                  Text(
                       step.chapter.by(hr),
                       style: theme.textTheme.labelSmall?.copyWith(
                         fontSize: 11,
@@ -721,11 +765,8 @@ class _TourCard extends StatelessWidget {
                         color: colors.accent,
                       ),
                     ),
-                  ),
                   const SizedBox(height: 6),
-                  _rise(
-                    .13,
-                    Semantics(
+                  Semantics(
                       header: true,
                       child: Text(
                         step.title.by(hr),
@@ -733,11 +774,8 @@ class _TourCard extends StatelessWidget {
                             ?.copyWith(fontSize: 25, height: 1.15),
                       ),
                     ),
-                  ),
                   const SizedBox(height: 8),
-                  _rise(
-                    .22,
-                    Text(
+                  Text(
                       step.body.by(hr),
                       style: theme.textTheme.labelLarge?.copyWith(
                         fontSize: 15,
@@ -745,10 +783,9 @@ class _TourCard extends StatelessWidget {
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                  ),
                   if (tapHint) ...[
                     const SizedBox(height: 12),
-                    _rise(.34, _hint(theme, colors)),
+                    _hint(theme, colors),
                   ],
                 ],
               ),
@@ -799,30 +836,38 @@ class _TourCard extends StatelessWidget {
     return Semantics(
       container: true,
       liveRegion: true,
-      child: FadeTransition(
-        opacity: entrance.drive(
-            CurveTween(curve: const Interval(0, .5, curve: Curves.easeOut))),
-        child: ScaleTransition(
-          scale: entrance.drive(Tween(begin: .95, end: 1.0)
-              .chain(CurveTween(curve: Curves.easeOutCubic))),
-          child: card,
-        ),
+      child: AnimatedBuilder(
+        animation: entrance,
+        // Painted once; the entrance only moves and fades the finished picture.
+        // It never scales, because that redraws the letters on every frame.
+        child: RepaintBoundary(child: card),
+        builder: (context, child) {
+          final t = Curves.easeOutCubic.transform(entrance.value);
+          return Opacity(
+            opacity: t,
+            child: Transform.translate(
+                offset: Offset(0, 18 * (1 - t)), child: child),
+          );
+        },
       ),
     );
   }
 
   Widget _hint(ThemeData theme, AppColors colors) => Row(
         children: [
-          AnimatedBuilder(
+          // Bobs in a layer of its own, or the whole card would be repainted.
+          RepaintBoundary(
+              child: AnimatedBuilder(
             animation: time,
-            child:
-                Icon(Icons.touch_app_outlined, size: 20, color: colors.accent),
+            child: RepaintBoundary(
+                child: Icon(Icons.touch_app_outlined,
+                    size: 20, color: colors.accent)),
             builder: (context, child) => Transform.translate(
               offset:
                   Offset(0, reduceMotion ? 0 : 2.5 * math.sin(time.value * 5)),
               child: child,
             ),
-          ),
+          )),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
