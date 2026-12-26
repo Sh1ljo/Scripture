@@ -16,6 +16,8 @@ enum TourSpot {
   planActions,
   bibleSearch,
   bibleBooks,
+  bibleStories,
+  storyPictures,
   savedVerses,
   prayerKinds,
   prayerList,

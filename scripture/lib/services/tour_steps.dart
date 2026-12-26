@@ -231,6 +231,26 @@ const tourSteps = <TourStep>[
     ),
     spots: [TourSpot.bibleBooks],
   ),
+  TourStep(
+    chapter: _bible,
+    title: L10nText('Crtane priče', 'Drawn stories'),
+    body: L10nText(
+      'Priče iz Biblije u crtežima, od Noe do uskrsnog jutra. Dodirni jednu.',
+      'Bible stories in drawings, from Noah to Easter morning. Tap one.',
+    ),
+    spots: [TourSpot.bibleStories],
+    action: TourAction.openPage,
+  ),
+  TourStep(
+    chapter: _bible,
+    title: L10nText('Crta se pred tobom', 'Drawn before your eyes'),
+    body: L10nText(
+      'Svaka slika nastaje potez po potez. Povuci u stranu za sljedeću, a dodirni redak ispod priče da ga otvoriš u Bibliji.',
+      'Each picture appears stroke by stroke. Swipe for the next one, or tap the verse below the story to open it in the Bible.',
+    ),
+    spots: [TourSpot.storyPictures],
+    onPage: true,
+  ),
 
   // Saved
   TourStep(

@@ -273,7 +273,11 @@ class _BibleScreenState extends State<BibleScreen> {
       padding: EdgeInsets.zero,
       children: [
         // The stories run to the edges of the screen; the books keep a margin.
-        if (_searchController.text.trim().isEmpty) _stories(theme, hr),
+        if (_searchController.text.trim().isEmpty)
+          TourTarget(
+            spot: TourSpot.bibleStories,
+            child: _stories(theme, hr),
+          ),
         for (final row in books)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),

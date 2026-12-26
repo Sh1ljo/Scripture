@@ -14,6 +14,7 @@ import 'package:scripture/screens/bible_screen.dart';
 import 'package:scripture/screens/calendar_screen.dart';
 import 'package:scripture/screens/main_shell.dart';
 import 'package:scripture/screens/prayers_screen.dart';
+import 'package:scripture/screens/story_screen.dart';
 import 'package:scripture/services/tour_steps.dart';
 import 'package:scripture/theme/app_theme.dart';
 import 'package:scripture/widgets/app_tour.dart';
@@ -82,6 +83,7 @@ void main() {
 
   late _Verses verses;
   late _Favorites favorites;
+  late List<Map<String, Object>> books;
 
   // The real letters: the test font is much wider and would not fit a small
   // screen.
@@ -101,17 +103,27 @@ void main() {
   setUpAll(() => databaseFactory = databaseFactorySqflitePlugin);
   setUp(() {
     SharedPreferences.setMockInitialValues({AppTour.pendingPreference: true});
+    books = [
+      for (var i = 1; i <= 66; i++)
+        {
+          'book_number': i,
+          'book_name_en': 'Book $i',
+          'book_name_hr': 'Knjiga $i',
+        },
+    ];
     messenger.setMockMethodCallHandler(secureScreen, (_) async => null);
     messenger.setMockMethodCallHandler(database, (call) async {
       return switch (call.method) {
         'getDatabasesPath' => 'test_database',
         'databaseExists' => true,
         'openDatabase' => 1,
-        'query' => call.arguments['sql'] == 'PRAGMA user_version'
-            ? [
+        'query' => switch (call.arguments['sql'] as String) {
+            'PRAGMA user_version' => [
                 {'user_version': 1}
-              ]
-            : [],
+              ],
+            final sql when sql.contains('SELECT DISTINCT book_number') => books,
+            _ => [],
+          },
         'execute' || 'closeDatabase' => null,
         _ => throw UnsupportedError(call.method),
       };
@@ -297,6 +309,41 @@ void main() {
     expect(find.text(tourSteps[calendar + 1].title.hr), findsOneWidget);
   });
 
+  testWidgets('opens a drawn story and closes it again', (tester) async {
+    await open(tester);
+    final stories =
+        tourSteps.indexWhere((s) => s.spots.contains(TourSpot.bibleStories));
+    for (final step in tourSteps.take(stories)) {
+      await follow(tester, step);
+    }
+    // Dragging down or up must not carry the lit stories away.
+    final place = TourTarget.rectOf(TourSpot.bibleStories);
+    await tester.dragFrom(placeOf(tourSteps[stories]), const Offset(0, -200));
+    await _settle(tester);
+    expect(TourTarget.rectOf(TourSpot.bibleStories), place);
+    expect(find.byType(StoryScreen), findsNothing);
+
+    await follow(tester, tourSteps[stories]);
+    expect(find.byType(StoryScreen), findsOneWidget);
+    await follow(tester, tourSteps[stories + 1]);
+    expect(find.byType(StoryScreen), findsNothing);
+    expect(find.text(tourSteps[stories + 2].title.hr), findsOneWidget);
+  });
+
+  testWidgets('finds the stories even if the list was scrolled before',
+      (tester) async {
+    await open(tester, withTour: false);
+    await tester.tap(find.text('BIBLIJA').last);
+    await _settle(tester);
+    await tester.dragFrom(const Offset(195, 700), const Offset(0, -600));
+    await _settle(tester);
+
+    MainShell.startTour(tester.element(find.byType(BibleScreen)));
+    await _settle(tester);
+    await walk(tester, hr: true);
+    await expectFinished(tester);
+  });
+
   testWidgets('starts again from the settings', (tester) async {
     await open(tester, withTour: false);
     expect(find.byType(AppTour), findsNothing);
@@ -351,6 +398,8 @@ void main() {
   });
 
   testWidgets('swiping sideways turns to the next tab', (tester) async {
+    // Without books there is no row of stories, which takes the swipe itself.
+    books = [];
     await open(tester, withTour: false);
     int tab() => tester
         .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))

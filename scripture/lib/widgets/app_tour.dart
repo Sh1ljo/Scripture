@@ -349,7 +349,8 @@ class AppTourState extends State<AppTour> with SingleTickerProviderStateMixin {
     if (_index == tourSteps.length - 1) {
       _finish();
     } else {
-      _next();
+      // Here a page that a tap should have opened never did: skip its steps.
+      _next(leavePage: _step.action == TourAction.openPage);
     }
   }
 
@@ -535,6 +536,16 @@ class _RenderTapGate extends RenderBox {
 
   PointerDownEvent? _down;
 
+  /// Takes vertical drags away from the page below, or a list there could be
+  /// scrolled until the lit place is gone. Sideways a row may still scroll.
+  final _hold = VerticalDragGestureRecognizer()..onStart = (_) {};
+
+  @override
+  void dispose() {
+    _hold.dispose();
+    super.dispose();
+  }
+
   @override
   bool get sizedByParent => true;
 
@@ -553,6 +564,7 @@ class _RenderTapGate extends RenderBox {
     if (event is PointerDownEvent) {
       if (open?.contains(entry.localPosition) ?? false) {
         _down = event;
+        _hold.addPointer(event);
       } else {
         onMiss();
       }

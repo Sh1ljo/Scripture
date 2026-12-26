@@ -8,6 +8,7 @@ import '../services/haptics.dart';
 import '../theme/app_theme.dart';
 import '../widgets/pen_drawing.dart';
 import '../widgets/sketch_border.dart';
+import '../widgets/tour_target.dart';
 import 'reader_screen.dart';
 
 /// Tells a story one drawing at a time. Each drawing makes itself when its page
@@ -87,14 +88,17 @@ class _StoryScreenState extends State<StoryScreen> {
         child: Column(
           children: [
             Expanded(
-              child: PageView.builder(
-                controller: _pages,
-                itemCount: _scenes.length,
-                onPageChanged: (page) => setState(() => _page = page),
-                itemBuilder: (_, i) => _ScenePage(
-                  scene: _scenes[i],
-                  hr: hr,
-                  onRead: () => _openBible(_scenes[i]),
+              child: TourTarget(
+                spot: TourSpot.storyPictures,
+                child: PageView.builder(
+                  controller: _pages,
+                  itemCount: _scenes.length,
+                  onPageChanged: (page) => setState(() => _page = page),
+                  itemBuilder: (_, i) => _ScenePage(
+                    scene: _scenes[i],
+                    hr: hr,
+                    onRead: () => _openBible(_scenes[i]),
+                  ),
                 ),
               ),
             ),

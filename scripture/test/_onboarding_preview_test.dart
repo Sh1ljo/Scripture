@@ -39,8 +39,7 @@ class _DailyVerseProvider extends VerseProvider {
 
 /// The ambient background drift repeats forever by design, so
 /// [WidgetTester.pumpAndSettle] never returns. Pump a fixed window instead —
-/// long enough to cover every finite transition (step glide 1800 ms,
-/// entrance reveals 720 ms).
+/// long enough to cover the entrance reveals (720 ms).
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 40; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -72,11 +71,6 @@ Future<void> _open(WidgetTester tester,
   await settle(tester);
 }
 
-Future<void> _tap(WidgetTester tester, String text) async {
-  await tester.tap(find.text(text));
-  await settle(tester);
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const databaseChannel = MethodChannel('com.tekartik.sqflite');
@@ -103,42 +97,24 @@ void main() {
   });
   tearDown(() => messenger.setMockMethodCallHandler(databaseChannel, null));
 
-  testWidgets('light pages', (tester) async {
+  testWidgets('light', (tester) async {
     await _open(tester, dark: false);
     await expectLater(find.byType(OnboardingScreen),
         matchesGoldenFile('goldens_preview/light_p1.png'));
-    await _tap(tester, 'Preskoči');
-    await expectLater(find.byType(OnboardingScreen),
-        matchesGoldenFile('goldens_preview/light_p2.png'));
-    await _tap(tester, 'Nastavi');
-    await expectLater(find.byType(OnboardingScreen),
-        matchesGoldenFile('goldens_preview/light_p3.png'));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('dark pages', (tester) async {
+  testWidgets('dark', (tester) async {
     await _open(tester, dark: true);
     await expectLater(find.byType(OnboardingScreen),
         matchesGoldenFile('goldens_preview/dark_p1.png'));
-    await _tap(tester, 'Preskoči');
-    await expectLater(find.byType(OnboardingScreen),
-        matchesGoldenFile('goldens_preview/dark_p2.png'));
-    await _tap(tester, 'Nastavi');
-    await expectLater(find.byType(OnboardingScreen),
-        matchesGoldenFile('goldens_preview/dark_p3.png'));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('small screen pages', (tester) async {
+  testWidgets('small screen', (tester) async {
     await _open(tester, dark: false, size: const Size(320, 568));
     await expectLater(find.byType(OnboardingScreen),
         matchesGoldenFile('goldens_preview/small_p1.png'));
-    await _tap(tester, 'Preskoči');
-    await expectLater(find.byType(OnboardingScreen),
-        matchesGoldenFile('goldens_preview/small_p2.png'));
-    await _tap(tester, 'Nastavi');
-    await expectLater(find.byType(OnboardingScreen),
-        matchesGoldenFile('goldens_preview/small_p3.png'));
     expect(tester.takeException(), isNull);
   });
 }

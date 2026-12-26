@@ -48,6 +48,9 @@ class _MainShellState extends State<MainShell>
   final _pages = PageController(initialPage: AppTab.verse);
 
   OverlayEntry? _tour;
+
+  /// How many tours have run.
+  int _tours = 0;
   final _tourKey = GlobalKey<AppTourState>();
 
   @override
@@ -100,7 +103,10 @@ class _MainShellState extends State<MainShell>
         onGone: _removeTour,
       ),
     );
-    setState(() => _tour = tour);
+    setState(() {
+      _tour = tour;
+      _tours++;
+    });
     Overlay.of(context, rootOverlay: true).insert(tour);
   }
 
@@ -112,13 +118,15 @@ class _MainShellState extends State<MainShell>
     if (mounted) setState(() => _tour = null);
   }
 
-  static const _screens = [
-    TodayScreen(),
-    VerseScreen(),
-    BibleScreen(),
-    SavedScreen(),
-    PrayersScreen(),
-  ];
+  List<Widget> get _screens => [
+        const TodayScreen(),
+        const VerseScreen(),
+        // Starts afresh with every tour: after a search or further down the
+        // list, the places the tour points at would be missing.
+        BibleScreen(key: ValueKey(_tours)),
+        const SavedScreen(),
+        const PrayersScreen(),
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -148,8 +156,8 @@ class _MainShellState extends State<MainShell>
               // Builds the tabs on both sides ahead, so a swipe is smooth.
               allowImplicitScrolling: true,
               children: [
-                for (var i = 0; i < _screens.length; i++)
-                  _KeptTab(active: i == _index, child: _screens[i]),
+                for (final (i, screen) in _screens.indexed)
+                  _KeptTab(active: i == _index, child: screen),
               ],
             )),
         bottomNavigationBar: Container(

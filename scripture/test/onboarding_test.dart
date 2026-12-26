@@ -35,7 +35,7 @@ class _DailyVerseProvider extends VerseProvider {
 /// The ambient background drift repeats forever by design, so
 /// [WidgetTester.pumpAndSettle] never returns (it timed out on every test
 /// here). Pump a fixed window instead — long enough to cover every finite
-/// transition (step glide 1800 ms, entrance reveals 720 ms, routes 440 ms).
+/// transition (entrance reveals 720 ms, routes 440 ms).
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 40; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -108,7 +108,7 @@ void main() {
   });
   tearDown(() => messenger.setMockMethodCallHandler(databaseChannel, null));
 
-  testWidgets('saves the name and language only after the final step',
+  testWidgets('saves the name and language and goes straight into the app',
       (tester) async {
     final settings = SettingsProvider();
     addTearDown(settings.dispose);
@@ -125,19 +125,11 @@ void main() {
     await _tapText(tester, 'Hrvatski');
     await tester.enterText(find.byType(TextField), '  Željka  ');
     await tester.pump();
-    await _tapText(tester, 'Nastavi');
-    expect(find.textContaining('Bok, Željka.'), findsOneWidget);
-    await _tapText(tester, 'Natrag');
-    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
-        '  Željka  ');
-
-    await _tapText(tester, 'Nastavi');
-    await _tapText(tester, 'Nastavi');
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool(OnboardingScreen.completedPreference), isNull);
     expect(settings.displayName, isEmpty);
 
-    await _tapText(tester, 'Otvori Scripture');
+    await _tapText(tester, 'Nastavi');
     expect(find.byType(MainShell), findsOneWidget);
     expect(prefs.getBool(AppTour.pendingPreference), isTrue);
     expect(find.text('Bok, Željka.'), findsOneWidget);
@@ -150,7 +142,7 @@ void main() {
     expect(reloaded.displayName, 'Željka');
   });
 
-  testWidgets('supports the keyboard and skipping on a small screen',
+  testWidgets('supports the keyboard on a small screen',
       (tester) async {
     final settings = SettingsProvider();
     addTearDown(settings.dispose);
@@ -168,9 +160,7 @@ void main() {
 
     tester.view.resetViewInsets();
     await settle(tester);
-    await _tapText(tester, 'Preskoči');
-    expect(find.text('Riječ za danas.'), findsOneWidget);
-    expect(find.textContaining('Bok,'), findsNothing);
+    expect(find.text('Preskoči').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -181,9 +171,11 @@ void main() {
     addTearDown(settings.dispose);
     await _openOnboarding(tester, settings);
 
+    // Skipping drops a name that was already typed.
+    await tester.enterText(find.byType(TextField), 'Iva');
     await _tapText(tester, 'Preskoči');
-    await _tapText(tester, 'Nastavi');
-    await _tapText(tester, 'Otvori Scripture');
+    expect(find.byType(MainShell), findsOneWidget);
+    expect(settings.displayName, isEmpty);
     // The tour of the app begins; it is tested in app_tour_test.dart.
     expect(find.text('Prošećimo aplikacijom'), findsOneWidget);
     await _tapText(tester, 'Preskoči');
