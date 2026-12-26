@@ -258,7 +258,7 @@ const camel = [
 ];
 
 /// Heads face right and are placed by their middle.
-const maryHead = [
+const womanHead = [
   PenStroke(
     'M-3 -10C3 -11 7 -7 7 -2L9 2L7 3C7 7 4 10 0 9C-4 8 -6 4 -6 -2Z',
     width: 1,
@@ -272,6 +272,10 @@ const maryHead = [
     paper: true,
   ),
   PenStroke.hatch('M-15 -2L-8 0L-4 12L0 20L-8 25L-21 24Z', 2.2, -42),
+];
+
+const maryHead = [
+  ...womanHead,
   PenStroke('O0 0 16', width: .9, accent: true, alpha: .8),
 ];
 
@@ -1076,4 +1080,170 @@ const lantern = [
     accent: true,
     tint: .3,
   ),
+];
+
+/// With a long beard, for Noah and Moses.
+const elderHead = [
+  PenStroke(
+    'M-4 -10C3 -11 7 -7 6 -2L8 1L6 2C6 6 3 9 -1 8C-5 7 -7 2 -7 -3Z',
+    width: 1,
+    paper: true,
+  ),
+  PenStroke(
+    'M6 -7C4 -15 -8 -16 -12 -8C-15 0 -13 8 -17 16C-13 19 -8 17 -5 11C-7 4 -5'
+    ' -4 6 -7Z',
+    width: 1.2,
+    paper: true,
+  ),
+  PenStroke(
+    'M-2 -12C-8 -8 -8 4 -12 15M1 -11C-4 -8 -6 -3 -6 4',
+    width: .8,
+    alpha: .55,
+  ),
+  PenStroke(
+    'M6 2C10 9 10 20 5 29C-1 25 -6 17 -6 8C-6 5 -5 3 -5 0C-3 6 2 6 6 2Z',
+    width: 1,
+    paper: true,
+  ),
+  PenStroke(
+    'M3 7C5 13 6 19 5 25M-1 8C0 14 1 19 3 23M-4 7C-4 12 -2 16 0 19',
+    width: .8,
+    alpha: .6,
+  ),
+  PenStroke('M1 -3C2 -2 3 -2 4 -3', width: .8),
+];
+
+/// Like [manStanding], but with folded hands and no staff.
+const standing = [
+  PenStroke(
+    'M-14 -5L-20 -1L-11 1L-6 -4M10 -5L12 0L21 0L16 -5',
+    width: 1.1,
+    paper: true,
+  ),
+  PenStroke(
+    'M-5 -79C-14 -74 -15 -56 -15 -40C-16 -26 -20 -14 -25 -5C-12 1 6 1 20 -4'
+    'C17 -20 14 -40 12 -58C11 -68 9 -77 4 -80Z',
+    width: 1.3,
+    paper: true,
+  ),
+  PenStroke(
+    'M-14 -44C-6 -40 6 -40 13 -44M-14 -41C-6 -37 6 -37 13 -41',
+    width: .9,
+  ),
+  PenStroke(
+    'M-6 -37C-8 -24 -12 -14 -16 -5M2 -38C3 -24 2 -14 1 -3M8 -39C11 -26 13'
+    ' -16 14 -6',
+    width: .8,
+    alpha: .6,
+  ),
+  PenStroke.hatch('M-14 -39L-6 -37L-14 -4L-23 -6Z', 2.6, -48),
+  PenStroke(
+    'M-4 -75C-3 -63 3 -55 11 -55L18 -66L22 -64C22 -54 17 -46 11 -46C1 -46 -8'
+    ' -54 -10 -72',
+    width: 1.2,
+    paper: true,
+  ),
+  PenStroke.hatch('M-8 -66L-1 -57L10 -52L10 -47L0 -50Z', 2.4, -48),
+  PenStroke(
+    'M18 -66C18 -70 20 -73 23 -74C25 -71 24 -67 22 -64',
+    width: 1,
+    paper: true,
+  ),
+];
+
+/// Lying down, its face towards the reader.
+const lion = [
+  PenStroke(
+    'M-50 -8C-62 -8 -70 -16 -66 -25C-64 -29 -60 -27 -61 -23C-62 -17 -56 -14'
+    ' -48 -15',
+    width: 1.1,
+    paper: true,
+  ),
+  PenStroke(
+    'M-66 -25C-71 -28 -70 -35 -64 -36C-60 -33 -59 -28 -61 -24Z',
+    width: 1,
+    accent: true,
+    paper: true,
+    tint: .16,
+  ),
+  PenStroke(
+    'M-50 -2C-58 -12 -54 -30 -40 -34C-24 -38 -4 -36 10 -32L26 -10L26 1L-44 1'
+    'C-47 1 -49 0 -50 -2Z',
+    width: 1.3,
+    paper: true,
+  ),
+  PenStroke(
+    'M-46 0C-46 -14 -34 -20 -24 -14C-18 -10 -18 -4 -22 0M-24 1L-8 1C-4 0 -5'
+    ' -5 -10 -5L-20 -5',
+    width: 1.1,
+  ),
+  PenStroke.hatch('M-52 -12L-36 -16L-22 -14L4 -10L10 0L-44 0Z', 2.8, -48),
+  PenStroke(
+    'M8 -12L10 -4L34 -5C42 -5 44 1 38 2L6 2C0 2 -2 -8 2 -14Z',
+    width: 1.2,
+    paper: true,
+  ),
+  PenStroke('M35 -4L34 -1M39 -3L38 0', width: .8, alpha: .8),
+  PenStroke(
+    'M18 -66C24 -72 33 -69 35 -63C43 -63 48 -55 45 -48C51 -42 48 -33 41 -31'
+    'C40 -23 32 -19 26 -22C20 -16 10 -18 8 -25C0 -25 -5 -33 -1 -40C-6 -46'
+    ' -3 -55 4 -57C5 -65 12 -69 18 -66Z',
+    width: 1.2,
+    accent: true,
+    paper: true,
+    tint: .16,
+  ),
+  PenStroke(
+    'M8 -58L12 -53M2 -46L8 -44M3 -34L9 -36M12 -25L15 -31M26 -24L26 -28M38'
+    ' -33L34 -36M44 -47L37 -46M36 -60L32 -55M22 -66L22 -60',
+    width: .9,
+    accent: true,
+    alpha: .8,
+  ),
+  PenStroke(
+    'M12 -55C9 -60 14 -63 17 -58M29 -58C32 -63 37 -60 34 -55',
+    width: 1,
+    paper: true,
+  ),
+  PenStroke(
+    'M12 -48C13 -60 33 -60 34 -48C35 -42 31 -38 30 -34C28 -28 18 -28 16 -34'
+    'C15 -38 11 -42 12 -48Z',
+    width: 1.1,
+    paper: true,
+  ),
+  PenStroke(
+    'M15 -47C16 -45.5 18.5 -45.5 20 -47M26 -47C27.5 -45.5 30 -45.5 31 -47'
+    'M23 -37L23 -34C21 -32 19 -32 18 -33.5M23 -34C25 -32 27 -32 28 -33.5',
+    width: .9,
+  ),
+  PenStroke('M20 -40L26 -40L23 -36.5Z', solid: true),
+];
+
+/// In flight, facing right, placed by its middle.
+const dove = [
+  PenStroke(
+    'M-4 -3C-10 -14 -20 -22 -32 -24C-28 -18 -26 -16 -22 -14C-26 -14 -28 -14'
+    ' -30 -13C-24 -6 -16 -1 -7 1Z',
+    width: 1,
+    paper: true,
+  ),
+  PenStroke(
+    'M-36 8C-28 3 -20 1 -12 0C-6 -5 4 -8 12 -7C14 -12 21 -13 24 -8L29 -6L24'
+    ' -4C22 4 12 9 2 9C-6 9 -12 7 -18 6L-34 14L-31 9Z',
+    width: 1.1,
+    paper: true,
+  ),
+  PenStroke(
+    'M-4 -2C-6 -16 -2 -30 10 -40C12 -33 12 -30 11 -26C14 -29 16 -30 18 -31C20'
+    ' -20 16 -8 8 0Z',
+    width: 1.1,
+    paper: true,
+  ),
+  PenStroke(
+    'M0 -6C0 -16 4 -24 11 -29M5 -4C7 -12 11 -18 17 -23M-10 -3C-14 -8 -19 -12'
+    ' -24 -15',
+    width: .8,
+    alpha: .6,
+  ),
+  PenStroke('O20 -8 0.8', solid: true),
 ];

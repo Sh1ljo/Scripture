@@ -258,37 +258,41 @@ class _BibleScreenState extends State<BibleScreen> {
     final ntBooks =
         _filteredBooks.where((b) => (b['book_number'] as int) >= 40).toList();
 
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      children: [
-        if (_searchController.text.trim().isEmpty) _stories(theme, hr),
-        if (otBooks.isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.only(top: 16, bottom: 8),
-            child: Text(
-              hr ? 'STARI ZAVJET' : 'OLD TESTAMENT',
-              style: theme.textTheme.labelSmall?.copyWith(
-                letterSpacing: 3.0,
-                color: context.colors.muted,
-              ),
-            ),
-          ),
-          ...otBooks.map((b) => _bookTile(b, theme, hr)),
-        ],
-        if (ntBooks.isNotEmpty) ...[
-          Padding(
-            padding: const EdgeInsets.only(top: 24, bottom: 8),
-            child: Text(
-              hr ? 'NOVI ZAVJET' : 'NEW TESTAMENT',
-              style: theme.textTheme.labelSmall?.copyWith(
-                letterSpacing: 3.0,
-                color: context.colors.muted,
-              ),
-            ),
-          ),
-          ...ntBooks.map((b) => _bookTile(b, theme, hr)),
-        ],
+    final books = [
+      if (otBooks.isNotEmpty) ...[
+        _bookHeading(hr ? 'STARI ZAVJET' : 'OLD TESTAMENT', theme, top: 16),
+        ...otBooks.map((b) => _bookTile(b, theme, hr)),
       ],
+      if (ntBooks.isNotEmpty) ...[
+        _bookHeading(hr ? 'NOVI ZAVJET' : 'NEW TESTAMENT', theme, top: 24),
+        ...ntBooks.map((b) => _bookTile(b, theme, hr)),
+      ],
+    ];
+
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        // The stories run to the edges of the screen; the books keep a margin.
+        if (_searchController.text.trim().isEmpty) _stories(theme, hr),
+        for (final row in books)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: row,
+          ),
+      ],
+    );
+  }
+
+  Widget _bookHeading(String text, ThemeData theme, {required double top}) {
+    return Padding(
+      padding: EdgeInsets.only(top: top, bottom: 8),
+      child: Text(
+        text,
+        style: theme.textTheme.labelSmall?.copyWith(
+          letterSpacing: 3.0,
+          color: context.colors.muted,
+        ),
+      ),
     );
   }
 
@@ -298,7 +302,7 @@ class _BibleScreenState extends State<BibleScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 16, bottom: 12),
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
           child: Text(
             hr ? 'CRTANE PRIČE' : 'DRAWN STORIES',
             style: theme.textTheme.labelSmall?.copyWith(
@@ -307,25 +311,21 @@ class _BibleScreenState extends State<BibleScreen> {
             ),
           ),
         ),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          // Cards run to the edge of the screen, past the list's own margin.
-          clipBehavior: Clip.none,
-          child: Row(
-            children: [
-              for (final (i, story) in bibleStories.indexed)
-                Padding(
-                  // Room for the hatched shadow.
-                  padding: EdgeInsets.only(
-                      right: i == bibleStories.length - 1 ? 6 : 18, bottom: 10),
-                  child: StoryCard(
-                    story: story,
-                    hr: hr,
-                    seed: i + 1,
-                    onTap: () => _openStory(story),
-                  ),
-                ),
-            ],
+        SizedBox(
+          // Room for the hatched shadow.
+          height: StoryCard.heightOf(context) + 10,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
+            clipBehavior: Clip.none,
+            itemCount: bibleStories.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 18),
+            itemBuilder: (_, i) => StoryCard(
+              story: bibleStories[i],
+              hr: hr,
+              seed: i + 1,
+              onTap: () => _openStory(bibleStories[i]),
+            ),
           ),
         ),
       ],

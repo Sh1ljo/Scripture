@@ -1,6 +1,7 @@
 import 'dart:ui';
 import '../pen_drawing.dart';
 import 'story_figures.dart';
+import 'story_scenery.dart';
 
 const _twinkleS = PenMotion(turns: 3, fade: .6);
 
@@ -166,40 +167,6 @@ const _stormBoat = PenMotion(
   y: 226,
 );
 
-const _cloud = [
-  PenStroke(
-    'M-10 66C10 50 26 58 34 66C46 44 78 44 88 62C104 46 132 50 138 68C156 54'
-    ' 186 56 194 72C212 56 244 60 250 74C268 58 300 58 308 72C322 60 350'
-    ' 60 370 70',
-    width: 1.2,
-    alpha: .85,
-  ),
-  PenStroke(
-    'M20 40C34 26 58 28 66 40M150 38C164 22 192 24 202 38M270 40C284 28 306'
-    ' 28 314 40',
-    width: 1,
-    alpha: .5,
-  ),
-  PenStroke.hatch(
-    'M0 4L360 4L360 64L310 66L250 68L196 66L140 62L88 56L36 60L0 60Z',
-    4.2,
-    -28,
-    alpha: .4,
-  ),
-  PenStroke.hatch('M0 4L360 4L360 40L200 46L80 40L0 44Z', 6, 24, alpha: .3),
-];
-
-const _rain = [
-  PenStroke(
-    'M20 90L12 118M58 104L50 132M96 84L88 112M134 100L126 128M170 88L162 116'
-    'M212 104L204 132M250 86L242 114M288 100L280 128M326 88L318 116M352'
-    ' 108L344 136M36 150L28 178M80 164L72 192M322 156L314 184M276 146'
-    'L268 174',
-    width: .8,
-    alpha: .5,
-  ),
-];
-
 /// The storm.
 const stormWaves = PenDrawingData(
   size: Size(360, 344),
@@ -214,7 +181,7 @@ const stormWaves = PenDrawingData(
     ),
   ],
   figures: [
-    PenFigure(_cloud, motion: PenMotion(turns: 1, dx: 6)),
+    PenFigure(clouds, motion: PenMotion(turns: 1, dx: 6)),
     PenFigure(
       [
         PenStroke(
@@ -225,15 +192,15 @@ const stormWaves = PenDrawingData(
       ],
       motion: PenMotion(turns: 3, phase: .13, flash: true),
     ),
-    PenFigure(_rain, motion: PenMotion.fall(-28, 98, turns: 11)),
+    PenFigure(rain, motion: PenMotion.fall(-28, 98, turns: 11)),
     PenFigure(
-      _rain,
+      rain,
       x: 18,
       y: 26,
       motion: PenMotion.fall(-28, 98, turns: 11, phase: .33),
     ),
     PenFigure(
-      _rain,
+      rain,
       x: -14,
       y: 50,
       motion: PenMotion.fall(-28, 98, turns: 11, phase: .66),
@@ -371,9 +338,9 @@ const stormAsleep = PenDrawingData(
     PenLight(Offset(118, 232), 70, .16, from: .6),
   ],
   figures: [
-    PenFigure(_rain, motion: PenMotion.fall(-28, 98, turns: 11)),
+    PenFigure(rain, motion: PenMotion.fall(-28, 98, turns: 11)),
     PenFigure(
-      _rain,
+      rain,
       x: 18,
       y: -34,
       motion: PenMotion.fall(-28, 98, turns: 11, phase: .5),

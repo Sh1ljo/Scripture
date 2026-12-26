@@ -25,4 +25,4 @@ molitve nadahnute sljedećim izvorima.
 - Božićna devetnica, s velikim antifonama prevedenima s latinskoga. [A Manual of Prayers, 1889.](https://en.wikisource.org/wiki/O_Sapientia)
 - Devetnice Bezgrješnom Začeću, Mariji koja razvezuje čvorove, sv. Mihaelu, Gospi Žalosnoj, sv. Leopoldu Bogdanu Mandiću, sv. Nikoli Taveliću i sv. Ani: izvorne dnevne molitve. Životopisni podaci: [sv. Leopold](https://en.wikipedia.org/wiki/Leopold_Mandi%C4%87), [sv. Nikola Tavelić](https://en.wikipedia.org/wiki/Nicholas_Tavelic)
 - Crkveni kalendar (`church_feasts_data.dart`) i imendani (`name_days.dart`): izvorni tekstovi objašnjenja i vlastita lista imendana složena prema svecima dana. Službene liste imendana nema.
-- Crtane priče (`bible_stories.dart`): vlastito prepričavanje i vlastiti crteži prema Lk 2,1–14; Mt 2,1–11; Mk 4,35–41; Lk 15,3–7.
+- Crtane priče (`bible_stories.dart`): vlastito prepričavanje i vlastiti crteži prema Post 6–9; Izl 2–3, 14–15; 1 Sam 16–17; Dn 6; Jon 1–3; Lk 2,1–14; Mt 2,1–11; Mk 4,35–41; Lk 15,3–7; Lk 22–24; Iv 20,11–18.

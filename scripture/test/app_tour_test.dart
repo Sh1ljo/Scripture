@@ -10,8 +10,10 @@ import 'package:scripture/providers/prayers_provider.dart';
 import 'package:scripture/providers/reading_plan_provider.dart';
 import 'package:scripture/providers/settings_provider.dart';
 import 'package:scripture/providers/verse_provider.dart';
+import 'package:scripture/screens/bible_screen.dart';
 import 'package:scripture/screens/calendar_screen.dart';
 import 'package:scripture/screens/main_shell.dart';
+import 'package:scripture/screens/prayers_screen.dart';
 import 'package:scripture/services/tour_steps.dart';
 import 'package:scripture/theme/app_theme.dart';
 import 'package:scripture/widgets/app_tour.dart';
@@ -346,5 +348,35 @@ void main() {
     expect(find.text(tourSteps.first.title.hr), findsNothing);
     await _settle(tester);
     expect(find.text(tourSteps.first.title.hr), findsOneWidget);
+  });
+
+  testWidgets('swiping sideways turns to the next tab', (tester) async {
+    await open(tester, withTour: false);
+    int tab() => tester
+        .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))
+        .currentIndex;
+    Future<void> swipe(double dx) async {
+      await tester.fling(find.byType(PageView), Offset(dx, 0), 1200);
+      await _settle(tester);
+    }
+
+    expect(tab(), AppTab.verse);
+    await swipe(-250);
+    expect(tab(), AppTab.bible);
+    expect(find.byType(BibleScreen), findsOneWidget);
+    await swipe(250);
+    await swipe(250);
+    expect(tab(), AppTab.today);
+    await swipe(250);
+    expect(tab(), AppTab.today);
+
+    // The bar and the pages stay together.
+    await tester.tap(find.text('MOLITVE').last);
+    await _settle(tester);
+    expect(tab(), AppTab.prayers);
+    expect(find.byType(PrayersScreen), findsOneWidget);
+    await swipe(250);
+    expect(tab(), AppTab.saved);
+    expect(tester.takeException(), isNull);
   });
 }

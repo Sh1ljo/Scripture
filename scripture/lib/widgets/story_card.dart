@@ -22,12 +22,22 @@ class StoryCard extends StatelessWidget {
     required this.onTap,
   });
 
+  static const _width = 196.0;
+
+  /// The height of a card at the reader's font size, for a list that has to
+  /// know it before it builds the cards.
+  static double heightOf(BuildContext context) {
+    final text = MediaQuery.textScalerOf(context);
+    final picture = (_width - 20) / bibleStories.first.cover.size.aspectRatio;
+    return picture + 35 + (text.scale(19) + text.scale(12)) * 1.4;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = context.colors;
     return SizedBox(
-      width: 196,
+      width: _width,
       child: Material(
         color: colors.bg,
         shape: SketchBorder(

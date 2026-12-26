@@ -13,7 +13,8 @@ import 'prayers_screen.dart';
 import '../widgets/tour_target.dart';
 
 /// Root navigation: persistent bottom tabs for Today (reading plan),
-/// Verse (random verse), Saved, and Bible (full reader).
+/// Verse (random verse), Saved, and Bible (full reader). Swiping sideways turns
+/// to the next tab.
 class MainShell extends StatefulWidget {
   /// Opens with the tour of the whole app.
   final bool withTour;
@@ -39,10 +40,12 @@ class _MainShellState extends State<MainShell>
     _tour?.remove();
     _tour?.dispose();
     _fade.dispose();
+    _pages.dispose();
     super.dispose();
   }
 
   int _index = AppTab.verse;
+  final _pages = PageController(initialPage: AppTab.verse);
 
   OverlayEntry? _tour;
   final _tourKey = GlobalKey<AppTourState>();
@@ -62,7 +65,15 @@ class _MainShellState extends State<MainShell>
   void _select(int index) {
     if (index == _index) return;
     setState(() => _index = index);
+    _pages.jumpToPage(index);
     if (!MediaQuery.disableAnimationsOf(context)) _fade.forward(from: 0);
+  }
+
+  /// The reader swiped to another tab. After [_select] there is nothing to do.
+  void _onPageChanged(int index) {
+    if (index == _index) return;
+    setState(() => _index = index);
+    FocusScope.of(context).unfocus();
   }
 
   void _startTour() {
@@ -128,12 +139,17 @@ class _MainShellState extends State<MainShell>
             opacity: MediaQuery.disableAnimationsOf(context)
                 ? const AlwaysStoppedAnimation(1.0)
                 : _fadeIn,
-            child: IndexedStack(
-              index: _index,
-              // Keep hidden tabs mounted while pausing their animations.
+            child: PageView(
+              controller: _pages,
+              onPageChanged: _onPageChanged,
+              // The tour decides which tab is next.
+              physics:
+                  _tour == null ? null : const NeverScrollableScrollPhysics(),
+              // Builds the tabs on both sides ahead, so a swipe is smooth.
+              allowImplicitScrolling: true,
               children: [
                 for (var i = 0; i < _screens.length; i++)
-                  TickerMode(enabled: i == _index, child: _screens[i]),
+                  _KeptTab(active: i == _index, child: _screens[i]),
               ],
             )),
         bottomNavigationBar: Container(
@@ -193,6 +209,32 @@ class _MainShellState extends State<MainShell>
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Stays as it was left while another tab is open, with its animations paused.
+class _KeptTab extends StatefulWidget {
+  final bool active;
+  final Widget child;
+
+  const _KeptTab({required this.active, required this.child});
+
+  @override
+  State<_KeptTab> createState() => _KeptTabState();
+}
+
+class _KeptTabState extends State<_KeptTab>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return ExcludeSemantics(
+      excluding: !widget.active,
+      child: TickerMode(enabled: widget.active, child: widget.child),
     );
   }
 }

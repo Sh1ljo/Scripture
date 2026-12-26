@@ -1,33 +1,11 @@
 import 'dart:ui';
 import '../pen_drawing.dart';
 import 'story_figures.dart';
+import 'story_scenery.dart';
 
 const _twinkle = PenMotion(turns: 3, fade: .6);
 
 const _twinkle2 = PenMotion(turns: 2, phase: .4, fade: .6);
-
-const _starsA = [
-  PenStroke(
-    'M40 52L46 52M43 48L43 56M128 30L134 30M131 26L131 34M318 118L324 118'
-    'M321 114L321 122',
-    width: .9,
-    alpha: .7,
-  ),
-  PenStroke('O84 84 1O176 62 1.2O236 34 0.9O340 60 1', solid: true, alpha: .6),
-];
-
-const _starsB = [
-  PenStroke(
-    'M66 118L71 118M68.5 114.5L68.5 121.5M204 96L209 96M206.5 92.5L206.5 99.5',
-    width: .8,
-    alpha: .6,
-  ),
-  PenStroke(
-    'O24 96 1O108 58 0.9O150 108 1O330 30 1.2O60 26 1',
-    solid: true,
-    alpha: .6,
-  ),
-];
 
 /// Mary and Joseph on the way to Bethlehem.
 const nativityJourney = PenDrawingData(
@@ -50,8 +28,8 @@ const nativityJourney = PenDrawingData(
       y: 66,
       motion: PenMotion(turns: 3, fade: .25),
     ),
-    PenFigure(_starsA, motion: _twinkle),
-    PenFigure(_starsB, motion: _twinkle2),
+    PenFigure(starsA, motion: _twinkle),
+    PenFigure(starsB, motion: _twinkle2),
     PenFigure(
       [
         PenStroke(
@@ -156,7 +134,7 @@ const nativityInn = PenDrawingData(
     ),
   ],
   figures: [
-    PenFigure(_starsA, y: -6, motion: _twinkle),
+    PenFigure(starsA, y: -6, motion: _twinkle),
     PenFigure(
       [
         PenStroke(
@@ -372,7 +350,7 @@ const nativityAngel = PenDrawingData(
     ),
   ],
   figures: [
-    PenFigure(_starsB, y: 8, motion: _twinkle2),
+    PenFigure(starsB, y: 8, motion: _twinkle2),
     PenFigure(
       [
         PenStroke(
@@ -495,7 +473,7 @@ const nativityMagi = PenDrawingData(
       ],
       motion: PenMotion(turns: 3, fade: .5),
     ),
-    PenFigure(_starsB, motion: _twinkle2),
+    PenFigure(starsB, motion: _twinkle2),
     PenFigure(
       [
         PenStroke(

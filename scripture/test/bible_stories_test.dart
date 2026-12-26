@@ -85,12 +85,13 @@ void main() {
   testWidgets('a story card shows its finished picture and opens the story',
       (tester) async {
     var opened = false;
+    final story = bibleStories[1];
     await _pump(
       tester,
       Scaffold(
         body: Center(
           child: StoryCard(
-            story: bibleStories[1],
+            story: story,
             hr: true,
             seed: 1,
             onTap: () => opened = true,
@@ -99,7 +100,7 @@ void main() {
       ),
     );
     expect(tester.hasRunningAnimations, isFalse);
-    await tester.tap(find.text('Oluja na jezeru'));
+    await tester.tap(find.text(story.title.hr));
     expect(opened, isTrue);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);

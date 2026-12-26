@@ -219,6 +219,10 @@ class _PenDrawingState extends State<PenDrawing>
   /// A moment when every motion is well visible, for a picture that stands still.
   static const _still = .04;
 
+  /// Finished drawings are worked out once and kept, since lists build them
+  /// again and again.
+  static final _finished = <PenDrawingData, _Sketch>{};
+
   late final AnimationController _draw;
   late final AnimationController _move;
   late final _Sketch _sketch;
@@ -229,7 +233,13 @@ class _PenDrawingState extends State<PenDrawing>
     _draw = AnimationController(vsync: this, duration: widget.data.duration);
     _move = AnimationController(
         vsync: this, duration: PenMotion.loop, value: _still);
-    _sketch = _Sketch(widget.data);
+    if (widget.drawn) {
+      _sketch = _finished.putIfAbsent(widget.data, () => _Sketch(widget.data));
+      // Ready before it is seen, so turning to its page does not stutter.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _sketch.layers);
+    } else {
+      _sketch = _Sketch(widget.data);
+    }
   }
 
   @override
@@ -260,8 +270,7 @@ class _PenDrawingState extends State<PenDrawing>
         child: Stack(
           fit: StackFit.expand,
           children: [
-            // A drawing that never changes needs no layers, and is worked out
-            // only once it is really seen.
+            // A drawing that never changes needs no layers.
             for (final layer in widget.drawn ? <_Layer?>[null] : _sketch.layers)
               RepaintBoundary(
                 child: CustomPaint(

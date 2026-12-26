@@ -52,8 +52,10 @@ class TourTarget extends StatefulWidget {
     final box = contextOf(spot)?.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return null;
     if (box.size.isEmpty) return null;
-    return MatrixUtils.transformRect(
+    final rect = MatrixUtils.transformRect(
         box.getTransformTo(null), Offset.zero & box.size);
+    // A tab that is kept but not laid out has no place on the screen.
+    return rect.isFinite ? rect : null;
   }
 
   @override

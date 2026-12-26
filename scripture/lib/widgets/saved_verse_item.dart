@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../database/models/verse.dart';
 import '../theme/app_theme.dart';
 
+/// Removed only with its button: swiping sideways turns to the next tab.
 class SavedVerseItem extends StatelessWidget {
   final Verse verse;
   final String language;
@@ -18,72 +19,57 @@ class SavedVerseItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Dismissible(
-      key: ValueKey<int>(verse.id),
-      direction: DismissDirection.endToStart,
-      onDismissed: (_) => onDelete(),
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 24.0),
-        color: context.colors.bg,
-        child: Icon(
-          Icons.delete_outline,
-          color: context.colors.danger,
-          size: 24,
-        ),
-      ),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 24.0),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              color: context.colors.line,
-              width: 0.5,
-            ),
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 24.0),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: context.colors.line,
+            width: 0.5,
           ),
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Verse Text
-                  Text(
-                    verse.getDisplayText(language),
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      fontSize: 18, // slightly smaller for list items
-                      height: 1.6,
-                    ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Verse Text
+                Text(
+                  verse.getDisplayText(language),
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontSize: 18, // slightly smaller for list items
+                    height: 1.6,
                   ),
-                  const SizedBox(height: 12.0),
-                  // Reference
-                  Text(
-                    verse.getReference(language).toUpperCase(),
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      letterSpacing: 1.5,
-                      color: context.colors.muted,
-                    ),
+                ),
+                const SizedBox(height: 12.0),
+                // Reference
+                Text(
+                  verse.getReference(language).toUpperCase(),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    letterSpacing: 1.5,
+                    color: context.colors.muted,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            const SizedBox(width: 16.0),
-            // Cross close button
-            IconButton(
-              icon: Icon(
-                Icons.close,
-                size: 20,
-                color: context.colors.muted,
-              ),
-              onPressed: onDelete,
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
-              splashRadius: 20,
+          ),
+          const SizedBox(width: 16.0),
+          // Cross close button
+          IconButton(
+            icon: Icon(
+              Icons.close,
+              size: 20,
+              color: context.colors.muted,
             ),
-          ],
-        ),
+            onPressed: onDelete,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            splashRadius: 20,
+          ),
+        ],
       ),
     );
   }

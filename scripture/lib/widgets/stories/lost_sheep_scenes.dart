@@ -1,93 +1,7 @@
 import 'dart:ui';
 import '../pen_drawing.dart';
 import 'story_figures.dart';
-
-const _grass = [
-  PenStroke('M0 0L-4 -10M3 0L3 -12M6 -1L11 -9', width: 1, alpha: .8),
-];
-
-const _tree = [
-  PenStroke(
-    'M-7 0C-4 -16 -8 -28 -6 -42L-18 -58M8 0C5 -16 7 -28 8 -40L20 -56M0 -44L1'
-    ' -62',
-    width: 1.3,
-  ),
-  PenStroke.hatch('M-1 -2L6 -2L6 -40L0 -44Z', 2.6, -48),
-];
-
-const _leaves = [
-  PenStroke(
-    'M-36 -54C-54 -56 -54 -78 -38 -80C-40 -98 -18 -106 -8 -96C2 -110 28 -106'
-    ' 30 -90C46 -94 58 -76 46 -66C54 -54 38 -44 28 -52C18 -42 4 -46 -2'
-    ' -54C-12 -44 -28 -44 -36 -54Z',
-    width: 1.2,
-    paper: true,
-  ),
-  PenStroke(
-    'M-28 -74C-22 -82 -12 -82 -8 -76M8 -84C14 -92 24 -88 28 -80M4 -66C10 -72'
-    ' 20 -72 24 -64',
-    width: .9,
-    alpha: .6,
-  ),
-  PenStroke.hatch(
-    'M-42 -60L-10 -62L40 -64L36 -52L20 -50L0 -56L-20 -50L-34 -56Z',
-    2.8,
-    -40,
-  ),
-];
-
-const _thorns = [
-  PenStroke(
-    'M-46 2C-44 -18 -30 -36 -8 -44C10 -50 26 -44 34 -32M-34 2C-34 -20 -14'
-    ' -34 6 -32C26 -30 38 -16 42 0M-18 2C-22 -22 2 -52 24 -56M10 2C6 -20'
-    ' 20 -40 46 -44M-46 -14C-30 -10 -8 -14 6 -26C18 -36 20 -46 18 -56',
-    width: 1.2,
-    alpha: .9,
-  ),
-  PenStroke(
-    'M-42 -10L-49 -14M-36 -22L-42 -29M-24 -34L-26 -42M-8 -44L-10 -52M10 -47'
-    'L12 -54M-30 -12L-36 -16M-20 -25L-21 -33M4 -32L4 -40M22 -28L27 -35'
-    'M36 -14L43 -17M-17 -14L-24 -12M-8 -32L-15 -31M8 -47L3 -52M12 -18L6'
-    ' -20M20 -33L15 -38M34 -42L34 -49M-30 -10L-29 -3M-8 -14L-6 -7M10 -31'
-    'L16 -27',
-    width: 1,
-  ),
-];
-
-const _rocks = [
-  PenStroke(
-    'M0 0L4 -46L22 -74L30 -118L52 -132L74 -120L84 -84L104 -64L112 0Z',
-    width: 1.3,
-    paper: true,
-  ),
-  PenStroke(
-    'M22 -74L42 -66L48 -34L40 0M30 -118L50 -100L56 -70L84 -84M48 -34L78 -40'
-    'L92 -10M50 -100L74 -120',
-    width: .9,
-    alpha: .7,
-  ),
-  PenStroke.hatch(
-    'M50 -100L74 -120L84 -84L104 -64L112 0L92 -8L78 -40L56 -70Z',
-    3.4,
-    -56,
-    alpha: .45,
-  ),
-  PenStroke.hatch('M4 -44L22 -72L40 -66L46 -34L38 -2L2 -2Z', 5, -56, alpha: .3),
-];
-
-const _dusk = [
-  PenStroke(
-    'M46 48L52 48M49 44L49 52M216 40L222 40M219 36L219 44M150 92L155 92'
-    'M152.5 88.5L152.5 95.5',
-    width: .9,
-    alpha: .7,
-  ),
-  PenStroke(
-    'O98 30 1O176 58 1.1O20 98 .9O250 92 1O112 112 .9',
-    solid: true,
-    alpha: .6,
-  ),
-];
+import 'story_scenery.dart';
 
 /// The shepherd with his flock.
 const lostFlock = PenDrawingData(
@@ -144,9 +58,9 @@ const lostFlock = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_tree, x: 58, y: 232, scale: 1.05),
+    PenFigure(tree, x: 58, y: 232, scale: 1.05),
     PenFigure(
-      _leaves,
+      leaves,
       x: 58,
       y: 232,
       scale: 1.05,
@@ -179,9 +93,9 @@ const lostFlock = PenDrawingData(
     PenFigure(sheepGrazing, x: 268, y: 298, scale: 1.2),
     PenFigure(sheepLying, x: 42, y: 312, scale: 1.2),
     PenFigure(sheepLying, x: 156, y: 318, scale: 1.15, flip: true),
-    PenFigure(_grass, x: 334, y: 296),
-    PenFigure(_grass, x: 218, y: 312),
-    PenFigure(_grass, x: 76, y: 322),
+    PenFigure(grass, x: 334, y: 296),
+    PenFigure(grass, x: 218, y: 312),
+    PenFigure(grass, x: 76, y: 322),
   ],
 );
 
@@ -210,7 +124,7 @@ const lostAlone = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_dusk, motion: PenMotion(turns: 3, fade: .6)),
+    PenFigure(fewStars, motion: PenMotion(turns: 3, fade: .6)),
     PenFigure(
       [
         PenStroke(
@@ -221,8 +135,8 @@ const lostAlone = PenDrawingData(
         PenStroke.hatch('M8 216L60 198L140 208L90 226Z', 4, 24, alpha: .3),
       ],
     ),
-    PenFigure(_rocks, x: 232, y: 286, scale: 1.5),
-    PenFigure(_rocks, x: 66, y: 282, scale: .78, flip: true),
+    PenFigure(rocks, x: 232, y: 286, scale: 1.5),
+    PenFigure(rocks, x: 66, y: 282, scale: .78, flip: true),
     PenFigure(
       [
         PenStroke(
@@ -259,10 +173,10 @@ const lostAlone = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_thorns, x: 228, y: 288, scale: 1),
+    PenFigure(thorns, x: 228, y: 288, scale: 1),
     PenFigure(sheepLying, x: 172, y: 292, scale: 1.7, flip: true),
-    PenFigure(_grass, x: 40, y: 286),
-    PenFigure(_grass, x: 122, y: 306),
+    PenFigure(grass, x: 40, y: 286),
+    PenFigure(grass, x: 122, y: 306),
   ],
 );
 
@@ -283,9 +197,9 @@ const lostSearch = PenDrawingData(
     PenLight(Offset(60, 196), 34, .2, from: .5),
   ],
   figures: [
-    PenFigure(_dusk, x: 100, motion: PenMotion(turns: 3, fade: .6)),
+    PenFigure(fewStars, x: 100, motion: PenMotion(turns: 3, fade: .6)),
     PenFigure(
-      _dusk,
+      fewStars,
       x: -20,
       y: -18,
       motion: PenMotion(turns: 2, phase: .4, fade: .6),
@@ -341,8 +255,8 @@ const lostSearch = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_thorns, x: 318, y: 288, scale: .8, flip: true),
-    PenFigure(_rocks, x: 60, y: 276, scale: .42, flip: true),
+    PenFigure(thorns, x: 318, y: 288, scale: .8, flip: true),
+    PenFigure(rocks, x: 60, y: 276, scale: .42, flip: true),
     PenFigure(
       [
         PenStroke(
@@ -372,8 +286,8 @@ const lostSearch = PenDrawingData(
       ],
       motion: PenMotion(turns: 5, fade: .5),
     ),
-    PenFigure(_grass, x: 62, y: 286),
-    PenFigure(_grass, x: 252, y: 312),
+    PenFigure(grass, x: 62, y: 286),
+    PenFigure(grass, x: 252, y: 312),
   ],
 );
 
@@ -391,14 +305,14 @@ const lostFound = PenDrawingData(
     ),
   ],
   figures: [
-    PenFigure(_dusk, motion: PenMotion(turns: 3, fade: .6)),
+    PenFigure(fewStars, motion: PenMotion(turns: 3, fade: .6)),
     PenFigure(
-      _dusk,
+      fewStars,
       x: 120,
       y: 20,
       motion: PenMotion(turns: 2, phase: .4, fade: .6),
     ),
-    PenFigure(_rocks, x: 262, y: 286, scale: 1.25),
+    PenFigure(rocks, x: 262, y: 286, scale: 1.25),
     PenFigure(
       [
         PenStroke(
@@ -424,7 +338,7 @@ const lostFound = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_thorns, x: 272, y: 290, scale: 1.2),
+    PenFigure(thorns, x: 272, y: 290, scale: 1.2),
     PenFigure(
       [
         PenStroke(
@@ -440,8 +354,8 @@ const lostFound = PenDrawingData(
       [PenStroke('M188 234C196 232 204 234 210 240', width: 1, alpha: .6)],
     ),
     PenFigure(lantern, x: 62, y: 262, scale: 1.45),
-    PenFigure(_grass, x: 324, y: 300),
-    PenFigure(_grass, x: 180, y: 314),
+    PenFigure(grass, x: 324, y: 300),
+    PenFigure(grass, x: 180, y: 314),
   ],
 );
 
@@ -519,9 +433,9 @@ const lostHome = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_tree, x: 48, y: 210, scale: .8),
+    PenFigure(tree, x: 48, y: 210, scale: .8),
     PenFigure(
-      _leaves,
+      leaves,
       x: 48,
       y: 210,
       scale: .8,
@@ -556,6 +470,6 @@ const lostHome = PenDrawingData(
     PenFigure(sheepLying, x: 118, y: 322, scale: 1.2),
     PenFigure(sheep, x: 28, y: 318, scale: 1.2),
     PenFigure(sheepLying, x: 250, y: 324, scale: 1.2, flip: true),
-    PenFigure(_grass, x: 334, y: 306),
+    PenFigure(grass, x: 334, y: 306),
   ],
 );
