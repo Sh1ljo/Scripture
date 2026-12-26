@@ -14,6 +14,7 @@ import '../services/tour_steps.dart';
 import '../theme/app_theme.dart';
 import 'pen_drawing.dart';
 import 'pen_drawings.dart';
+import 'sketch_border.dart';
 import 'tour_target.dart';
 
 /// Leads the reader through the real, running app: everything goes dark except
@@ -709,31 +710,27 @@ class _TourCard extends StatelessWidget {
     final first = index == 0;
     final last = index == tourSteps.length - 1;
 
+    // A sheet of paper with a pen line around it, like the drawings. Every step
+    // has a slightly different one.
     final card = Material(
       color: colors.bg,
-      // Lifts the card off a lit page, which has the same colour.
-      elevation: 10,
-      shadowColor: Colors.black,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: colors.outline, width: .8),
+      shape: SketchBorder(
+        side: BorderSide(color: colors.ink, width: 1.6),
+        seed: index + 1,
+        shadow: true,
       ),
-      clipBehavior: Clip.antiAlias,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Grows by one step as the card appears.
-          RepaintBoundary(
-            child: ValueListenableBuilder<double>(
-              valueListenable: entrance,
-              builder: (context, t, _) => LinearProgressIndicator(
-                value: (index + Curves.easeInOut.transform(t)) /
-                    tourSteps.length,
-                minHeight: 3,
-                backgroundColor: colors.line,
-                valueColor: AlwaysStoppedAnimation(colors.accent),
+          // The pen goes on by one step as the card appears.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 12, 22, 0),
+            child: RepaintBoundary(
+              child: CustomPaint(
+                size: const Size(double.infinity, 6),
+                painter: _ProgressPainter(index, entrance, colors),
               ),
             ),
           ),
@@ -741,7 +738,7 @@ class _TourCard extends StatelessWidget {
             child: SingleChildScrollView(
               // A fresh step starts at the top.
               key: ValueKey(index),
-              padding: const EdgeInsets.fromLTRB(22, 18, 22, 4),
+              padding: const EdgeInsets.fromLTRB(22, 10, 22, 4),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -792,7 +789,7 @@ class _TourCard extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(10, 6, 16, 14),
+            padding: const EdgeInsets.fromLTRB(10, 4, 18, 13),
             child: Row(
               children: [
                 if (!last)
@@ -802,7 +799,6 @@ class _TourCard extends StatelessWidget {
                       foregroundColor: colors.muted,
                       minimumSize: const Size(48, 48),
                       padding: const EdgeInsets.symmetric(horizontal: 12),
-                      shape: const StadiumBorder(),
                     ),
                     child: Text(hr ? 'Preskoči' : 'Skip'),
                   ),
@@ -811,7 +807,10 @@ class _TourCard extends StatelessWidget {
                   FilledButton(
                     onPressed: onButton,
                     style: FilledButton.styleFrom(
-                      shape: const StadiumBorder(),
+                      shape: SketchBorder(
+                        side: BorderSide(color: colors.ink, width: 1.3),
+                        seed: index + 50,
+                      ),
                       minimumSize: const Size(48, 48),
                       padding: const EdgeInsets.symmetric(horizontal: 26),
                       elevation: 0,
@@ -881,4 +880,36 @@ class _TourCard extends StatelessWidget {
           ),
         ],
       );
+}
+
+/// How far the tour has come: a faint pencil line with a pen line over it.
+class _ProgressPainter extends CustomPainter {
+  final int index;
+  final ValueListenable<double> entrance;
+  final AppColors colors;
+
+  _ProgressPainter(this.index, this.entrance, this.colors)
+      : super(repaint: entrance);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final pen = HandPen(canvas, colors);
+    final line = [
+      Offset(0, size.height / 2),
+      Offset(size.width, size.height / 2),
+    ];
+    pen.line(line, width: 1, alpha: .3, single: true, seed: 3);
+    pen.line(
+      line,
+      width: 2.2,
+      accent: true,
+      amount: (index + Curves.easeInOut.transform(entrance.value)) /
+          tourSteps.length,
+      seed: 4,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ProgressPainter old) =>
+      old.index != index || old.entrance != entrance || old.colors != colors;
 }
