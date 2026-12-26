@@ -3,11 +3,15 @@ import 'package:provider/provider.dart';
 import '../database/database_helper.dart';
 import '../database/models/verse.dart';
 import '../providers/verse_provider.dart';
+import '../services/bible_stories.dart';
 import '../theme/app_theme.dart';
+import '../widgets/fade_page_route.dart';
 import '../widgets/journal_button.dart';
 import '../widgets/settings_dialog.dart';
+import '../widgets/story_card.dart';
 import 'chapter_picker_screen.dart';
 import 'reader_screen.dart';
+import 'story_screen.dart';
 import '../widgets/tour_target.dart';
 
 /// Main Bible browser: book list with integrated search.
@@ -100,6 +104,13 @@ class _BibleScreenState extends State<BibleScreen> {
             builder: (_) => ChapterPickerScreen(book: book),
           ),
         )
+        .then((_) => _searchFocusNode.unfocus());
+  }
+
+  void _openStory(BibleStory story) {
+    _searchFocusNode.unfocus();
+    Navigator.of(context)
+        .push(FadePageRoute<void>(builder: (_) => StoryScreen(story: story)))
         .then((_) => _searchFocusNode.unfocus());
   }
 
@@ -250,6 +261,7 @@ class _BibleScreenState extends State<BibleScreen> {
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       children: [
+        if (_searchController.text.trim().isEmpty) _stories(theme, hr),
         if (otBooks.isNotEmpty) ...[
           Padding(
             padding: const EdgeInsets.only(top: 16, bottom: 8),
@@ -276,6 +288,46 @@ class _BibleScreenState extends State<BibleScreen> {
           ),
           ...ntBooks.map((b) => _bookTile(b, theme, hr)),
         ],
+      ],
+    );
+  }
+
+  /// The drawn stories, side by side.
+  Widget _stories(ThemeData theme, bool hr) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 16, bottom: 12),
+          child: Text(
+            hr ? 'CRTANE PRIČE' : 'DRAWN STORIES',
+            style: theme.textTheme.labelSmall?.copyWith(
+              letterSpacing: 3.0,
+              color: context.colors.muted,
+            ),
+          ),
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          // Cards run to the edge of the screen, past the list's own margin.
+          clipBehavior: Clip.none,
+          child: Row(
+            children: [
+              for (final (i, story) in bibleStories.indexed)
+                Padding(
+                  // Room for the hatched shadow.
+                  padding: EdgeInsets.only(
+                      right: i == bibleStories.length - 1 ? 6 : 18, bottom: 10),
+                  child: StoryCard(
+                    story: story,
+                    hr: hr,
+                    seed: i + 1,
+                    onTap: () => _openStory(story),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }
