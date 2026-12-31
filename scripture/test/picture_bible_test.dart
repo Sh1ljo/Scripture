@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:scripture/providers/verse_provider.dart';
@@ -16,18 +17,22 @@ Future<void> _pump(
   Widget home, {
   Size size = const Size(390, 844),
   bool reduceMotion = false,
+  String language = 'hr',
+  double letters = 1,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ChangeNotifierProvider<VerseProvider>(
-      create: (_) => VerseProvider(language: 'hr'),
+      create: (_) => VerseProvider(language: language),
       child: MaterialApp(
         theme: AppTheme.lightTheme,
         builder: (context, child) => MediaQuery(
-          data:
-              MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
+          data: MediaQuery.of(context).copyWith(
+            disableAnimations: reduceMotion,
+            textScaler: TextScaler.linear(letters),
+          ),
           child: child!,
         ),
         home: home,
@@ -61,6 +66,20 @@ Future<void> _next(WidgetTester tester) async {
 }
 
 void main() {
+  // The real letters: the test font is much wider.
+  setUpAll(() async {
+    const fonts = {
+      'CrimsonPro': ['Regular', 'SemiBold', 'Italic'],
+      'Inter': ['Regular', 'Medium', 'SemiBold', 'Bold'],
+    };
+    for (final MapEntry(key: family, value: files) in fonts.entries) {
+      final loader = FontLoader(family);
+      for (final file in files) {
+        loader.addFont(rootBundle.load('assets/fonts/$family-$file.ttf'));
+      }
+      await loader.load();
+    }
+  });
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   for (final slide in pictureSlides) {
@@ -100,23 +119,42 @@ void main() {
     }
   });
 
-  testWidgets('every page fits on small and large screens', (tester) async {
-    for (final size in const [Size(320, 568), Size(390, 844), Size(1024, 768)]) {
-      for (var page = 0; page < pictureSlides.length; page += 9) {
-        await PictureBookmark.save(page);
-        // A new app each time, so nothing is left of the page before.
-        await tester.pumpWidget(const SizedBox());
-        await _pump(tester, const PictureBibleScreen(),
-            size: size, reduceMotion: true);
+  for (final (name, size, language, letters) in [
+    ('a small phone', const Size(360, 640), 'hr', 1.0),
+    ('a small phone in English', const Size(360, 640), 'en', 1.0),
+    ('a very small phone with large letters', const Size(320, 568), 'hr', 1.6),
+    ('a phone on its side', const Size(800, 360), 'hr', 1.0),
+    ('a tablet', const Size(800, 1280), 'hr', 1.0),
+  ]) {
+    testWidgets('every page is whole on $name', (tester) async {
+      final hr = language == 'hr';
+      await _pump(tester, const PictureBibleScreen(),
+          size: size,
+          reduceMotion: true,
+          language: language,
+          letters: letters);
+      await tester.pumpAndSettle();
+      final pages = tester.widget<PageView>(find.byType(PageView)).controller!;
+      final button = tester.getRect(find.byType(FilledButton));
+      for (final (i, slide) in pictureSlides.indexed) {
+        pages.jumpToPage(i);
         await tester.pumpAndSettle();
-        expect(find.text(pictureSlides[page].text.hr), findsOneWidget);
-        expect(find.text(pictureSlides[page].reference.hr), findsOneWidget);
-        expect(find.text('Spremi i izađi'), findsOneWidget);
-        expect(tester.hasRunningAnimations, isFalse);
-        expect(tester.takeException(), isNull);
+        expect(tester.takeException(), isNull, reason: slide.id);
+        final title = tester.getRect(find.text(slide.title.by(hr)).last);
+        final reference = tester.getRect(find.text(slide.reference.by(hr)));
+        final picture = tester.getRect(find.byType(PenDrawing));
+        expect(reference.bottom, lessThan(button.top), reason: slide.id);
+        expect(picture.top, greaterThanOrEqualTo(56), reason: slide.id);
+        expect(picture.height, greaterThan(70), reason: slide.id);
+        if (size.width < size.height) {
+          expect(picture.bottom, lessThanOrEqualTo(title.top),
+              reason: slide.id);
+        }
       }
-    }
-  });
+      // Nothing to pull up or down.
+      expect(find.byType(SingleChildScrollView), findsNothing);
+    });
+  }
 
   testWidgets('saves the page and goes on from it', (tester) async {
     await _pumpCard(tester);

@@ -149,22 +149,16 @@ class _PictureBibleScreenState extends State<PictureBibleScreen> {
                 spot: TourSpot.biblePictures,
                 child: pages == null
                     ? const SizedBox.expand()
-                    : Stack(
-                        children: [
-                          PageView.builder(
-                            controller: pages,
-                            itemCount: pictureSlides.length,
-                            onPageChanged: _turned,
-                            itemBuilder: (_, i) => _SlidePage(
-                              slide: pictureSlides[i],
-                              when: pictureChapters[i].when.by(hr),
-                              hr: hr,
-                              onRead: _openBible,
-                            ),
-                          ),
-                          // Longer texts fade out where they go on.
-                          _Fade(colors.bg, top: false, height: 20),
-                        ],
+                    : PageView.builder(
+                        controller: pages,
+                        itemCount: pictureSlides.length,
+                        onPageChanged: _turned,
+                        itemBuilder: (_, i) => _SlidePage(
+                          slide: pictureSlides[i],
+                          when: pictureChapters[i].when.by(hr),
+                          hr: hr,
+                          onRead: _openBible,
+                        ),
                       ),
               ),
             ),
@@ -249,35 +243,8 @@ class _PictureBibleScreenState extends State<PictureBibleScreen> {
   }
 }
 
-/// Lets what lies at one edge of a [Stack] fade into the paper.
-class _Fade extends StatelessWidget {
-  final Color paper;
-  final bool top;
-  final double height;
-
-  const _Fade(this.paper, {required this.top, required this.height});
-
-  @override
-  Widget build(BuildContext context) => Positioned(
-        top: top ? 0 : null,
-        bottom: top ? null : 0,
-        left: 0,
-        right: 0,
-        height: height,
-        child: IgnorePointer(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: top ? Alignment.topCenter : Alignment.bottomCenter,
-                end: top ? Alignment.bottomCenter : Alignment.topCenter,
-                colors: [paper, paper.withValues(alpha: 0)],
-              ),
-            ),
-          ),
-        ),
-      );
-}
-
+/// A picture and its words, always whole on the screen. The picture gets the
+/// room that the words leave, and long words are set a little smaller.
 class _SlidePage extends StatelessWidget {
   final PictureSlide slide;
   final String when;
@@ -291,109 +258,203 @@ class _SlidePage extends StatelessWidget {
     required this.onRead,
   });
 
+  static const _side = 24.0, _bottom = 6.0;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return LayoutBuilder(
-      builder: (context, space) => SingleChildScrollView(
-        child: Column(
-          children: [
-            // Leaves room for the text, so the quote is usually in sight.
-            SizedBox(
-              width: math.min(space.maxWidth,
-                  space.maxHeight * .45 * slide.drawing.size.aspectRatio),
-              child: Stack(
-                children: [
-                  PenDrawing(slide.drawing),
-                  // The light ends softly below the title.
-                  _Fade(colors.bg, top: true, height: 36),
-                ],
+    return LayoutBuilder(builder: (context, space) {
+      final height = space.maxHeight - _bottom;
+      // On a screen that lies on its side the words go beside the picture.
+      final beside = space.maxWidth > space.maxHeight * 1.25;
+      final aspect = slide.drawing.size.aspectRatio;
+      final pictureWidth = math.min(
+          space.maxWidth * (beside ? .45 : 1), space.maxHeight * aspect);
+      final width = math.min(
+          520.0, space.maxWidth - 2 * _side - (beside ? pictureWidth : 0));
+      final words = _Words.fitting(context, this, width, height, beside);
+
+      final picture = Center(child: PenDrawing(slide.drawing));
+      // Only a very large system font still has to be shrunk here.
+      final text = FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(width: width, child: words),
+      );
+      return Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: _bottom),
+            child: beside
+                ? Row(
+                    children: [
+                      SizedBox(width: pictureWidth, child: picture),
+                      Expanded(child: Center(child: text)),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      Expanded(child: picture),
+                      const SizedBox(height: 6),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxHeight: height * .78),
+                        child: text,
+                      ),
+                    ],
+                  ),
+          ),
+          // The light ends softly below the title.
+          Positioned(
+            top: 0,
+            left: 0,
+            width: beside ? pictureWidth : space.maxWidth,
+            height: 36,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [colors.bg, colors.bg.withValues(alpha: 0)],
+                  ),
+                ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(28, 10, 28, 16),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: _words(context),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
+      );
+    });
+  }
+}
+
+/// The words of a page, with all letters and gaps multiplied by [scale].
+class _Words extends StatelessWidget {
+  final _SlidePage page;
+  final double scale;
+
+  const _Words(this.page, this.scale);
+
+  /// The rule beside the quote and the gap after it.
+  static const _indent = 16.0;
+
+  /// The largest words that leave enough room for the picture.
+  factory _Words.fitting(BuildContext context, _SlidePage page, double width,
+      double height, bool beside) {
+    const steps = 25;
+    // From .5 to 1. The picture gives way before the letters get really small.
+    var best = 0, tooLarge = steps + 1;
+    while (tooLarge - best > 1) {
+      final step = (best + tooLarge) ~/ 2;
+      final words = _Words(page, .5 + step * .02);
+      final picture = beside ? 0.0 : (words.scale > .87 ? .36 : .24);
+      if (words._height(context, width) <= height * (1 - picture)) {
+        best = step;
+      } else {
+        tooLarge = step;
+      }
+    }
+    return _Words(page, .5 + best * .02);
+  }
+
+  double _height(BuildContext context, double width) {
+    final styles = _Styles(context, scale, page.slide.place != null);
+    final slide = page.slide;
+    final hr = page.hr;
+    double of(String text, TextStyle? style, double width) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout(maxWidth: width);
+      final height = painter.height;
+      painter.dispose();
+      return height;
+    }
+
+    return of(page.when, styles.when, width) +
+        of(slide.title.by(hr), styles.title, width) +
+        of(slide.text.by(hr), styles.text, width) +
+        of(slide.quote.by(hr), styles.quote, width - _indent) +
+        of(slide.reference.by(hr), styles.reference, width - _indent) +
+        (3 + 8 + 12 + 8) * scale;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final slide = page.slide;
+    final place = slide.place;
+    final hr = page.hr;
+    final styles = _Styles(context, scale, place != null);
+    final quote = Container(
+      decoration: BoxDecoration(
+        border: Border(
+            left: BorderSide(color: context.colors.accent, width: 2)),
+      ),
+      padding: const EdgeInsets.only(left: _indent - 2),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(slide.quote.by(hr), style: styles.quote),
+          SizedBox(height: 8 * scale),
+          Text(slide.reference.by(hr), style: styles.reference),
+        ],
+      ),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(page.when, style: styles.when),
+        SizedBox(height: 3 * scale),
+        Text(slide.title.by(hr), style: styles.title),
+        SizedBox(height: 8 * scale),
+        Text(slide.text.by(hr), style: styles.text),
+        SizedBox(height: 12 * scale),
+        if (place == null)
+          quote
+        else
+          // The whole quote opens the Bible, not only the small reference.
+          Semantics(
+            button: true,
+            child: InkWell(onTap: () => page.onRead(place, hr), child: quote),
+          ),
+      ],
+    );
+  }
+}
+
+class _Styles {
+  final TextStyle? when, title, text, quote, reference;
+
+  factory _Styles(BuildContext context, double scale, bool opens) {
+    final theme = Theme.of(context).textTheme;
+    final accent = context.colors.accent;
+    return _Styles._(
+      when: theme.labelMedium
+          ?.copyWith(fontSize: 12 * scale, letterSpacing: .6),
+      title: theme.headlineMedium?.copyWith(fontSize: 25 * scale, height: 1.15),
+      text: theme.bodyLarge
+          ?.copyWith(fontSize: 18 * scale, height: 1.38, letterSpacing: .1),
+      quote: theme.bodyLarge?.copyWith(
+        fontSize: 18 * scale,
+        height: 1.32,
+        letterSpacing: .1,
+        fontStyle: FontStyle.italic,
+      ),
+      reference: theme.labelMedium?.copyWith(
+        fontSize: 12.5 * scale,
+        color: accent,
+        letterSpacing: 1,
+        decoration: opens ? TextDecoration.underline : null,
+        decorationColor: accent,
       ),
     );
   }
 
-  Widget _words(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = context.colors;
-    final place = slide.place;
-    final reference = Text(
-      slide.reference.by(hr),
-      style: theme.textTheme.labelMedium?.copyWith(
-        color: colors.accent,
-        letterSpacing: 1,
-        decoration: place == null ? null : TextDecoration.underline,
-        decorationColor: colors.accent,
-      ),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          when,
-          style: theme.textTheme.labelMedium?.copyWith(letterSpacing: .6),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          slide.title.by(hr),
-          style: theme.textTheme.headlineMedium
-              ?.copyWith(fontSize: 26, height: 1.15),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          slide.text.by(hr),
-          style: theme.textTheme.bodyLarge
-              ?.copyWith(fontSize: 18, height: 1.4, letterSpacing: .1),
-        ),
-        const SizedBox(height: 14),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border(left: BorderSide(color: colors.accent, width: 2)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.only(left: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  slide.quote.by(hr),
-                  style: theme.textTheme.bodyLarge?.copyWith(
-                    fontSize: 18,
-                    height: 1.35,
-                    letterSpacing: .1,
-                    fontStyle: FontStyle.italic,
-                  ),
-                ),
-                if (place == null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: reference,
-                  )
-                else
-                  TextButton(
-                    onPressed: () => onRead(place, hr),
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      minimumSize: const Size(48, 48),
-                      alignment: Alignment.centerLeft,
-                    ),
-                    child: reference,
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+  const _Styles._({
+    required this.when,
+    required this.title,
+    required this.text,
+    required this.quote,
+    required this.reference,
+  });
 }
