@@ -8,6 +8,7 @@ import 'package:scripture/providers/verse_provider.dart';
 import 'package:scripture/screens/bible_screen.dart';
 import 'package:scripture/screens/reader_screen.dart';
 import 'package:scripture/theme/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
 
 const _genesis = {
@@ -74,6 +75,7 @@ void main() {
   setUpAll(() => databaseFactory = databaseFactorySqflitePlugin);
 
   setUp(() {
+    SharedPreferences.setMockInitialValues({});
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(databaseChannel, (call) async {
       switch (call.method) {

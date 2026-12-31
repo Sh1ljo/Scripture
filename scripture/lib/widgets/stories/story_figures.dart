@@ -67,7 +67,7 @@ const donkey = [
 ];
 
 /// Sits on [donkey]; both have the same origin.
-const maryRiding = [
+const womanRiding = [
   PenStroke(
     'M-4 -98C-15 -92 -21 -77 -21 -60C-22 -48 -18 -36 -14 -27C-4 -20 10 -20'
     ' 20 -25C25 -36 25 -50 18 -60C18 -74 14 -90 6 -97Z',
@@ -106,6 +106,10 @@ const maryRiding = [
     paper: true,
   ),
   PenStroke.hatch('M-11 -112L-4 -110L0 -98L4 -90L-4 -85L-17 -86Z', 2.2, -42),
+];
+
+const maryRiding = [
+  ...womanRiding,
   PenStroke('O4 -110 16', width: .9, accent: true, alpha: .8),
 ];
 

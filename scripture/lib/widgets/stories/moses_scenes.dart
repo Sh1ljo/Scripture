@@ -3,7 +3,7 @@ import '../pen_drawing.dart';
 import 'story_figures.dart';
 import 'story_scenery.dart';
 
-const _reeds = [
+const reeds = [
   PenStroke(
     'M0 0C2 -30 4 -56 2 -88M10 2C10 -26 14 -48 18 -72M-10 2C-12 -24 -14 -46 -20'
     ' -66',
@@ -28,7 +28,7 @@ const _reeds = [
 ];
 
 /// The child in the basket; the origin is on the water.
-const _basket = [
+const basket = [
   PenStroke(
     'M-34 -20C-40 -46 -20 -56 -4 -54C-14 -44 -18 -32 -16 -18Z',
     width: 1.2,
@@ -81,7 +81,7 @@ const _basket = [
 ];
 
 /// The daughter of Pharaoh, facing right.
-const _princessHead = [
+const princessHead = [
   PenStroke(
     'M-3 -10C3 -11 7 -7 7 -2L9 2L7 3C7 7 4 10 0 9C-4 8 -6 4 -6 -2Z',
     width: 1,
@@ -170,14 +170,14 @@ const mosesBasket = PenDrawingData(
     PenFigure(standing, x: 46, y: 262, scale: .82),
     PenFigure(womanHead, x: 51, y: 190, scale: .86),
     PenFigure(
-      _reeds,
+      reeds,
       x: 28,
       y: 284,
       scale: 1.12,
       motion: PenMotion(turns: 2, sway: 1.4, x: 28, y: 284),
     ),
     PenFigure(
-      _reeds,
+      reeds,
       x: 72,
       y: 294,
       scale: .86,
@@ -185,7 +185,7 @@ const mosesBasket = PenDrawingData(
       motion: PenMotion(turns: 2, phase: .2, sway: 1.6, x: 72, y: 294),
     ),
     PenFigure(
-      _reeds,
+      reeds,
       x: 142,
       y: 250,
       scale: .78,
@@ -206,9 +206,9 @@ const mosesBasket = PenDrawingData(
       ],
     ),
     PenFigure(kneeling, x: 288, y: 306, scale: 1.42, flip: true),
-    PenFigure(_princessHead, x: 282, y: 206, scale: 1.4, flip: true, turn: -16),
+    PenFigure(princessHead, x: 282, y: 206, scale: 1.4, flip: true, turn: -16),
     PenFigure(
-      _basket,
+      basket,
       x: 172,
       y: 292,
       scale: 1.22,
@@ -230,7 +230,7 @@ const mosesBasket = PenDrawingData(
   ],
 );
 
-const _flames = [
+const flames = [
   PenStroke(
     'M-52 -20C-74 -50 -62 -82 -46 -104C-46 -86 -38 -80 -32 -88C-34 -112 -22'
     ' -136 -4 -156C-6 -136 6 -126 14 -138C30 -118 34 -100 32 -84C40 -86 46'
@@ -249,7 +249,7 @@ const _flames = [
   ),
 ];
 
-const _bush = [
+const bush = [
   PenStroke(
     'M-4 0C-4 -20 -10 -34 -28 -52M4 0C6 -24 14 -40 32 -56M0 0C0 -30 -2 -56 2'
     ' -92M-6 -26C-20 -32 -32 -34 -46 -34M8 -28C22 -34 34 -36 46 -34M-1 -54C-10'
@@ -347,13 +347,13 @@ const mosesBush = PenDrawingData(
       motion: PenMotion(turns: 5, fade: .5),
     ),
     PenFigure(
-      _flames,
+      flames,
       x: 256,
       y: 288,
       scale: 1.18,
       motion: PenMotion(turns: 6, sway: 1.8, x: 256, y: 288),
     ),
-    PenFigure(_bush, x: 256, y: 284, scale: 1.12),
+    PenFigure(bush, x: 256, y: 284, scale: 1.12),
     PenFigure(sheep, x: 28, y: 280, scale: .84),
     PenFigure(sheepGrazing, x: 58, y: 292, scale: .9, flip: true),
     PenFigure(maryKneeling, x: 130, y: 306, scale: 1.42),
@@ -382,7 +382,7 @@ const mosesBush = PenDrawingData(
 );
 
 /// People on the move, from behind.
-const _wanderer = [
+const wanderer = [
   PenStroke(
     'M-9 -73C-18 -64 -20 -36 -24 -4C-10 1 12 1 24 -4C20 -36 18 -64 9 -73Z',
     width: 1.3,
@@ -404,7 +404,7 @@ const _wanderer = [
       width: .8, alpha: .6),
 ];
 
-const _bundle = [
+const bundle = [
   PenStroke(
     'M-18 -104C-22 -116 -10 -124 2 -122C16 -122 22 -112 17 -102C8 -96 -10 -97'
     ' -18 -104Z',
@@ -417,7 +417,7 @@ const _bundle = [
       width: .8, accent: true, alpha: .7),
 ];
 
-const _fish = [
+const fish = [
   PenStroke(
     'M-14 0C-6 -8 8 -8 14 0C8 7 -6 7 -14 0ZM-14 0L-23 -7L-21 0L-23 7Z',
     width: .9,
@@ -654,7 +654,7 @@ const mosesSea = PenDrawingData(
     PenFigure(_wall, motion: _wallSways),
     PenFigure(_wall, x: 360, flip: true, motion: _wallSways),
     PenFigure(
-      _fish,
+      fish,
       x: 40,
       y: 170,
       scale: 1.1,
@@ -662,7 +662,7 @@ const mosesSea = PenDrawingData(
       motion: PenMotion(turns: 2, dx: 9, dy: 3),
     ),
     PenFigure(
-      _fish,
+      fish,
       x: 78,
       y: 194,
       scale: .8,
@@ -670,7 +670,7 @@ const mosesSea = PenDrawingData(
       motion: PenMotion(turns: 2, phase: .3, dx: 7, dy: 3),
     ),
     PenFigure(
-      _fish,
+      fish,
       x: 316,
       y: 150,
       scale: 1.1,
@@ -679,7 +679,7 @@ const mosesSea = PenDrawingData(
       motion: PenMotion(turns: 2, phase: .5, dx: 8, dy: 3),
     ),
     PenFigure(
-      _fish,
+      fish,
       x: 288,
       y: 208,
       scale: .8,
@@ -687,23 +687,23 @@ const mosesSea = PenDrawingData(
       motion: PenMotion(turns: 2, phase: .8, dx: 8, dy: 3),
     ),
     // The farthest first.
-    PenFigure(_wanderer, x: 170, y: 214, scale: .24),
-    PenFigure(_wanderer, x: 180, y: 216, scale: .27),
-    PenFigure(_wanderer, x: 191, y: 215, scale: .25),
-    PenFigure(_wanderer, x: 164, y: 232, scale: .4),
-    PenFigure(_wanderer, x: 196, y: 234, scale: .43),
-    PenFigure(_bundle, x: 196, y: 234, scale: .43),
-    PenFigure(_wanderer, x: 178, y: 246, scale: .5),
+    PenFigure(wanderer, x: 170, y: 214, scale: .24),
+    PenFigure(wanderer, x: 180, y: 216, scale: .27),
+    PenFigure(wanderer, x: 191, y: 215, scale: .25),
+    PenFigure(wanderer, x: 164, y: 232, scale: .4),
+    PenFigure(wanderer, x: 196, y: 234, scale: .43),
+    PenFigure(bundle, x: 196, y: 234, scale: .43),
+    PenFigure(wanderer, x: 178, y: 246, scale: .5),
     PenFigure(sheep, x: 214, y: 256, scale: .5, flip: true),
-    PenFigure(_wanderer, x: 148, y: 270, scale: .72),
-    PenFigure(_bundle, x: 148, y: 270, scale: .72),
-    PenFigure(_wanderer, x: 214, y: 282, scale: .82),
+    PenFigure(wanderer, x: 148, y: 270, scale: .72),
+    PenFigure(bundle, x: 148, y: 270, scale: .72),
+    PenFigure(wanderer, x: 214, y: 282, scale: .82),
     PenFigure(
       [PenStroke('M237 284L236 206', width: 1.5)],
     ),
     // A father with his child.
-    PenFigure(_wanderer, x: 150, y: 330, scale: 1.24),
-    PenFigure(_wanderer, x: 192, y: 332, scale: .72),
+    PenFigure(wanderer, x: 150, y: 330, scale: 1.24),
+    PenFigure(wanderer, x: 192, y: 332, scale: .72),
     PenFigure(
       [
         PenStroke(
@@ -717,7 +717,7 @@ const mosesSea = PenDrawingData(
   ],
 );
 
-const _tambourine = [
+const tambourine = [
   PenStroke('M-13 0C-13 -7 13 -7 13 0C13 7 -13 7 -13 0Z', width: 1.2,
       accent: true, paper: true, tint: .18),
   PenStroke('M-13 0L-13 5C-13 12 13 12 13 5L13 0', width: 1.1),
@@ -816,7 +816,7 @@ const mosesMorning = PenDrawingData(
     ),
     PenFigure(womanHead, x: 288, y: 207, scale: 1.16, flip: true, turn: 8),
     PenFigure(
-      _tambourine,
+      tambourine,
       x: 236,
       y: 184,
       scale: 1.1,

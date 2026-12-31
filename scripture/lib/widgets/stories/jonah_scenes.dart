@@ -389,11 +389,11 @@ const _bigFish = [
   ),
 ];
 
-const _bubbles = [
+const bubbles = [
   PenStroke('O0 0 3O10 -16 2O-4 -30 4O12 -46 2.4O2 -62 3', width: 1, alpha: .7),
 ];
 
-const _seaweed = [
+const seaweed = [
   PenStroke(
     'M0 0C-8 -16 8 -28 0 -46C-6 -60 6 -70 2 -84M12 0C20 -14 8 -26 16 -42C22 -54'
     ' 14 -60 16 -68M-12 0C-18 -10 -8 -20 -14 -34',
@@ -508,13 +508,13 @@ const jonahFish = PenDrawingData(
       motion: PenMotion(turns: 2, sway: 4, dy: 5, x: 312, y: 180),
     ),
     PenFigure(
-      _bubbles,
+      bubbles,
       x: 268,
       y: 176,
       motion: PenMotion.fall(4, -60, turns: 4),
     ),
     PenFigure(
-      _bubbles,
+      bubbles,
       x: 344,
       y: 190,
       scale: .8,
@@ -533,13 +533,13 @@ const jonahFish = PenDrawingData(
       ],
     ),
     PenFigure(
-      _seaweed,
+      seaweed,
       x: 40,
       y: 324,
       motion: PenMotion(turns: 3, sway: 3, x: 40, y: 324),
     ),
     PenFigure(
-      _seaweed,
+      seaweed,
       x: 326,
       y: 324,
       scale: .8,
@@ -674,14 +674,14 @@ const jonahPrayer = PenDrawingData(
       motion: PenMotion(turns: 3, dx: 7),
     ),
     PenFigure(
-      _bubbles,
+      bubbles,
       x: 70,
       y: 230,
       scale: .7,
       motion: PenMotion.fall(4, -50, turns: 3),
     ),
     PenFigure(
-      _bubbles,
+      bubbles,
       x: 290,
       y: 240,
       scale: .7,

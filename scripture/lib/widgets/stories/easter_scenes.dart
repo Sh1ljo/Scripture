@@ -187,7 +187,7 @@ const easterSupper = PenDrawingData(
 );
 
 /// The trunk of an old olive tree.
-const _olive = [
+const olive = [
   PenStroke(
     'M-16 0C-10 -18 -18 -32 -10 -48C-8 -62 -20 -72 -34 -82M18 0C12 -16 20 -30 12'
     ' -46C10 -60 22 -70 38 -78M-10 -48C-2 -56 4 -56 12 -46M0 -52C2 -66 0 -76 4'
@@ -202,7 +202,7 @@ const _olive = [
   PenStroke.hatch('M2 -2L14 -2L16 -26L11 -44L2 -46Z', 2.6, -48),
 ];
 
-const _oliveLeaves = [
+const oliveLeaves = [
   PenStroke(
     'M-46 -72C-66 -74 -68 -96 -52 -100C-54 -118 -32 -126 -20 -116C-10 -132 18'
     ' -130 24 -114C40 -122 60 -108 54 -94C68 -84 56 -66 42 -70C32 -58 14 -62 6'
@@ -263,9 +263,9 @@ const easterGarden = PenDrawingData(
       ],
       motion: PenMotion(turns: 2, fade: .5),
     ),
-    PenFigure(_olive, x: 74, y: 268, scale: 1.4),
+    PenFigure(olive, x: 74, y: 268, scale: 1.4),
     PenFigure(
-      _oliveLeaves,
+      oliveLeaves,
       x: 74,
       y: 268,
       scale: 1.4,
@@ -317,7 +317,7 @@ const easterGarden = PenDrawingData(
   ],
 );
 
-const _cross = [
+const cross = [
   PenStroke(
     'M-6 0L-5 -112L-44 -112L-44 -124L-5 -124L-5 -146L7 -146L7 -124L46 -124L46'
     ' -112L7 -112L8 0Z',
@@ -329,7 +329,7 @@ const _cross = [
 ];
 
 /// On the cross, seen from the front.
-const _crucified = [
+const crucified = [
   PenStroke(
     'M-4 -106C-16 -108 -28 -114 -40 -122L-43 -117C-32 -106 -18 -99 -7 -96M6 -106'
     'C18 -108 30 -114 42 -122L45 -117C34 -106 20 -99 9 -96',
@@ -424,10 +424,10 @@ const easterCross = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_cross, x: 72, y: 276, scale: .82),
-    PenFigure(_cross, x: 290, y: 272, scale: .82),
-    PenFigure(_cross, x: 180, y: 252, scale: 1.34),
-    PenFigure(_crucified, x: 180, y: 252, scale: 1.34),
+    PenFigure(cross, x: 72, y: 276, scale: .82),
+    PenFigure(cross, x: 290, y: 272, scale: .82),
+    PenFigure(cross, x: 180, y: 252, scale: 1.34),
+    PenFigure(crucified, x: 180, y: 252, scale: 1.34),
     PenFigure(
       [
         PenStroke('M168 48L196 47L196 57L168 58Z', width: 1, paper: true),
@@ -610,7 +610,7 @@ const easterTomb = PenDrawingData(
 );
 
 /// Jesus seen with both arms open.
-const _risen = [
+const blessing = [
   PenStroke(
     'M-12 -5L-16 0L-5 1L-3 -4M6 -4L8 1L18 0L14 -5',
     width: 1.1,
@@ -662,7 +662,7 @@ const _risen = [
   PenStroke('M-49 -58L-48 -57M48 -69L49 -68', width: 1.6, accent: true),
 ];
 
-const _lily = [
+const lily = [
   PenStroke('M0 0C2 -12 0 -22 3 -32M1 -12C8 -18 12 -18 16 -24', width: 1.1),
   PenStroke(
     'M3 -32C-5 -36 -5 -44 -2 -48C0 -44 2 -44 4 -50C7 -44 9 -44 12 -46C13 -40 10'
@@ -733,9 +733,9 @@ const easterRisen = PenDrawingData(
         PenStroke.hatch('M4 224L50 206L112 216L70 232Z', 4, 24, alpha: .3),
       ],
     ),
-    PenFigure(_olive, x: 326, y: 256, scale: 1.1),
+    PenFigure(olive, x: 326, y: 256, scale: 1.1),
     PenFigure(
-      _oliveLeaves,
+      oliveLeaves,
       x: 326,
       y: 256,
       scale: 1.1,
@@ -761,26 +761,26 @@ const easterRisen = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_risen, x: 210, y: 308, scale: 1.56),
+    PenFigure(blessing, x: 210, y: 308, scale: 1.56),
     PenFigure(jesusHead, x: 208, y: 168, scale: 1.52, flip: true, turn: -8),
     PenFigure(kneeling, x: 84, y: 318, scale: 1.32),
     PenFigure(womanHead, x: 92, y: 225, scale: 1.32, turn: -20),
     PenFigure(
-      _lily,
+      lily,
       x: 290,
       y: 322,
       scale: 1.1,
       motion: PenMotion(turns: 3, sway: 2.4, x: 290, y: 322),
     ),
     PenFigure(
-      _lily,
+      lily,
       x: 326,
       y: 314,
       flip: true,
       motion: PenMotion(turns: 3, phase: .3, sway: 2.4, x: 326, y: 314),
     ),
     PenFigure(
-      _lily,
+      lily,
       x: 24,
       y: 322,
       motion: PenMotion(turns: 3, phase: .6, sway: 2.4, x: 24, y: 322),

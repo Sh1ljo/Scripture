@@ -20,6 +20,15 @@ The Flutter app is in `scripture/`. Run `flutter` and `dart` commands from there
 `flutter analyze` and `flutter test`. Both must pass before a push to `main`,
 because a failure blocks the release.
 
+## The picture Bible
+
+- `scripture/lib/services/picture_bible.dart` has the pages, and
+  `scripture/lib/widgets/stories/` their drawings.
+- Every text needs Croatian and English. A page's `id` is unique and never changes,
+  because the bookmark uses it.
+- Quotes are taken word for word from `scripture/assets/bible.db`. Croatian verse
+  numbers sometimes differ from English ones, so check both.
+
 ## Prayers, novenas and litanies
 
 - They live in `scripture/lib/services/`: `prayers_data.dart`,

@@ -3,15 +3,12 @@ import 'package:provider/provider.dart';
 import '../database/database_helper.dart';
 import '../database/models/verse.dart';
 import '../providers/verse_provider.dart';
-import '../services/bible_stories.dart';
 import '../theme/app_theme.dart';
-import '../widgets/fade_page_route.dart';
 import '../widgets/journal_button.dart';
+import '../widgets/picture_bible_card.dart';
 import '../widgets/settings_dialog.dart';
-import '../widgets/story_card.dart';
 import 'chapter_picker_screen.dart';
 import 'reader_screen.dart';
-import 'story_screen.dart';
 import '../widgets/tour_target.dart';
 
 /// Main Bible browser: book list with integrated search.
@@ -104,13 +101,6 @@ class _BibleScreenState extends State<BibleScreen> {
             builder: (_) => ChapterPickerScreen(book: book),
           ),
         )
-        .then((_) => _searchFocusNode.unfocus());
-  }
-
-  void _openStory(BibleStory story) {
-    _searchFocusNode.unfocus();
-    Navigator.of(context)
-        .push(FadePageRoute<void>(builder: (_) => StoryScreen(story: story)))
         .then((_) => _searchFocusNode.unfocus());
   }
 
@@ -270,19 +260,18 @@ class _BibleScreenState extends State<BibleScreen> {
     ];
 
     return ListView(
-      padding: EdgeInsets.zero,
+      padding: const EdgeInsets.symmetric(horizontal: 24),
       children: [
-        // The stories run to the edges of the screen; the books keep a margin.
         if (_searchController.text.trim().isEmpty)
-          TourTarget(
-            spot: TourSpot.bibleStories,
-            child: _stories(theme, hr),
-          ),
-        for (final row in books)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: row,
+            // Room for the hatched shadow.
+            padding: const EdgeInsets.fromLTRB(0, 12, 6, 14),
+            child: TourTarget(
+              spot: TourSpot.pictureBible,
+              child: PictureBibleCard(hr: hr),
+            ),
           ),
+        ...books,
       ],
     );
   }
@@ -297,42 +286,6 @@ class _BibleScreenState extends State<BibleScreen> {
           color: context.colors.muted,
         ),
       ),
-    );
-  }
-
-  /// The drawn stories, side by side.
-  Widget _stories(ThemeData theme, bool hr) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
-          child: Text(
-            hr ? 'CRTANE PRIČE' : 'DRAWN STORIES',
-            style: theme.textTheme.labelSmall?.copyWith(
-              letterSpacing: 3.0,
-              color: context.colors.muted,
-            ),
-          ),
-        ),
-        SizedBox(
-          // Room for the hatched shadow.
-          height: StoryCard.heightOf(context) + 10,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
-            clipBehavior: Clip.none,
-            itemCount: bibleStories.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 18),
-            itemBuilder: (_, i) => StoryCard(
-              story: bibleStories[i],
-              hr: hr,
-              seed: i + 1,
-              onTap: () => _openStory(bibleStories[i]),
-            ),
-          ),
-        ),
-      ],
     );
   }
 

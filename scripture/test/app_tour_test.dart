@@ -13,8 +13,8 @@ import 'package:scripture/providers/verse_provider.dart';
 import 'package:scripture/screens/bible_screen.dart';
 import 'package:scripture/screens/calendar_screen.dart';
 import 'package:scripture/screens/main_shell.dart';
+import 'package:scripture/screens/picture_bible_screen.dart';
 import 'package:scripture/screens/prayers_screen.dart';
-import 'package:scripture/screens/story_screen.dart';
 import 'package:scripture/services/tour_steps.dart';
 import 'package:scripture/theme/app_theme.dart';
 import 'package:scripture/widgets/app_tour.dart';
@@ -309,28 +309,28 @@ void main() {
     expect(find.text(tourSteps[calendar + 1].title.hr), findsOneWidget);
   });
 
-  testWidgets('opens a drawn story and closes it again', (tester) async {
+  testWidgets('opens the picture Bible and closes it again', (tester) async {
     await open(tester);
-    final stories =
-        tourSteps.indexWhere((s) => s.spots.contains(TourSpot.bibleStories));
-    for (final step in tourSteps.take(stories)) {
+    final card =
+        tourSteps.indexWhere((s) => s.spots.contains(TourSpot.pictureBible));
+    for (final step in tourSteps.take(card)) {
       await follow(tester, step);
     }
-    // Dragging down or up must not carry the lit stories away.
-    final place = TourTarget.rectOf(TourSpot.bibleStories);
-    await tester.dragFrom(placeOf(tourSteps[stories]), const Offset(0, -200));
+    // Dragging down or up must not carry the lit card away.
+    final place = TourTarget.rectOf(TourSpot.pictureBible);
+    await tester.dragFrom(placeOf(tourSteps[card]), const Offset(0, -200));
     await _settle(tester);
-    expect(TourTarget.rectOf(TourSpot.bibleStories), place);
-    expect(find.byType(StoryScreen), findsNothing);
+    expect(TourTarget.rectOf(TourSpot.pictureBible), place);
+    expect(find.byType(PictureBibleScreen), findsNothing);
 
-    await follow(tester, tourSteps[stories]);
-    expect(find.byType(StoryScreen), findsOneWidget);
-    await follow(tester, tourSteps[stories + 1]);
-    expect(find.byType(StoryScreen), findsNothing);
-    expect(find.text(tourSteps[stories + 2].title.hr), findsOneWidget);
+    await follow(tester, tourSteps[card]);
+    expect(find.byType(PictureBibleScreen), findsOneWidget);
+    await follow(tester, tourSteps[card + 1]);
+    expect(find.byType(PictureBibleScreen), findsNothing);
+    expect(find.text(tourSteps[card + 2].title.hr), findsOneWidget);
   });
 
-  testWidgets('finds the stories even if the list was scrolled before',
+  testWidgets('finds the picture Bible even if the list was scrolled before',
       (tester) async {
     await open(tester, withTour: false);
     await tester.tap(find.text('BIBLIJA').last);
@@ -398,8 +398,6 @@ void main() {
   });
 
   testWidgets('swiping sideways turns to the next tab', (tester) async {
-    // Without books there is no row of stories, which takes the swipe itself.
-    books = [];
     await open(tester, withTour: false);
     int tab() => tester
         .widget<BottomNavigationBar>(find.byType(BottomNavigationBar))

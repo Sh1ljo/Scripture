@@ -4,7 +4,7 @@ import 'story_figures.dart';
 import 'story_scenery.dart';
 
 /// The finished ark; its origin is in the middle of the waterline.
-const _ark = [
+const noahsArk = [
   PenStroke(
     'M-74 -44L-74 -84L74 -84L76 -46Z',
     width: 1.2,
@@ -65,7 +65,7 @@ const _ark = [
   ),
 ];
 
-const _elephant = [
+const elephant = [
   PenStroke(
     'M-14 -24L-13 -2L-3 -2L-2 -22M30 -30L31 -2L40 -2L40 -30',
     width: 1,
@@ -101,7 +101,7 @@ const _elephant = [
   PenStroke('M52 -42L46 -41M53 -35L47 -34M54 -28L48 -26', width: .8, alpha: .6),
 ];
 
-const _giraffe = [
+const giraffe = [
   PenStroke(
     'M-20 -46L-18 -22L-21 0L-15 0L-12 -22L-10 -44M4 -46L5 -22L3 0L9 0L12 -22'
     'L14 -46',
@@ -185,7 +185,7 @@ const _ribs = [
   ),
 ];
 
-const _ladder = [
+const ladder = [
   PenStroke('M0 0L22 -96M12 2L34 -94', width: 1.5),
   PenStroke(
     'M2 -10L14 -8M5 -24L17 -22M8 -38L20 -36M12 -52L24 -50M15 -66L27 -64M18'
@@ -195,7 +195,7 @@ const _ladder = [
 ];
 
 /// Swings a hammer; the raised arm of [commanding] without its cloak.
-const _hammering = [
+const hammering = [
   PenStroke(
     'M-14 -5L-20 -1L-11 1L-6 -4M10 -5L12 0L21 0L16 -5',
     width: 1.1,
@@ -227,7 +227,7 @@ const _hammering = [
 ];
 
 /// The right hand and the hammer, held at the origin.
-const _hammer = [
+const hammer = [
   PenStroke('M-6 4L16 -16', width: 1.8),
   PenStroke('M9 -20L15 -26L25 -16L19 -10Z', width: 1.2, paper: true),
   PenStroke.hatch('M9 -20L15 -26L25 -16L19 -10Z', 2, 20, alpha: .6),
@@ -288,7 +288,7 @@ const noahBuilding = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_ladder, x: 60, y: 288, scale: 1.15),
+    PenFigure(ladder, x: 60, y: 288, scale: 1.15),
     // Wood and shavings.
     PenFigure(
       [
@@ -308,10 +308,10 @@ const noahBuilding = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_hammering, x: 204, y: 304, scale: 1.4),
+    PenFigure(hammering, x: 204, y: 304, scale: 1.4),
     PenFigure(elderHead, x: 208, y: 182, scale: 1.4, turn: -6),
     PenFigure(
-      _hammer,
+      hammer,
       x: 252,
       y: 184,
       scale: 1.4,
@@ -349,7 +349,7 @@ const noahAnimals = PenDrawingData(
         PenStroke.hatch('M4 198L50 182L118 190L78 206Z', 4, 24, alpha: .3),
       ],
     ),
-    PenFigure(_ark, x: 262, y: 212, scale: 1.14),
+    PenFigure(noahsArk, x: 262, y: 212, scale: 1.14),
     PenFigure(
       [
         PenStroke(
@@ -377,8 +377,8 @@ const noahAnimals = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_giraffe, x: 132, y: 246, scale: .94),
-    PenFigure(_giraffe, x: 88, y: 252, scale: .98),
+    PenFigure(giraffe, x: 132, y: 246, scale: .94),
+    PenFigure(giraffe, x: 88, y: 252, scale: .98),
     PenFigure(sheep, x: 236, y: 236, scale: .8),
     PenFigure(sheep, x: 210, y: 256, scale: .86),
     PenFigure(
@@ -396,8 +396,8 @@ const noahAnimals = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_elephant, x: 142, y: 304, scale: 1.04),
-    PenFigure(_elephant, x: 48, y: 314, scale: 1.1),
+    PenFigure(elephant, x: 142, y: 304, scale: 1.04),
+    PenFigure(elephant, x: 48, y: 314, scale: 1.1),
     PenFigure(standing, x: 304, y: 300, scale: 1.28, flip: true),
     PenFigure(elderHead, x: 300, y: 189, scale: 1.28, flip: true),
     PenFigure(
@@ -425,7 +425,7 @@ const _floatingArk = PenMotion(
   y: 230,
 );
 
-const _swell = [
+const swell = [
   PenStroke(
     'M-30 0C10 -22 50 -20 84 0C120 -22 168 -24 204 0C240 -20 286 -22 318 0C340'
     ' -12 366 -16 396 -4L396 60L-30 60Z',
@@ -491,19 +491,19 @@ const noahFlood = PenDrawingData(
       ],
     ),
     PenFigure(
-      _swell,
+      swell,
       y: 224,
       motion: PenMotion(turns: 3, dx: 12, dy: 4),
     ),
-    PenFigure(_ark, x: 180, y: 230, scale: 1.12, motion: _floatingArk),
+    PenFigure(noahsArk, x: 180, y: 230, scale: 1.12, motion: _floatingArk),
     PenFigure(
-      _swell,
+      swell,
       x: -20,
       y: 252,
       motion: PenMotion(turns: 3, phase: .4, dx: 14, dy: 5),
     ),
     PenFigure(
-      _swell,
+      swell,
       x: 14,
       y: 288,
       motion: PenMotion(turns: 3, phase: .75, dx: 16, dy: 5),
@@ -521,7 +521,7 @@ const noahFlood = PenDrawingData(
   ],
 );
 
-const _oliveBranch = [
+const oliveBranch = [
   PenStroke('M0 0C8 4 16 6 26 6', width: 1.2),
   PenStroke(
     'M6 3C8 -4 14 -6 18 -5C16 0 12 3 6 3ZM14 6C16 0 22 -2 27 -1C25 4 20 7 14 6Z'
@@ -641,7 +641,7 @@ const noahDove = PenDrawingData(
       motion: PenMotion(turns: 3, dx: 7, dy: 6),
     ),
     PenFigure(
-      _oliveBranch,
+      oliveBranch,
       x: 130,
       y: 112,
       scale: 1.1,
@@ -715,7 +715,7 @@ const noahRainbow = PenDrawingData(
             alpha: .34),
       ],
     ),
-    PenFigure(_ark, x: 180, y: 200, scale: .74, turn: -3),
+    PenFigure(noahsArk, x: 180, y: 200, scale: .74, turn: -3),
     PenFigure(
       [
         PenStroke(

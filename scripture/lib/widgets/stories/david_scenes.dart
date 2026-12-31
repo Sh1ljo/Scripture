@@ -3,7 +3,7 @@ import '../pen_drawing.dart';
 import 'story_figures.dart';
 import 'story_scenery.dart';
 
-const _davidHead = [
+const davidHead = [
   PenStroke(
     'M-3 -10C3 -11 7 -7 7 -2L9 1L7 2C7 6 4 9 0 9C-4 8 -7 3 -7 -3Z',
     width: 1,
@@ -31,7 +31,7 @@ const _davidHead = [
 ];
 
 /// A boy in a short tunic, without arms or head.
-const _davidBody = [
+const davidBody = [
   PenStroke(
     'M-9 -30L-13 -16L-16 -3L-19 1L-7 1L-6 -2L-5 -16L0 -28',
     width: 1.1,
@@ -79,7 +79,7 @@ const _bag = [
   PenStroke('M-22 -40C-18 -34 -12 -34 -8 -39', width: .9, accent: true),
 ];
 
-const _harp = [
+const harp = [
   PenStroke(
     'M-8 24C-18 8 -18 -14 -8 -28C-6 -18 4 -14 16 -18L20 -12C14 4 6 16 -2 26Z',
     width: 1.3,
@@ -94,7 +94,7 @@ const _harp = [
 ];
 
 /// Notes in the air.
-const _music = [
+const music = [
   PenStroke(
     'M0 0L4 -16L10 -13M22 -14L26 -30L33 -27M46 -6L50 -22',
     width: 1.1,
@@ -201,7 +201,7 @@ const davidFlock = PenDrawingData(
       ],
     ),
     PenFigure(shepherdSitting, x: 148, y: 290, scale: 1.5),
-    PenFigure(_harp, x: 184, y: 236, scale: 1.3),
+    PenFigure(harp, x: 184, y: 236, scale: 1.3),
     PenFigure(
       [
         PenStroke(
@@ -216,9 +216,9 @@ const davidFlock = PenDrawingData(
         ),
       ],
     ),
-    PenFigure(_davidHead, x: 150, y: 207, scale: 1.5, turn: 8),
+    PenFigure(davidHead, x: 150, y: 207, scale: 1.5, turn: 8),
     PenFigure(
-      _music,
+      music,
       x: 212,
       y: 188,
       motion: PenMotion(turns: 3, dx: 5, dy: 5, fade: .5),
@@ -232,7 +232,7 @@ const davidFlock = PenDrawingData(
 );
 
 /// Faces right; its helmet is part of it.
-const _goliath = [
+const warrior = [
   PenStroke(
     'M-16 -126C-34 -104 -36 -60 -46 -16C-34 -12 -20 -12 -8 -16L10 -120Z',
     width: 1.1,
@@ -354,7 +354,7 @@ const _goliath = [
   PenStroke.hatch('M-46 -84L-22 -78L0 -84L-10 -70L-32 -70Z', 2.6, -48),
 ];
 
-const _tents = [
+const tents = [
   PenStroke(
     'M0 0L24 -36L52 0ZM42 0L68 -42L98 0Z',
     width: 1.1,
@@ -373,7 +373,7 @@ const _tents = [
   PenStroke.hatch('M68 -42L75 0L96 0Z', 3, -50, alpha: .4),
 ];
 
-const _field = [
+const fields = [
   PenStroke(
     'M-10 300C60 290 130 298 190 294C250 290 310 298 370 292L370 420L-10 420Z',
     width: 1.4,
@@ -417,9 +417,9 @@ const davidGiant = PenDrawingData(
             alpha: .3),
       ],
     ),
-    PenFigure(_tents, x: 14, y: 214, scale: .74),
-    PenFigure(_field, y: -26),
-    PenFigure(_goliath, x: 250, y: 300, scale: 1.2, flip: true),
+    PenFigure(tents, x: 14, y: 214, scale: .74),
+    PenFigure(fields, y: -26),
+    PenFigure(warrior, x: 250, y: 300, scale: 1.2, flip: true),
     // The frightened soldiers.
     PenFigure(standing, x: 32, y: 292, scale: .82),
     PenFigure(manHead, x: 35, y: 221, scale: .82, turn: -14),
@@ -562,7 +562,7 @@ const davidStones = PenDrawingData(
       ],
     ),
     PenFigure(kneeling, x: 138, y: 306, scale: 1.4),
-    PenFigure(_davidHead, x: 146, y: 208, scale: 1.45, turn: 16),
+    PenFigure(davidHead, x: 146, y: 208, scale: 1.45, turn: 16),
     PenFigure(
       [
         PenStroke('M142 222C134 240 126 254 118 262', width: 1.2),
@@ -609,9 +609,9 @@ const davidSling = PenDrawingData(
         PenStroke.hatch('M162 206L230 180L308 196L254 220Z', 4, 24, alpha: .3),
       ],
     ),
-    PenFigure(_field),
-    PenFigure(_goliath, x: 276, y: 318, scale: 1.32, flip: true),
-    PenFigure(_davidBody, x: 96, y: 324, scale: 1.3),
+    PenFigure(fields),
+    PenFigure(warrior, x: 276, y: 318, scale: 1.32, flip: true),
+    PenFigure(davidBody, x: 96, y: 324, scale: 1.3),
     PenFigure(_bag, x: 96, y: 324, scale: 1.3),
     PenFigure(
       [
@@ -636,7 +636,7 @@ const davidSling = PenDrawingData(
         PenStroke('O78 189 4', width: 1.1, paper: true),
       ],
     ),
-    PenFigure(_davidHead, x: 98, y: 216, scale: 1.36, turn: -6),
+    PenFigure(davidHead, x: 98, y: 216, scale: 1.36, turn: -6),
     PenFigure(
       [
         PenStroke('M78 187C62 172 50 158 40 148', width: 1.1),
@@ -725,8 +725,8 @@ const davidVictory = PenDrawingData(
     PenFigure(hoodedHead, x: 310, y: 209, scale: .66, flip: true, turn: 14),
     PenFigure(commanding, x: 342, y: 274, scale: .7, flip: true),
     PenFigure(manHead, x: 340, y: 213, scale: .7, flip: true, turn: 14),
-    PenFigure(_field, y: -16),
-    PenFigure(_davidBody, x: 180, y: 292, scale: 1.44),
+    PenFigure(fields, y: -16),
+    PenFigure(davidBody, x: 180, y: 292, scale: 1.44),
     PenFigure(_bag, x: 180, y: 292, scale: 1.44),
     PenFigure(
       [
@@ -759,7 +759,7 @@ const davidVictory = PenDrawingData(
       ],
       motion: PenMotion(turns: 4, sway: 5, x: 158, y: 244),
     ),
-    PenFigure(_davidHead, x: 182, y: 172, scale: 1.5, turn: -8),
+    PenFigure(davidHead, x: 182, y: 172, scale: 1.5, turn: -8),
     // What is left of all his strength.
     PenFigure(
       [

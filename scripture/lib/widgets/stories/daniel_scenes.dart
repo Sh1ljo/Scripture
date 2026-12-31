@@ -3,7 +3,7 @@ import '../pen_drawing.dart';
 import 'story_figures.dart';
 import 'story_scenery.dart';
 
-const _crown = [
+const crown = [
   PenStroke(
     'M-11 -6L-14 -20L-7 -14L-1 -24L4 -14L11 -20L9 -6C4 -3 -5 -3 -11 -6Z',
     width: 1,
@@ -141,7 +141,7 @@ const danielPrayer = PenDrawingData(
 );
 
 /// The pit seen from the side.
-const _pit = [
+const pit = [
   PenStroke(
     'M-10 146L92 142C98 170 86 196 70 214C44 240 34 280 40 316C100 330 260 330'
     ' 322 316C328 280 316 240 290 214C272 196 262 170 268 142L370 146L370 360'
@@ -187,7 +187,7 @@ const danielPit = PenDrawingData(
     PenFigure(moon, x: 40, y: 52),
     PenFigure(starsA, motion: PenMotion(turns: 3, fade: .6)),
     PenFigure(starsB, motion: PenMotion(turns: 2, phase: .4, fade: .6)),
-    PenFigure(_pit),
+    PenFigure(pit),
     PenFigure(lion, x: 104, y: 306, scale: .92),
     PenFigure(lion, x: 262, y: 304, scale: .92, flip: true),
     PenFigure(
@@ -233,7 +233,7 @@ const danielPit = PenDrawingData(
     ),
     PenFigure(standing, x: 316, y: 146, scale: .92, flip: true),
     PenFigure(manHead, x: 313, y: 66, scale: .92, flip: true, turn: -16),
-    PenFigure(_crown, x: 313, y: 66, scale: .92, flip: true, turn: -16),
+    PenFigure(crown, x: 313, y: 66, scale: .92, flip: true, turn: -16),
     PenFigure(
       [
         PenStroke(
@@ -365,7 +365,7 @@ const danielMorning = PenDrawingData(
       ],
     ),
     PenFigure(birds, x: 36, y: 44, motion: PenMotion(turns: 1, dx: 9, dy: 5)),
-    PenFigure(_pit),
+    PenFigure(pit),
     PenFigure(lion, x: 104, y: 308, scale: .9),
     PenFigure(lion, x: 262, y: 306, scale: .9, flip: true),
     PenFigure(lion, x: 188, y: 322, scale: .84),
@@ -374,7 +374,7 @@ const danielMorning = PenDrawingData(
     PenFigure(manHead, x: 253, y: 57, scale: 1.02, flip: true),
     PenFigure(walking, x: 104, y: 146, scale: 1.02),
     PenFigure(manHead, x: 107, y: 57, scale: 1.02),
-    PenFigure(_crown, x: 107, y: 57, scale: 1.02),
+    PenFigure(crown, x: 107, y: 57, scale: 1.02),
     PenFigure(
       [
         PenStroke(
