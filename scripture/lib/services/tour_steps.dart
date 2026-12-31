@@ -233,7 +233,7 @@ const tourSteps = <TourStep>[
   ),
   TourStep(
     chapter: _bible,
-    title: L10nText('Ilustrirana Biblija', 'The Bible in pictures'),
+    title: L10nText('Cijela priča u slikama', 'The whole story in pictures'),
     body: L10nText(
       'Cijela Biblija ukratko, u crtežima, od stvaranja svijeta do Otkrivenja. Dodirni je.',
       'The whole Bible in brief, in drawings, from the creation to Revelation. Tap it.',

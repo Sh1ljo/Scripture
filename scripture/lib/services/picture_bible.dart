@@ -232,83 +232,83 @@ final pictureBible = <PictureChapter>[
     when: const L10nText('U davna vremena', 'In ancient times'),
     testament: Testament.old,
     slides: [
-      PictureSlide(
+      const PictureSlide(
         id: 'noah-builds',
         drawing: noahBuilding,
-        title: const L10nText('Korablja na suhom', 'An ark on dry land'),
-        text: const L10nText(
+        title: L10nText('Korablja na suhom', 'An ark on dry land'),
+        text: L10nText(
           'Zemlja se napunila zlom, a samo je Noa hodio s Bogom. „Napravi korablju”, rekao mu je Bog, i Noa je gradio, daleko od svakog mora.',
           'The earth was full of evil, and only Noah walked with God. “Build an ark,” God told him, and Noah built it, far from any sea.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Noa je bio čovjek pravedan i neporočan u svom vremenu. S Bogom je Noa hodio.',
           'Noah was a just man and perfect in his generations, and Noah walked with God.',
         ),
-        reference: const L10nText('Postanak 6,9', 'Genesis 6:9'),
-        place: const BiblePlace('Genesis', 'Postanak', 6, 9),
+        reference: L10nText('Postanak 6,9', 'Genesis 6:9'),
+        place: BiblePlace('Genesis', 'Postanak', 6, 9),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'noah-animals',
         drawing: noahAnimals,
-        title: const L10nText('Po dvoje od svih', 'Two of every kind'),
-        text: const L10nText(
+        title: L10nText('Po dvoje od svih', 'Two of every kind'),
+        text: L10nText(
           'Zatim su došle životinje, mužjak i ženka od svake vrste: i velike i male, i one što hode i one što lete. Sve su ušle s Noom i njegovom obitelji.',
           'Then the animals came, male and female of every kind: great and small, those that walk and those that fly. They all went in with Noah and his family.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Što uđe, sve bijaše par, mužjak i ženka od svih bića, kako je Bog naredio Noi. Onda Jahve zatvori za njim vrata.',
           'And they that went in, went in male and female of all flesh, as God had commanded him: and the Lord shut him in.',
         ),
-        reference: const L10nText('Postanak 7,16', 'Genesis 7:16'),
-        place: const BiblePlace('Genesis', 'Postanak', 7, 16),
+        reference: L10nText('Postanak 7,16', 'Genesis 7:16'),
+        place: BiblePlace('Genesis', 'Postanak', 7, 16),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'noah-flood',
         drawing: noahFlood,
-        title: const L10nText('Potop', 'The flood'),
-        text: const L10nText(
+        title: L10nText('Potop', 'The flood'),
+        text: L10nText(
           'Kiša je padala četrdeset dana i četrdeset noći. Voda je prekrila i najviša brda, ali korablja je plovila, a Bog je čuvao sve u njoj.',
           'Rain fell for forty days and forty nights. The water covered even the highest hills, but the ark floated, and God kept everyone in it safe.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Vode su nad zemljom bujale i visoko rasle, a korablja plovila površinom.',
           'And the waters prevailed, and were increased greatly upon the earth; and the ark went upon the face of the waters.',
         ),
-        reference: const L10nText('Postanak 7,18', 'Genesis 7:18'),
-        place: const BiblePlace('Genesis', 'Postanak', 7, 18),
+        reference: L10nText('Postanak 7,18', 'Genesis 7:18'),
+        place: BiblePlace('Genesis', 'Postanak', 7, 18),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'noah-dove',
         drawing: noahDove,
-        title: const L10nText(
+        title: L10nText(
           'Golubica s maslinovim listom',
           'The dove with an olive leaf',
         ),
-        text: const L10nText(
+        text: L10nText(
           'Kad je kiša stala, Noa je pustio golubicu. Predvečer se vratila s maslinovim listom u kljunu. Negdje je opet rasla zemlja.',
           'When the rain had stopped, Noah sent out a dove. Towards evening it came back with an olive leaf in its beak. Somewhere the earth was growing again.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Prema večeri golubica se vrati k njemu, i gle! u kljunu joj svjež maslinov list; tako je Noa doznao da su opale vode sa zemlje.',
           'And the dove came in to him in the evening; and, lo, in her mouth was an olive leaf pluckt off: so Noah knew that the waters were abated from off the earth.',
         ),
-        reference: const L10nText('Postanak 8,11', 'Genesis 8:11'),
-        place: const BiblePlace('Genesis', 'Postanak', 8, 11),
+        reference: L10nText('Postanak 8,11', 'Genesis 8:11'),
+        place: BiblePlace('Genesis', 'Postanak', 8, 11),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'noah-rainbow',
         drawing: noahRainbow,
-        title: const L10nText('Duga', 'The rainbow'),
-        text: const L10nText(
+        title: L10nText('Duga', 'The rainbow'),
+        text: L10nText(
           'Izašli su na suho i zahvalili Bogu. A on je u oblake stavio dugu, znak svoga obećanja: potop više nikada neće uništiti zemlju. Takvo se obećanje u Bibliji zove savez.',
           'They came out onto dry land and thanked God. And he set a rainbow in the clouds, the sign of his promise: never again will a flood destroy the earth. In the Bible such a promise is called a covenant.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Dugu svoju u oblak stavljam, da zalogom bude Savezu između mene i zemlje.',
           'I do set my bow in the cloud, and it shall be for a token of a covenant between me and the earth.',
         ),
-        reference: const L10nText('Postanak 9,13', 'Genesis 9:13'),
-        place: const BiblePlace('Genesis', 'Postanak', 9, 13),
+        reference: L10nText('Postanak 9,13', 'Genesis 9:13'),
+        place: BiblePlace('Genesis', 'Postanak', 9, 13),
       ),
       PictureSlide(
         id: 'babel',
@@ -587,35 +587,35 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Izlazak 1,14', 'Exodus 1:14'),
         place: const BiblePlace('Exodus', 'Izlazak', 1, 14),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'moses-basket',
         drawing: mosesBasket,
-        title: const L10nText('Dijete u košarici', 'The child in the basket'),
-        text: const L10nText(
+        title: L10nText('Dijete u košarici', 'The child in the basket'),
+        text: L10nText(
           'Faraon je dao ubijati hebrejske dječake. Jedna je majka zato položila sina u košaricu među trsku na rijeci. Našla ga je faraonova kći i sažalila se. Dala mu je ime Mojsije.',
           'Pharaoh was having the Hebrew boys killed. So one mother laid her son in a basket among the reeds of the river. Pharaoh’s daughter found him and took pity. She named him Moses.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Nabavi košaricu od papirusove trstike, oblijepi je smolom i paklinom, u nju stavi dijete i položi ga u trstiku na obali Rijeke.',
           'She took for him an ark of bulrushes, and daubed it with slime and with pitch, and put the child therein; and she laid it in the flags by the river’s brink.',
         ),
-        reference: const L10nText('Izlazak 2,3', 'Exodus 2:3'),
-        place: const BiblePlace('Exodus', 'Izlazak', 2, 3),
+        reference: L10nText('Izlazak 2,3', 'Exodus 2:3'),
+        place: BiblePlace('Exodus', 'Izlazak', 2, 3),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'moses-bush',
         drawing: mosesBush,
-        title: const L10nText('Grm koji gori', 'The burning bush'),
-        text: const L10nText(
+        title: L10nText('Grm koji gori', 'The burning bush'),
+        text: L10nText(
           'Godinama poslije Mojsije je u pustinji pasao ovce i ugledao grm koji gori, a ne izgara. Iz plamena mu je progovorio Bog: čuo je vapaj svoga naroda i šalje baš njega. Mojsije je pitao za ime, i Bog mu je rekao svoje.',
           'Years later Moses was tending sheep in the desert when he saw a bush that burned and did not burn up. God spoke to him from the flames: he had heard his people cry, and he was sending him. Moses asked for a name, and God told him his own.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           '„Ja sam koji jesam”, reče Bog Mojsiju.',
           'And God said unto Moses, I AM THAT I AM.',
         ),
-        reference: const L10nText('Izlazak 3,14', 'Exodus 3:14'),
-        place: const BiblePlace('Exodus', 'Izlazak', 3, 14),
+        reference: L10nText('Izlazak 3,14', 'Exodus 3:14'),
+        place: BiblePlace('Exodus', 'Izlazak', 3, 14),
       ),
       PictureSlide(
         id: 'moses-pharaoh',
@@ -647,53 +647,53 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Izlazak 12,13', 'Exodus 12:13'),
         place: const BiblePlace('Exodus', 'Izlazak', 12, 13),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'moses-staff',
         drawing: mosesStaff,
-        title: const L10nText(
+        title: L10nText(
           'Pred njima more, za njima vojska',
           'The sea ahead, an army behind',
         ),
-        text: const L10nText(
+        text: L10nText(
           'Narod je krenuo iz ropstva, ali faraon se predomislio. Pred njima je bilo more, a za njima vojska. „Ne bojte se!” rekao je Mojsije i ispružio ruku nad more.',
           'The people set out from slavery, but Pharaoh changed his mind. The sea lay before them, and behind them came an army. “Do not be afraid!” said Moses, and he stretched out his hand over the sea.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Jahve će se boriti za vas. Budite mirni!',
           'The Lord shall fight for you, and ye shall hold your peace.',
         ),
-        reference: const L10nText('Izlazak 14,14', 'Exodus 14:14'),
-        place: const BiblePlace('Exodus', 'Izlazak', 14, 14),
+        reference: L10nText('Izlazak 14,14', 'Exodus 14:14'),
+        place: BiblePlace('Exodus', 'Izlazak', 14, 14),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'moses-sea',
         drawing: mosesSea,
-        title: const L10nText('Put kroz more', 'A path through the sea'),
-        text: const L10nText(
+        title: L10nText('Put kroz more', 'A path through the sea'),
+        text: L10nText(
           'Cijelu je noć puhao jak vjetar i voda se razdvojila. Prošli su posred mora po suhom, a voda im je stajala kao zid zdesna i slijeva.',
           'All night a strong wind blew, and the water parted. They walked through the middle of the sea on dry ground, with the water like a wall on their right and on their left.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Izraelci siđoše u more na osušeno dno, a vode stajahu kao bedem njima nadesno i nalijevo.',
           'And the children of Israel went into the midst of the sea upon the dry ground: and the waters were a wall unto them on their right hand, and on their left.',
         ),
-        reference: const L10nText('Izlazak 14,22', 'Exodus 14:22'),
-        place: const BiblePlace('Exodus', 'Izlazak', 14, 22),
+        reference: L10nText('Izlazak 14,22', 'Exodus 14:22'),
+        place: BiblePlace('Exodus', 'Izlazak', 14, 22),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'moses-morning',
         drawing: mosesMorning,
-        title: const L10nText('Pjesma slobode', 'A song of freedom'),
-        text: const L10nText(
+        title: L10nText('Pjesma slobode', 'A song of freedom'),
+        text: L10nText(
           'U zoru se more vratilo na svoje mjesto i prekrilo faraonovu vojsku. Narod je bio slobodan. Mojsijeva sestra Mirjam uzela je bubanj i svi su zapjevali Bogu.',
           'At dawn the sea came back to its place and covered Pharaoh’s army. The people were free. Moses’ sister Miriam took her tambourine and they all sang to God.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Moja je snaga, moja pjesma – Jahve jer je mojim postao izbaviteljem.',
           'The Lord is my strength and song, and he is become my salvation.',
         ),
-        reference: const L10nText('Izlazak 15,2', 'Exodus 15:2'),
-        place: const BiblePlace('Exodus', 'Izlazak', 15, 2),
+        reference: L10nText('Izlazak 15,2', 'Exodus 15:2'),
+        place: BiblePlace('Exodus', 'Izlazak', 15, 2),
       ),
     ],
   ),
@@ -954,20 +954,20 @@ final pictureBible = <PictureChapter>[
     when: const L10nText('Oko 1010.–970. pr. Kr.', 'Around 1010–970 BC'),
     testament: Testament.old,
     slides: [
-      PictureSlide(
+      const PictureSlide(
         id: 'david-flock',
         drawing: davidFlock,
-        title: const L10nText('Pastir iz Betlehema', 'The shepherd from Bethlehem'),
-        text: const L10nText(
+        title: L10nText('Pastir iz Betlehema', 'The shepherd from Bethlehem'),
+        text: L10nText(
           'David je bio najmlađi od osmero braće. Dok su stariji išli u rat, on je kod Betlehema čuvao očeve ovce i svirao na harfi. Štitio ih je i od lava i od medvjeda.',
           'David was the youngest of eight brothers. While the older ones went to war, he looked after his father’s sheep near Bethlehem and played the harp. He guarded them from the lion and from the bear.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Ostao je još najmlađi, on je na paši, za stadom.',
           'There remaineth yet the youngest, and, behold, he keepeth the sheep.',
         ),
-        reference: const L10nText('1 Samuel 16,11', '1 Samuel 16:11'),
-        place: const BiblePlace('1 Samuel', '1 Samuel', 16, 11),
+        reference: L10nText('1 Samuel 16,11', '1 Samuel 16:11'),
+        place: BiblePlace('1 Samuel', '1 Samuel', 16, 11),
       ),
       PictureSlide(
         id: 'david-anointed',
@@ -984,65 +984,65 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('1 Samuel 16,7', '1 Samuel 16:7'),
         place: const BiblePlace('1 Samuel', '1 Samuel', 16, 7),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'david-giant',
         drawing: davidGiant,
-        title: const L10nText('Div Golijat', 'The giant Goliath'),
-        text: const L10nText(
+        title: L10nText('Div Golijat', 'The giant Goliath'),
+        text: L10nText(
           'U neprijateljskoj vojsci bio je div Golijat, sav u mjedi. „Dajte mi čovjeka da se borimo!” vikao je svaki dan. Svi su se bojali, čak i kralj Šaul.',
           'In the enemy army there was a giant, Goliath, all in bronze. “Give me a man to fight!” he shouted every day. Everyone was afraid, even King Saul.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Iz filistejskih redova izađe jedan izazivač. Zvao se Golijat, a bio je iz Gata. Visok bijaše šest lakata i jedan pedalj.',
           'And there went out a champion out of the camp of the Philistines, named Goliath, of Gath, whose height was six cubits and a span.',
         ),
-        reference: const L10nText('1 Samuel 17,4', '1 Samuel 17:4'),
-        place: const BiblePlace('1 Samuel', '1 Samuel', 17, 4),
+        reference: L10nText('1 Samuel 17,4', '1 Samuel 17:4'),
+        place: BiblePlace('1 Samuel', '1 Samuel', 17, 4),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'david-stones',
         drawing: davidStones,
-        title: const L10nText('Pet kamenova', 'Five stones'),
-        text: const L10nText(
+        title: L10nText('Pet kamenova', 'Five stones'),
+        text: L10nText(
           'David se javio. Kralj mu je dao svoj oklop, ali bio mu je pretežak. Skinuo ga je i u potoku izabrao pet glatkih kamenova.',
           'David stepped forward. The king gave him his own armour, but it was too heavy. He took it off and chose five smooth stones from the stream.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Jahve koji me izbavio iz lavlje pandže i medvjeđe šape izbavit će me i iz ruku toga Filistejca.',
           'The Lord that delivered me out of the paw of the lion, and out of the paw of the bear, he will deliver me out of the hand of this Philistine.',
         ),
-        reference: const L10nText('1 Samuel 17,37', '1 Samuel 17:37'),
-        place: const BiblePlace('1 Samuel', '1 Samuel', 17, 37),
+        reference: L10nText('1 Samuel 17,37', '1 Samuel 17:37'),
+        place: BiblePlace('1 Samuel', '1 Samuel', 17, 37),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'david-sling',
         drawing: davidSling,
-        title: const L10nText('U ime Gospodnje', 'In the name of the Lord'),
-        text: const L10nText(
+        title: L10nText('U ime Gospodnje', 'In the name of the Lord'),
+        text: L10nText(
           'Golijat se rugao dječaku sa štapom. David se nije dao zastrašiti. Potrčao je prema njemu, zavrtio praćku, i kamen je poletio.',
           'Goliath mocked the boy with a stick. David would not be frightened. He ran towards him, whirled his sling, and the stone flew.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Ti ideš na me mačem, kopljem i sulicom, a ja idem na te u ime Jahve Sebaota.',
           'Thou comest to me with a sword, and with a spear, and with a shield: but I come to thee in the name of the Lord of hosts.',
         ),
-        reference: const L10nText('1 Samuel 17,45', '1 Samuel 17:45'),
-        place: const BiblePlace('1 Samuel', '1 Samuel', 17, 45),
+        reference: L10nText('1 Samuel 17,45', '1 Samuel 17:45'),
+        place: BiblePlace('1 Samuel', '1 Samuel', 17, 45),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'david-victory',
         drawing: davidVictory,
-        title: const L10nText('Pobjeda bez mača', 'Victory without a sword'),
-        text: const L10nText(
+        title: L10nText('Pobjeda bez mača', 'Victory without a sword'),
+        text: L10nText(
           'Jedan je kamen bio dovoljan. Div je pao, a dječak je stajao, bez mača u ruci. Svi su vidjeli da Bogu ne trebaju ni oklop ni velika snaga.',
           'One stone was enough. The giant fell and the boy stood there, with no sword in his hand. Everyone saw that God needs neither armour nor great strength.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Jahve ne daje pobjedu mačem ni kopljem, jer je Jahve gospodar bitke.',
           'The Lord saveth not with sword and spear: for the battle is the Lord’s.',
         ),
-        reference: const L10nText('1 Samuel 17,47', '1 Samuel 17:47'),
-        place: const BiblePlace('1 Samuel', '1 Samuel', 17, 47),
+        reference: L10nText('1 Samuel 17,47', '1 Samuel 17:47'),
+        place: BiblePlace('1 Samuel', '1 Samuel', 17, 47),
       ),
       PictureSlide(
         id: 'david-dances',
@@ -1427,80 +1427,80 @@ final pictureBible = <PictureChapter>[
     ),
     testament: Testament.old,
     slides: [
-      PictureSlide(
+      const PictureSlide(
         id: 'jonah-harbour',
         drawing: jonahHarbour,
-        title: const L10nText('Prorok koji bježi', 'The prophet who ran away'),
-        text: const L10nText(
+        title: L10nText('Prorok koji bježi', 'The prophet who ran away'),
+        text: L10nText(
           'Bog je rekao Joni: „Idi u Ninivu i opomeni taj grad.” Ali Niniva je bila grad neprijatelja, i Jona nije htio. Otišao je u luku i ukrcao se na lađu koja je plovila na drugu stranu.',
           'God told Jonah: “Go to Nineveh and warn that city.” But Nineveh was the city of the enemy, and Jonah did not want to. He went to the harbour and boarded a ship sailing the other way.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Idi u Ninivu, grad veliki, i propovijedaj u njemu … A Jona ustade da pobjegne u Taršiš, daleko od Jahve.',
           'Arise, go to Nineveh, that great city, and cry against it … But Jonah rose up to flee unto Tarshish from the presence of the Lord.',
         ),
-        reference: const L10nText('Jona 1,2–3', 'Jonah 1:2–3'),
-        place: const BiblePlace('Jonah', 'Jona', 1, 2),
+        reference: L10nText('Jona 1,2–3', 'Jonah 1:2–3'),
+        place: BiblePlace('Jonah', 'Jona', 1, 2),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'jonah-storm',
         drawing: jonahStorm,
-        title: const L10nText('Oluja', 'The storm'),
-        text: const L10nText(
+        title: L10nText('Oluja', 'The storm'),
+        text: L10nText(
           'Na moru ih je uhvatila strašna oluja. „Zbog mene je došla”, priznao je Jona. „Bacite me u more i smirit će se.” Teška srca su ga poslušali.',
           'At sea a terrible storm caught them. “It came because of me,” Jonah admitted. “Throw me into the sea and it will grow calm.” With heavy hearts they did as he said.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Ali Jahve podiže na moru silan vjetar i nastade nevrijeme veliko na moru te mišljahu da će se lađa razbiti.',
           'But the Lord sent out a great wind into the sea, and there was a mighty tempest in the sea, so that the ship was like to be broken.',
         ),
-        reference: const L10nText('Jona 1,4', 'Jonah 1:4'),
-        place: const BiblePlace('Jonah', 'Jona', 1, 4),
+        reference: L10nText('Jona 1,4', 'Jonah 1:4'),
+        place: BiblePlace('Jonah', 'Jona', 1, 4),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'jonah-fish',
         drawing: jonahFish,
-        title: const L10nText('Velika riba', 'The great fish'),
-        text: const L10nText(
+        title: L10nText('Velika riba', 'The great fish'),
+        text: L10nText(
           'More se smirilo, a Jona je tonuo. Ali Bog ga nije zaboravio. Poslao je veliku ribu da ga proguta.',
           'The sea grew calm, and Jonah sank. But God had not forgotten him. He sent a big fish to swallow him.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Jahve zapovjedi velikoj ribi da proguta Jonu. Tri dana i tri noći ostade Jona u ribljoj utrobi.',
           'Now the Lord had prepared a great fish to swallow up Jonah. And Jonah was in the belly of the fish three days and three nights.',
         ),
-        reference: const L10nText('Jona 2,1', 'Jonah 1:17'),
-        place: const BiblePlace('Jonah', 'Jona', 1, 17, 2, 1),
+        reference: L10nText('Jona 2,1', 'Jonah 1:17'),
+        place: BiblePlace('Jonah', 'Jona', 1, 17, 2, 1),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'jonah-prayer',
         drawing: jonahPrayer,
-        title: const L10nText('Molitva iz dubine', 'A prayer from the deep'),
-        text: const L10nText(
+        title: L10nText('Molitva iz dubine', 'A prayer from the deep'),
+        text: L10nText(
           'Tri dana i tri noći bio je Jona u ribi. Ondje, u najdubljem mraku, molio je i zahvaljivao. I Bog je zapovjedio ribi da ga izbaci na obalu. Isus će reći da će i on tri dana biti u zemlji, kao Jona u ribi.',
           'For three days and three nights Jonah was inside the fish. There, in the deepest dark, he prayed and gave thanks. And God told the fish to put him ashore. Jesus would say that he too would be three days in the earth, like Jonah in the fish.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Iz nevolje svoje zavapih Jahvi, i on me usliša.',
           'I cried by reason of mine affliction unto the Lord, and he heard me.',
         ),
-        reference: const L10nText('Jona 2,3', 'Jonah 2:2'),
-        place: const BiblePlace('Jonah', 'Jona', 2, 2, 2, 3),
+        reference: L10nText('Jona 2,3', 'Jonah 2:2'),
+        place: BiblePlace('Jonah', 'Jona', 2, 2, 2, 3),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'jonah-city',
         drawing: jonahCity,
-        title: const L10nText('Niniva se obratila', 'Nineveh repents'),
-        text: const L10nText(
+        title: L10nText('Niniva se obratila', 'Nineveh repents'),
+        text: L10nText(
           'Sada je Jona otišao u Ninivu. Ljudi su ga poslušali, čak je i kralj sišao s prijestolja, i svi su se okrenuli od zla. Bog im je oprostio, a Jona se naljutio što je Bog dobar i prema neprijateljima. Knjiga završava pitanjem: zar mi ih ne bude žao?',
           'Now Jonah went to Nineveh. The people listened to him, even the king came down from his throne, and they all turned from evil. God forgave them, and Jonah was angry that God is good even to enemies. The book ends with a question: should I not pity them?',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Znao sam da si ti Bog milostiv i milosrdan, spor na gnjev i bogat milosrđem.',
           'I knew that thou art a gracious God, and merciful, slow to anger, and of great kindness.',
         ),
-        reference: const L10nText('Jona 4,2', 'Jonah 4:2'),
-        place: const BiblePlace('Jonah', 'Jona', 4, 2),
+        reference: L10nText('Jona 4,2', 'Jonah 4:2'),
+        place: BiblePlace('Jonah', 'Jona', 4, 2),
       ),
     ],
   ),
@@ -1657,65 +1657,65 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Daniel 3,17–18', 'Daniel 3:17–18'),
         place: const BiblePlace('Daniel', 'Daniel', 3, 17),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'daniel-prayer',
         drawing: danielPrayer,
-        title: const L10nText('Danielov otvoren prozor', 'Daniel’s open window'),
-        text: const L10nText(
+        title: L10nText('Danielov otvoren prozor', 'Daniel’s open window'),
+        text: L10nText(
           'Kralj Darije zabranio je moliti se ikome osim njemu. Daniel je to čuo, otišao kući, otvorio prozor prema Jeruzalemu i kleknuo. Molio je tri puta na dan, kao i uvijek.',
           'King Darius forbade praying to anyone but himself. Daniel heard of it, went home, opened his window towards Jerusalem and knelt down. He prayed three times a day, as he always had.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Saznavši Daniel da je spis potpisan, otiđe u svoju kuću. Prozori gornje sobe bijahu otvoreni prema Jeruzalemu. Tu je on tri puta na dan padao na koljena blagoslivljajući, moleći i hvaleći Boga, kako je uvijek činio.',
           'Now when Daniel knew that the writing was signed, he went into his house; and his windows being open in his chamber toward Jerusalem, he kneeled upon his knees three times a day, and prayed, and gave thanks before his God, as he did aforetime.',
         ),
-        reference: const L10nText('Daniel 6,11', 'Daniel 6:10'),
-        place: const BiblePlace('Daniel', 'Daniel', 6, 10, 6, 11),
+        reference: L10nText('Daniel 6,11', 'Daniel 6:10'),
+        place: BiblePlace('Daniel', 'Daniel', 6, 10, 6, 11),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'daniel-pit',
         drawing: danielPit,
-        title: const L10nText('U lavskoj jami', 'Into the lions’ den'),
-        text: const L10nText(
+        title: L10nText('U lavskoj jami', 'Into the lions’ den'),
+        text: L10nText(
           'Zavidni su ga ljudi prijavili, pa su ga bacili u lavsku jamu. Kralj je bio žalostan, jer je volio Daniela, ali svoj zakon nije mogao opozvati.',
           'Jealous men reported him, and he was thrown into the lions’ den. The king was sad, for he was fond of Daniel, but he could not take back his own law.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Tada kralj naredi da dovedu Daniela i da ga bace u lavsku jamu. Kralj reče Danielu: „Bog tvoj, kome tako postojano služiš, neka te izbavi.”',
           'Then the king commanded, and they brought Daniel, and cast him into the den of lions. Now the king spake and said unto Daniel, Thy God whom thou servest continually, he will deliver thee.',
         ),
-        reference: const L10nText('Daniel 6,17', 'Daniel 6:16'),
-        place: const BiblePlace('Daniel', 'Daniel', 6, 16, 6, 17),
+        reference: L10nText('Daniel 6,17', 'Daniel 6:16'),
+        place: BiblePlace('Daniel', 'Daniel', 6, 16, 6, 17),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'daniel-lions',
         drawing: danielLions,
-        title: const L10nText('Mirna noć', 'A quiet night'),
-        text: const L10nText(
+        title: L10nText('Mirna noć', 'A quiet night'),
+        text: L10nText(
           'Ali Bog je poslao anđela i zatvorio lavovima ralje. Cijelu noć nijedan nije dotaknuo Daniela.',
           'But God sent his angel and shut the mouths of the lions. All night long not one of them touched Daniel.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Moj je Bog poslao svog Anđela; zatvorio je ralje lavovima te mi ne naudiše, jer sam nedužan pred njim. Pa i pred tobom, o kralju, ja sam bez krivice.',
           'My God hath sent his angel, and hath shut the lions’ mouths, that they have not hurt me: forasmuch as before him innocency was found in me; and also before thee, O king, have I done no hurt.',
         ),
-        reference: const L10nText('Daniel 6,23', 'Daniel 6:22'),
-        place: const BiblePlace('Daniel', 'Daniel', 6, 22, 6, 23),
+        reference: L10nText('Daniel 6,23', 'Daniel 6:22'),
+        place: BiblePlace('Daniel', 'Daniel', 6, 22, 6, 23),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'daniel-morning',
         drawing: danielMorning,
-        title: const L10nText('Živ i zdrav', 'Alive and well'),
-        text: const L10nText(
+        title: L10nText('Živ i zdrav', 'Alive and well'),
+        text: L10nText(
           'U zoru je kralj potrčao k jami. „Daniele, je li te tvoj Bog izbavio?” Daniel se javio živ i zdrav. Izvukli su ga, a kralj je po svoj zemlji dao slaviti Boga živoga.',
           'At dawn the king ran to the den. “Daniel, has your God saved you?” Daniel answered, alive and well. They pulled him out, and the king had the living God honoured throughout his land.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Evo naredbe koju donosim: u svemu mojem kraljevstvu neka se ljudi boje i neka dršću pred Bogom Danielovim: On je Bog živi, on ostaje dovijeka! Njegovo kraljevstvo neće propasti, njegovoj vlasti nema kraja!',
           'I make a decree, That in every dominion of my kingdom men tremble and fear before the God of Daniel: for he is the living God, and stedfast for ever, and his kingdom that which shall not be destroyed, and his dominion shall be even unto the end.',
         ),
-        reference: const L10nText('Daniel 6,27', 'Daniel 6:26'),
-        place: const BiblePlace('Daniel', 'Daniel', 6, 26, 6, 27),
+        reference: L10nText('Daniel 6,27', 'Daniel 6:26'),
+        place: BiblePlace('Daniel', 'Daniel', 6, 26, 6, 27),
       ),
       PictureSlide(
         id: 'esther',
@@ -1879,65 +1879,65 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Matej 1,20–21', 'Matthew 1:20–21'),
         place: const BiblePlace('Matthew', 'Matej', 1, 20),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'nativity-journey',
         drawing: nativityJourney,
-        title: const L10nText('Put u Betlehem', 'The road to Bethlehem'),
-        text: const L10nText(
+        title: L10nText('Put u Betlehem', 'The road to Bethlehem'),
+        text: L10nText(
           'Car August htio je popisati cijeli svijet i svatko je morao u svoj grad. Tako je iz Nazareta krenuo i Josip, a s njim Marija, koja je čekala dijete. Put do Betlehema bio je dug.',
           'Caesar Augustus wanted the whole world counted, and everyone had to go to their own town. So Joseph set out from Nazareth, and with him Mary, who was expecting a child. It was a long way to Bethlehem.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Tako i Josip, budući da je bio iz doma i loze Davidove, uziđe iz Galileje, iz grada Nazareta, u Judeju – u grad Davidov, koji se zove Betlehem.',
           'And Joseph also went up from Galilee, out of the city of Nazareth, into Judea, unto the city of David, which is called Bethlehem.',
         ),
-        reference: const L10nText('Luka 2,4', 'Luke 2:4'),
-        place: const BiblePlace('Luke', 'Luka', 2, 4),
+        reference: L10nText('Luka 2,4', 'Luke 2:4'),
+        place: BiblePlace('Luke', 'Luka', 2, 4),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'nativity-inn',
         drawing: nativityInn,
-        title: const L10nText('Nema mjesta', 'No room'),
-        text: const L10nText(
+        title: L10nText('Nema mjesta', 'No room'),
+        text: L10nText(
           'Dok su bili ondje, Mariji je došlo vrijeme da rodi. Ali u svratištu za njih nije bilo mjesta. Stoljećima prije prorok Mihej zapisao je da će baš iz malog Betlehema doći vladar Izraelov.',
           'While they were there, the time came for Mary to give birth. But there was no room for them at the inn. Centuries earlier the prophet Micah had written that the ruler of Israel would come from little Bethlehem.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'A ti, Betleheme Efrato, najmanji među kneževstvima Judinim, iz tebe će mi izaći onaj koji će vladati Izraelom; njegov je iskon od davnina, od vječnih vremena.',
           'But thou, Beth-lehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting.',
         ),
-        reference: const L10nText('Mihej 5,1', 'Micah 5:2'),
-        place: const BiblePlace('Micah', 'Mihej', 5, 2, 5, 1),
+        reference: L10nText('Mihej 5,1', 'Micah 5:2'),
+        place: BiblePlace('Micah', 'Mihej', 5, 2, 5, 1),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'nativity-manger',
         drawing: nativityManger,
-        title: const L10nText('Dijete u jaslama', 'The child in the manger'),
-        text: const L10nText(
+        title: L10nText('Dijete u jaslama', 'The child in the manger'),
+        text: L10nText(
           'Rodila je sina, povila ga i položila u jasle. Onaj kojega je svijet dugo čekao spavao je na slami. Riječ koja je stvorila zvijezde postala je dijete koje još ne zna govoriti.',
           'She gave birth to a son, wrapped him in cloths and laid him in a manger. The one the world had long been waiting for slept on straw. The Word that made the stars became a child who could not yet speak.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'I Riječ tijelom postade i nastani se među nama i vidjesmo slavu njegovu.',
           'And the Word was made flesh, and dwelt among us.',
         ),
-        reference: const L10nText('Ivan 1,14', 'John 1:14'),
-        place: const BiblePlace('John', 'Ivan', 1, 14),
+        reference: L10nText('Ivan 1,14', 'John 1:14'),
+        place: BiblePlace('John', 'Ivan', 1, 14),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'nativity-angel',
         drawing: nativityAngel,
-        title: const L10nText('Pastiri u noći', 'Shepherds in the night'),
-        text: const L10nText(
+        title: L10nText('Pastiri u noći', 'Shepherds in the night'),
+        text: L10nText(
           'U tom su kraju pastiri noću čuvali stado. Odjednom ih je obasjala svjetlost i anđeo im je javio najveću vijest na svijetu. Nisu je prvi čuli ni kraljevi ni svećenici, nego oni koje nitko nije pitao.',
           'In that country shepherds were watching their flock by night. Suddenly a light shone around them, and an angel told them the greatest news in the world. The first to hear it were neither kings nor priests, but people no one ever asked.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Ne bojte se! Evo javljam vam blagovijest, veliku radost za sav narod! Danas vam se u gradu Davidovu rodio Spasitelj – Krist, Gospodin.',
           'Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.',
         ),
-        reference: const L10nText('Luka 2,10–11', 'Luke 2:10–11'),
-        place: const BiblePlace('Luke', 'Luka', 2, 10),
+        reference: L10nText('Luka 2,10–11', 'Luke 2:10–11'),
+        place: BiblePlace('Luke', 'Luka', 2, 10),
       ),
       PictureSlide(
         id: 'simeon',
@@ -1954,20 +1954,20 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Luka 2,29–31', 'Luke 2:29–31'),
         place: const BiblePlace('Luke', 'Luka', 2, 29),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'magi',
         drawing: nativityMagi,
-        title: const L10nText('Mudraci s Istoka', 'Wise men from the East'),
-        text: const L10nText(
+        title: L10nText('Mudraci s Istoka', 'Wise men from the East'),
+        text: L10nText(
           'Mudraci s Istoka krenuli su za zvijezdom. Išla je pred njima sve dok nije stala nad mjestom gdje je bilo dijete. Poklonili su mu se i darovali mu zlato, tamjan i smirnu.',
           'Wise men from the East followed a star. It went ahead of them until it stopped over the place where the child was. They bowed down to him and gave him gold, frankincense and myrrh.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Kad ugledaše zvijezdu, obradovaše se radošću veoma velikom. Uđu u kuću, ugledaju dijete s Marijom, majkom njegovom, padnu ničice i poklone mu se.',
           'When they saw the star, they rejoiced with exceeding great joy. And when they were come into the house, they saw the young child with Mary his mother, and fell down, and worshipped him.',
         ),
-        reference: const L10nText('Matej 2,10–11', 'Matthew 2:10–11'),
-        place: const BiblePlace('Matthew', 'Matej', 2, 10),
+        reference: L10nText('Matej 2,10–11', 'Matthew 2:10–11'),
+        place: BiblePlace('Matthew', 'Matej', 2, 10),
       ),
       PictureSlide(
         id: 'flight-egypt',
@@ -2200,80 +2200,80 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Luka 10,33–34', 'Luke 10:33–34'),
         place: const BiblePlace('Luke', 'Luka', 10, 33),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'lost-flock',
         drawing: lostFlock,
-        title: const L10nText('Sto ovaca', 'A hundred sheep'),
-        text: const L10nText(
+        title: L10nText('Sto ovaca', 'A hundred sheep'),
+        text: L10nText(
           'Pobožni su ljudi prigovarali Isusu što jede s grešnicima. A on im je ispričao ovu priču. Bio jednom pastir koji je imao sto ovaca.',
           'The pious complained that Jesus ate with sinners. So he told them this story. There was once a shepherd who had a hundred sheep.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Stoga farizeji i pismoznanci mrmljahu: „Ovaj prima grešnike, i blaguje s njima.”',
           'And the Pharisees and scribes murmured, saying, This man receiveth sinners, and eateth with them.',
         ),
-        reference: const L10nText('Luka 15,2', 'Luke 15:2'),
-        place: const BiblePlace('Luke', 'Luka', 15, 2),
+        reference: L10nText('Luka 15,2', 'Luke 15:2'),
+        place: BiblePlace('Luke', 'Luka', 15, 2),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'lost-alone',
         drawing: lostAlone,
-        title: const L10nText('Jedna se izgubila', 'One is lost'),
-        text: const L10nText(
+        title: L10nText('Jedna se izgubila', 'One is lost'),
+        text: L10nText(
           'Jednoga dana jedna se izgubila. Ostala je sama, daleko od stada. Devedeset i devet ih je još bilo na broju, i netko bi rekao da je to dovoljno.',
           'One day one of them got lost. It was all alone, far from the flock. Ninety-nine were still there, and some would say that was enough.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Tako ni Otac vaš, koji je na nebesima, neće da propadne ni jedan od ovih malenih.',
           'Even so it is not the will of your Father which is in heaven, that one of these little ones should perish.',
         ),
-        reference: const L10nText('Matej 18,14', 'Matthew 18:14'),
-        place: const BiblePlace('Matthew', 'Matej', 18, 14),
+        reference: L10nText('Matej 18,14', 'Matthew 18:14'),
+        place: BiblePlace('Matthew', 'Matej', 18, 14),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'lost-search',
         drawing: lostSearch,
-        title: const L10nText('Pastir traži', 'The shepherd searches'),
-        text: const L10nText(
+        title: L10nText('Pastir traži', 'The shepherd searches'),
+        text: L10nText(
           'Pastir je ostavio devedeset i devet ovaca i krenuo za onom jednom. Nije odustao dok je nije našao.',
           'The shepherd left the ninety-nine and went after the one. He did not give up until he found it.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Tko to od vas, ako ima sto ovaca pa izgubi jednu od njih, ne ostavi onih devedeset i devet u pustinji te pođe za izgubljenom dok je ne nađe?',
           'What man of you, having an hundred sheep, if he lose one of them, doth not leave the ninety and nine in the wilderness, and go after that which is lost, until he find it?',
         ),
-        reference: const L10nText('Luka 15,4', 'Luke 15:4'),
-        place: const BiblePlace('Luke', 'Luka', 15, 4),
+        reference: L10nText('Luka 15,4', 'Luke 15:4'),
+        place: BiblePlace('Luke', 'Luka', 15, 4),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'lost-found',
         drawing: lostFound,
-        title: const L10nText('Našao ju je', 'He finds it'),
-        text: const L10nText(
+        title: L10nText('Našao ju je', 'He finds it'),
+        text: L10nText(
           'I našao ju je. Nije se ljutio na nju, samo se radovao. Isus je za sebe rekao da je on taj pastir.',
           'And he did find it. He was not angry with it, only glad. Jesus said of himself that he is that shepherd.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Ja sam pastir dobri. Pastir dobri život svoj polaže za ovce.',
           'I am the good shepherd: the good shepherd giveth his life for the sheep.',
         ),
-        reference: const L10nText('Ivan 10,11', 'John 10:11'),
-        place: const BiblePlace('John', 'Ivan', 10, 11),
+        reference: L10nText('Ivan 10,11', 'John 10:11'),
+        place: BiblePlace('John', 'Ivan', 10, 11),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'lost-home',
         drawing: lostHome,
-        title: const L10nText('Radost na nebu', 'Joy in heaven'),
-        text: const L10nText(
+        title: L10nText('Radost na nebu', 'Joy in heaven'),
+        text: L10nText(
           'Stavio ju je na ramena, odnio kući i pozvao prijatelje: „Radujte se sa mnom!” Tako se, kaže Isus, i nebo raduje svakome tko se vrati Bogu.',
           'He laid it on his shoulders, carried it home and called his friends: “Rejoice with me!” In the same way, says Jesus, heaven rejoices over everyone who turns back to God.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Kažem vam, tako će na nebu biti veća radost zbog jednog obraćena grešnika nego li zbog devedeset i devet pravednika kojima ne treba obraćenja.',
           'I say unto you, that likewise joy shall be in heaven over one sinner that repenteth, more than over ninety and nine just persons, which need no repentance.',
         ),
-        reference: const L10nText('Luka 15,7', 'Luke 15:7'),
-        place: const BiblePlace('Luke', 'Luka', 15, 7),
+        reference: L10nText('Luka 15,7', 'Luke 15:7'),
+        place: BiblePlace('Luke', 'Luka', 15, 7),
       ),
       PictureSlide(
         id: 'prodigal-pigs',
@@ -2375,80 +2375,80 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Marko 5,41', 'Mark 5:41'),
         place: const BiblePlace('Mark', 'Marko', 5, 41),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'storm-departure',
         drawing: stormDeparture,
-        title: const L10nText('Na drugu obalu', 'To the other side'),
-        text: const L10nText(
+        title: L10nText('Na drugu obalu', 'To the other side'),
+        text: L10nText(
           'Jedne večeri Isus reče učenicima: „Prijeđimo na drugu obalu!” Ostavili su mnoštvo i otisnuli se na jezero, a pratile su ih i druge lađe.',
           'One evening Jesus said to his disciples: “Let us cross to the other side.” They left the crowd and set out on the lake, and other boats went with them.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Oni otpuste mnoštvo i povezu Isusa kako već bijaše u lađi. A pratile su ga i druge lađe.',
           'And when they had sent away the multitude, they took him even as he was in the ship. And there were also with him other little ships.',
         ),
-        reference: const L10nText('Marko 4,36', 'Mark 4:36'),
-        place: const BiblePlace('Mark', 'Marko', 4, 36),
+        reference: L10nText('Marko 4,36', 'Mark 4:36'),
+        place: BiblePlace('Mark', 'Marko', 4, 36),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'storm-waves',
         drawing: stormWaves,
-        title: const L10nText('Oluja na jezeru', 'The storm on the lake'),
-        text: const L10nText(
+        title: L10nText('Oluja na jezeru', 'The storm on the lake'),
+        text: L10nText(
           'Odjednom se podigla žestoka oluja. Valovi su udarali u lađu i već su je gotovo napunili vodom. Uplašili su se i iskusni ribari.',
           'All at once a fierce storm came up. The waves beat against the boat until it was almost full of water. Even experienced fishermen were afraid.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Najednom nasta žestoka oluja, na lađu navale valovi te su je već gotovo napunili.',
           'And there arose a great storm of wind, and the waves beat into the ship, so that it was now full.',
         ),
-        reference: const L10nText('Marko 4,37', 'Mark 4:37'),
-        place: const BiblePlace('Mark', 'Marko', 4, 37),
+        reference: L10nText('Marko 4,37', 'Mark 4:37'),
+        place: BiblePlace('Mark', 'Marko', 4, 37),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'storm-asleep',
         drawing: stormAsleep,
-        title: const L10nText('Isus spava', 'Jesus sleeps'),
-        text: const L10nText(
+        title: L10nText('Isus spava', 'Jesus sleeps'),
+        text: L10nText(
           'A Isus je na krmi spavao, s glavom na uzglavku. Učenici su ga probudili i pitali ono što i mi pitamo kad nam je teško.',
           'But Jesus was asleep in the stern, his head on a cushion. The disciples woke him and asked what we too ask when times are hard.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Učitelju! Zar ne mariš što ginemo?',
           'Master, carest thou not that we perish?',
         ),
-        reference: const L10nText('Marko 4,38', 'Mark 4:38'),
-        place: const BiblePlace('Mark', 'Marko', 4, 38),
+        reference: L10nText('Marko 4,38', 'Mark 4:38'),
+        place: BiblePlace('Mark', 'Marko', 4, 38),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'storm-command',
         drawing: stormCommand,
-        title: const L10nText('Utihni!', 'Be still!'),
-        text: const L10nText(
+        title: L10nText('Utihni!', 'Be still!'),
+        text: L10nText(
           'Isus je ustao, zaprijetio vjetru i progovorio moru, kao što se govori nemirnom djetetu.',
           'Jesus stood up, rebuked the wind and spoke to the sea, as one speaks to a restless child.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'On se probudi, zaprijeti vjetru i reče moru: „Utihni! Umukni!” I smiri se vjetar i nasta velika utiha.',
           'And he arose, and rebuked the wind, and said unto the sea, Peace, be still. And the wind ceased, and there was a great calm.',
         ),
-        reference: const L10nText('Marko 4,39', 'Mark 4:39'),
-        place: const BiblePlace('Mark', 'Marko', 4, 39),
+        reference: L10nText('Marko 4,39', 'Mark 4:39'),
+        place: BiblePlace('Mark', 'Marko', 4, 39),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'storm-calm',
         drawing: stormCalm,
-        title: const L10nText('Velika tišina', 'A great calm'),
-        text: const L10nText(
+        title: L10nText('Velika tišina', 'A great calm'),
+        text: L10nText(
           'Vjetar je stao i nastala je velika tišina. „Zašto se bojite?” upitao ih je. „Zar još nemate vjere?” A oni su se pitali tko je on.',
           'The wind dropped and there was a great calm. “Why are you afraid?” he asked them. “Do you still have no faith?” And they wondered who he was.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Tko li je ovaj da mu se i vjetar i more pokoravaju?',
           'What manner of man is this, that even the wind and the sea obey him?',
         ),
-        reference: const L10nText('Marko 4,41', 'Mark 4:41'),
-        place: const BiblePlace('Mark', 'Marko', 4, 41),
+        reference: L10nText('Marko 4,41', 'Mark 4:41'),
+        place: BiblePlace('Mark', 'Marko', 4, 41),
       ),
       PictureSlide(
         id: 'loaves',
@@ -2655,35 +2655,35 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Ivan 13,34', 'John 13:34'),
         place: const BiblePlace('John', 'Ivan', 13, 34),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'last-supper',
         drawing: easterSupper,
-        title: const L10nText('Posljednja večera', 'The Last Supper'),
-        text: const L10nText(
+        title: L10nText('Posljednja večera', 'The Last Supper'),
+        text: L10nText(
           'Bila je pashalna noć, spomen na izlazak iz Egipta. Isus je uzeo kruh, zahvalio, razlomio ga i dao učenicima, a zatim i čašu. Sada je on Jaganjac čija krv spašava. Njegove se riječi ponavljaju na svakoj misi.',
           'It was Passover night, in memory of the exodus from Egypt. Jesus took bread, gave thanks, broke it and gave it to his disciples, and then the cup. Now he is the Lamb whose blood saves. His words are repeated at every Mass.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Ovo je tijelo moje koje se za vas predaje. Ovo činite meni na spomen.',
           'This is my body which is given for you: this do in remembrance of me.',
         ),
-        reference: const L10nText('Luka 22,19', 'Luke 22:19'),
-        place: const BiblePlace('Luke', 'Luka', 22, 19),
+        reference: L10nText('Luka 22,19', 'Luke 22:19'),
+        place: BiblePlace('Luke', 'Luka', 22, 19),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'gethsemane',
         drawing: easterGarden,
-        title: const L10nText('U Getsemanskom vrtu', 'In the garden of Gethsemane'),
-        text: const L10nText(
+        title: L10nText('U Getsemanskom vrtu', 'In the garden of Gethsemane'),
+        text: L10nText(
           'Zatim je otišao na Maslinsku goru i molio. Bojao se, i znoj mu je kapao kao krv. Zamolio je učenike da bdiju s njim, a oni su zaspali od žalosti.',
           'Then he went to the Mount of Olives and prayed. He was afraid, and his sweat fell like blood. He had asked his disciples to keep watch with him, but they fell asleep from sorrow.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Oče! Ako hoćeš, otkloni ovu čašu od mene. Ali ne moja volja, nego tvoja neka bude!',
           'Father, if thou be willing, remove this cup from me: nevertheless not my will, but thine, be done.',
         ),
-        reference: const L10nText('Luka 22,42', 'Luke 22:42'),
-        place: const BiblePlace('Luke', 'Luka', 22, 42),
+        reference: L10nText('Luka 22,42', 'Luke 22:42'),
+        place: BiblePlace('Luke', 'Luka', 22, 42),
       ),
       PictureSlide(
         id: 'judas',
@@ -2745,20 +2745,20 @@ final pictureBible = <PictureChapter>[
         reference: const L10nText('Ivan 19,17', 'John 19:17'),
         place: const BiblePlace('John', 'Ivan', 19, 17),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'crucifixion',
         drawing: easterCross,
-        title: const L10nText('Raspeće', 'The crucifixion'),
-        text: const L10nText(
+        title: L10nText('Raspeće', 'The crucifixion'),
+        text: L10nText(
           'Razapeli su ga na Golgoti između dvojice razbojnika. Molio je za one koji su ga ubijali, a jednomu od razbojnika obećao raj. Ivanu je povjerio svoju majku. U podne se smračilo, a oko tri sata poslijepodne rekao je: „Dovršeno je!” I umro je za nas.',
           'They crucified him on Golgotha between two robbers. He prayed for those who were killing him and promised paradise to one of the robbers. He entrusted his mother to John. At noon it grew dark, and about three in the afternoon he said: “It is finished.” And he died for us.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Oče, oprosti im, ne znaju što čine!',
           'Father, forgive them; for they know not what they do.',
         ),
-        reference: const L10nText('Luka 23,34', 'Luke 23:34'),
-        place: const BiblePlace('Luke', 'Luka', 23, 34),
+        reference: L10nText('Luka 23,34', 'Luke 23:34'),
+        place: BiblePlace('Luke', 'Luka', 23, 34),
       ),
       PictureSlide(
         id: 'burial',
@@ -2782,35 +2782,35 @@ final pictureBible = <PictureChapter>[
     when: const L10nText('Oko 30. po Kr.', 'Around AD 30'),
     testament: Testament.newer,
     slides: [
-      PictureSlide(
+      const PictureSlide(
         id: 'empty-tomb',
         drawing: easterTomb,
-        title: const L10nText('Prazan grob', 'The empty tomb'),
-        text: const L10nText(
+        title: L10nText('Prazan grob', 'The empty tomb'),
+        text: L10nText(
           'U nedjelju rano ujutro žene su donijele miomirise na grob. Kamen je bio odmaknut, a grob prazan. Dva čovjeka u sjajnoj odjeći pitala su ih zašto Živoga traže ovdje.',
           'Early on Sunday morning the women brought spices to the tomb. The stone had been rolled away and the tomb was empty. Two men in shining clothes asked them why they were looking for the living one here.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Što tražite Živoga među mrtvima? Nije ovdje, nego uskrsnu!',
           'Why seek ye the living among the dead? He is not here, but is risen.',
         ),
-        reference: const L10nText('Luka 24,5–6', 'Luke 24:5–6'),
-        place: const BiblePlace('Luke', 'Luka', 24, 5),
+        reference: L10nText('Luka 24,5–6', 'Luke 24:5–6'),
+        place: BiblePlace('Luke', 'Luka', 24, 5),
       ),
-      PictureSlide(
+      const PictureSlide(
         id: 'risen',
         drawing: easterRisen,
-        title: const L10nText('Marijo!', 'Mary!'),
-        text: const L10nText(
+        title: L10nText('Marijo!', 'Mary!'),
+        text: L10nText(
           'Marija Magdalena plakala je u vrtu. Netko joj je prišao i ona je mislila da je vrtlar. A on ju je zazvao po imenu i tada ga je prepoznala. Isus je živ. Prva je to javila apostolima.',
           'Mary Magdalene was weeping in the garden. Someone came up to her, and she thought it was the gardener. Then he called her by name, and she knew him. Jesus is alive. She was the first to tell the apostles.',
         ),
-        quote: const L10nText(
+        quote: L10nText(
           'Kaže joj Isus: „Marijo!” Ona se okrene te će mu hebrejski: „Rabbuni!” – što znači: „Učitelju!”',
           'Jesus saith unto her, Mary. She turned herself, and saith unto him, Rabboni; which is to say, Master.',
         ),
-        reference: const L10nText('Ivan 20,16', 'John 20:16'),
-        place: const BiblePlace('John', 'Ivan', 20, 16),
+        reference: L10nText('Ivan 20,16', 'John 20:16'),
+        place: BiblePlace('John', 'Ivan', 20, 16),
       ),
       PictureSlide(
         id: 'emmaus',

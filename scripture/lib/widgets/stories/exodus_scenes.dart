@@ -167,7 +167,7 @@ final waterFromRock = scene([
   const PenFigure(mountains, y: -6),
   const PenFigure(rocks, x: 214, y: 300, scale: 1.4),
   const PenFigure(ground),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M232 196L250 192C256 226 276 262 300 306C262 316 214 316 184 306C212 270'
       ' 228 232 232 196Z',
@@ -185,7 +185,7 @@ final waterFromRock = scene([
       accent: true,
       alpha: .7,
     ),
-  ], motion: const PenMotion(turns: 6, dx: 1.6)),
+  ], motion: PenMotion(turns: 6, dx: 1.6)),
   sketch(const [
     PenStroke(
       'M120 330C150 314 200 310 242 312C290 310 324 320 350 332',
@@ -287,7 +287,7 @@ final tabernacle = scene([
   glow(180, 100, 160, .46),
 ], [
   const PenFigure(mountains, y: 0),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M150 192C132 176 146 158 138 142C124 126 142 108 134 90C122 72 142 54 134'
       ' 36C126 20 146 4 140 -8L224 -8C232 8 216 22 226 38C238 54 220 72 230 90'
@@ -303,7 +303,7 @@ final tabernacle = scene([
       width: 1,
       alpha: .55,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 4)),
+  ], motion: PenMotion(turns: 2, dx: 4)),
   const PenFigure(ground),
   sketch(const [
     PenStroke('M94 290L94 196L266 196L266 290Z', width: 1.3, paper: true),
@@ -481,7 +481,7 @@ final jerichoFalls = scene([
       width: 1.8,
     ),
   ]),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M150 142L162 136L170 146L160 156ZM206 90L218 86L224 98L212 104ZM268 96L280'
       ' 92L284 104L272 108ZM322 140L334 134L340 146L328 152ZM128 200L138 196L142'
@@ -489,8 +489,8 @@ final jerichoFalls = scene([
       width: 1.2,
       paper: true,
     ),
-  ], motion: const PenMotion(turns: 4, dx: 4, dy: 7)),
-  PenFigure(const [
+  ], motion: PenMotion(turns: 4, dx: 4, dy: 7)),
+  const PenFigure([
     PenStroke(
       'M120 280C112 262 130 252 142 260C148 246 170 246 176 260C190 248 210 254'
       ' 212 268C226 254 250 256 254 270C268 256 290 258 296 272C312 260 334 266'
@@ -499,7 +499,7 @@ final jerichoFalls = scene([
       paper: true,
       alpha: .7,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 6, dy: 2)),
+  ], motion: PenMotion(turns: 2, dx: 6, dy: 2)),
   const PenFigure(ground),
   ...person(armless, priestHead, 44, 312, scale: 1.28, nod: -16),
   PenFigure(hornBlown, x: 60, y: 206, scale: 1.3, turn: -16,

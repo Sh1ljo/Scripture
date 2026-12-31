@@ -164,7 +164,7 @@ final stephen = scene([
   glow(120, 70, 150, .6),
 ], [
   const PenFigure(heavenlyRays, x: 116, y: -10, motion: pulse),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M40 104C38 86 62 80 74 90C86 76 112 80 120 90C134 76 160 78 168 92C184 84 202'
       ' 92 198 108Z',
@@ -172,7 +172,7 @@ final stephen = scene([
       paper: true,
       tint: .06,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 4)),
+  ], motion: PenMotion(turns: 2, dx: 4)),
   ...person(opensArms, jesusHead, 118, 94, scale: .76, nod: 6),
   const PenFigure(cityGate, x: 306, y: 270, scale: .7),
   const PenFigure(hills, y: 10),
@@ -377,7 +377,7 @@ final shipwreck = scene([
       scale: 1.2,
       turn: 14,
       motion: PenMotion(turns: 3, sway: 2, x: 240, y: 260)),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M60 280C80 250 110 250 126 268C116 266 110 272 112 280C140 256 180 252 200'
       ' 274C190 272 184 278 188 286C220 262 262 262 282 284C272 282 266 288 270 294'
@@ -387,7 +387,7 @@ final shipwreck = scene([
     ),
     PenStroke.hatch('M70 292L112 284L188 290L270 298L370 296L370 344L60 344Z',
         4.6, -20, alpha: .36),
-  ], motion: const PenMotion(turns: 3, dx: 8, dy: 3)),
+  ], motion: PenMotion(turns: 3, dx: 8, dy: 3)),
   sketch(const [
     PenStroke(
       'M-10 290C30 278 80 284 104 300C118 312 122 330 120 350L-10 350Z',
@@ -403,10 +403,10 @@ final shipwreck = scene([
       flip: true,
       nod: -20,
       motion: const PenMotion(turns: 3, dy: 3)),
-  PenFigure(const [
+  const PenFigure([
     PenStroke('M116 312L190 304L192 312L118 320Z', width: 1.3, paper: true),
     PenStroke('M110 326C130 318 160 324 200 316', width: 1.1, accent: true),
-  ], motion: const PenMotion(turns: 3, dy: 3)),
+  ], motion: PenMotion(turns: 3, dy: 3)),
 ]);
 
 final paulWrites = scene([
@@ -516,7 +516,7 @@ final patmos = scene([
 ], [
   const PenFigure(shine, x: 246, y: 96, scale: 1.9, motion: pulse),
   ...person(opensArms, jesusHead, 246, 168, scale: 1.2),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M170 172C172 156 196 154 206 164C218 152 244 154 252 164C266 152 290 154 298'
       ' 166C312 160 328 168 324 180Z',
@@ -524,7 +524,7 @@ final patmos = scene([
       paper: true,
       tint: .06,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 5)),
+  ], motion: PenMotion(turns: 2, dx: 5)),
   const PenFigure(_star, x: 176, y: 58, motion: twinkle),
   const PenFigure(_star, x: 200, y: 36, motion: twinkle2),
   const PenFigure(_star, x: 230, y: 24, motion: twinkle),
@@ -533,7 +533,7 @@ final patmos = scene([
   const PenFigure(_star, x: 316, y: 58, motion: twinkle2),
   const PenFigure(_star, x: 330, y: 86, motion: twinkle),
   const PenFigure(lake, y: -6),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M200 262C222 256 244 266 268 260M280 280C304 274 328 284 352 278M230 304C256'
       ' 298 284 308 310 302',
@@ -541,7 +541,7 @@ final patmos = scene([
       accent: true,
       alpha: .6,
     ),
-  ], motion: const PenMotion(turns: 3, dx: 6)),
+  ], motion: PenMotion(turns: 3, dx: 6)),
   sketch(const [
     PenStroke(
       'M-10 236C10 214 30 226 46 244L70 284L150 294C186 300 206 318 214 350L-10 350Z',
@@ -586,7 +586,7 @@ final knocksAtDoor = scene([
     PenStroke('M222 196L230 188M226 206L238 204M224 216L234 222', width: 1.4,
         accent: true),
   ], motion: pulse),
-  PenFigure(thorns, x: 330, y: 322, scale: .6),
+  const PenFigure(thorns, x: 330, y: 322, scale: .6),
   PenFigure(lily, x: 40, y: 330, motion: sways(40, 330, 2)),
 ]);
 
@@ -656,7 +656,7 @@ final womanInTheSun = scene([
   const PenFigure(_star, x: 152, y: 152, scale: .9, motion: twinkle),
   PenFigure(serpent,
       x: 296, y: 332, scale: 1.7, flip: true, motion: sways(296, 332, 1.4)),
-  PenFigure(thinClouds, y: 250, motion: const PenMotion(dx: 6)),
+  const PenFigure(thinClouds, y: 250, motion: PenMotion(dx: 6)),
 ]);
 
 final newJerusalem = scene([
@@ -666,7 +666,7 @@ final newJerusalem = scene([
   const PenFigure(shine, x: 180, y: 110, scale: 2.4, motion: twinkle2),
   const PenFigure(farCity, x: 180, y: 160, scale: 1.1),
   const PenFigure(cityGate, x: 180, y: 226, scale: .9),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M10 236C14 220 40 216 54 226C70 214 100 214 114 226C132 214 160 214 176 226'
       'C194 214 224 214 238 226C256 214 286 216 300 226C318 216 346 220 350 236Z',
@@ -674,7 +674,7 @@ final newJerusalem = scene([
       paper: true,
       tint: .06,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 5)),
+  ], motion: PenMotion(turns: 2, dx: 5)),
   const PenFigure(hills, y: 30),
   sketch(const [
     PenStroke(

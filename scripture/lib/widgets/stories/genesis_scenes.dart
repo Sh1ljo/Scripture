@@ -94,7 +94,7 @@ final creationSky = scene([
   ]),
   const PenFigure(tree, x: 70, y: 282, scale: 1.2),
   PenFigure(leaves, x: 70, y: 282, scale: 1.2, motion: sways(70, 282)),
-  PenFigure(palm, x: 132, y: 292, scale: .7),
+  const PenFigure(palm, x: 132, y: 292, scale: .7),
   PenFigure(palmLeaves, x: 132, y: 292, scale: .7, motion: sways(140, 228, 2)),
   const PenFigure(wheat, x: 30, y: 318, scale: .9),
   const PenFigure(wheat, x: 104, y: 326, scale: .8),

@@ -31,7 +31,7 @@ final psalmTree = scene([
   ], motion: sways(206, 308, .7)),
   ...person(sits, manHead, 128, 316, scale: 1.5, nod: 14),
   const PenFigure(scroll, x: 166, y: 268, scale: .8, turn: -12),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M232 350C226 330 250 322 246 310C262 304 300 312 330 302L372 300L372 350Z',
       width: 1.2,
@@ -45,7 +45,7 @@ final psalmTree = scene([
       accent: true,
       alpha: .6,
     ),
-  ], motion: const PenMotion(turns: 3, dx: 2)),
+  ], motion: PenMotion(turns: 3, dx: 2)),
   const PenFigure(grass, x: 40, y: 320),
   const PenFigure(grass, x: 84, y: 330),
 ]);
@@ -111,7 +111,7 @@ final psalmDeer = scene([
   PenFigure(leaves, x: 48, y: 282, scale: 1.5, motion: sways(48, 282)),
   const PenFigure(ground, y: -10),
   const PenFigure(deer, x: 160, y: 306, scale: 1.8),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M206 350C214 330 236 318 244 300C262 292 290 296 314 284C336 278 354 280'
       ' 372 274L372 350Z',
@@ -126,7 +126,7 @@ final psalmDeer = scene([
       accent: true,
       alpha: .6,
     ),
-  ], motion: const PenMotion(turns: 3, dx: 2)),
+  ], motion: PenMotion(turns: 3, dx: 2)),
   sketch(const [
     PenStroke('M234 300C242 296 258 296 264 300M228 306C240 300 262 300 270 306',
         width: .9, accent: true),
@@ -282,7 +282,7 @@ final solomonTemple = scene([
   glow(180, 90, 170, .46),
 ], [
   const PenFigure(shine, x: 180, y: 96, scale: 2.2, motion: pulse),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M60 60C62 40 88 36 98 48C110 30 142 30 152 46C168 28 202 30 212 46C226 30'
       ' 256 32 264 48C280 38 302 44 300 62C314 74 300 90 284 86C270 98 246 96 238'
@@ -293,7 +293,7 @@ final solomonTemple = scene([
       paper: true,
       tint: .1,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 5)),
+  ], motion: PenMotion(turns: 2, dx: 5)),
   const PenFigure(temple, x: 180, y: 278, scale: 1.02),
   const PenFigure(ground, y: -20),
   const PenFigure(altar, x: 180, y: 314, scale: .86),
@@ -366,7 +366,7 @@ final jobInAshes = scene([
 final jobWhirlwind = scene([
   glow(224, 120, 170, .5),
 ], [
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M130 30C180 4 300 6 340 36C360 60 300 78 240 76C190 76 150 62 156 48C170 34'
       ' 280 34 310 52C322 70 270 92 226 92C190 92 168 80 176 72M172 92C190 108'
@@ -381,7 +381,7 @@ final jobWhirlwind = scene([
       accent: true,
       alpha: .8,
     ),
-  ], motion: const PenMotion(turns: 4, dx: 7)),
+  ], motion: PenMotion(turns: 4, dx: 7)),
   const PenFigure(shine, x: 236, y: 90, scale: 2.2, motion: twinkle2),
   const PenFigure(starsA, x: -60, motion: twinkle),
   const PenFigure(hills, y: 14),
@@ -439,7 +439,7 @@ final elijahRavens = scene([
       flip: true,
       motion: PenMotion(turns: 3, phase: .4, dx: 9, dy: 6)),
   const PenFigure(bread, x: 100, y: 326, scale: 1.1),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M200 350C214 332 240 330 246 314C262 304 300 310 326 300L372 298L372 350Z',
       width: 1.2,
@@ -452,14 +452,14 @@ final elijahRavens = scene([
       accent: true,
       alpha: .6,
     ),
-  ], motion: const PenMotion(turns: 3, dx: 2)),
+  ], motion: PenMotion(turns: 3, dx: 2)),
 ]);
 
 final elijahCarmel = scene([
   glow(212, 130, 160, .56, turns: 6),
 ], [
   const PenFigure(clouds, y: -24, motion: PenMotion(dx: 6)),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M196 40C186 80 206 110 190 150C184 180 176 206 172 240L254 240C250 206 240'
       ' 180 236 150C222 112 244 80 230 40Z',
@@ -474,7 +474,7 @@ final elijahCarmel = scene([
       width: 1,
       accent: true,
     ),
-  ], motion: const PenMotion(turns: 7, dx: 2.4)),
+  ], motion: PenMotion(turns: 7, dx: 2.4)),
   PenFigure(blaze, x: 212, y: 256, scale: 1.7, motion: flickers(212, 256)),
   const PenFigure(ground),
   const PenFigure(altar, x: 212, y: 310, scale: 1.5),
@@ -535,7 +535,7 @@ final elijahHoreb = scene([
 final elijahChariot = scene([
   glow(210, 110, 170, .56, turns: 5),
 ], [
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M20 60C50 30 70 70 104 44C130 24 150 60 180 40M30 190C64 170 80 206 116 186'
       'M10 120C30 104 44 130 64 116',
@@ -543,7 +543,7 @@ final elijahChariot = scene([
       accent: true,
       alpha: .7,
     ),
-  ], motion: const PenMotion(turns: 3, dx: 10)),
+  ], motion: PenMotion(turns: 3, dx: 10)),
   PenFigure(blaze, x: 110, y: 176, scale: 1.3, turn: -70,
       motion: flickers(110, 176)),
   PenFigure(blaze, x: 238, y: 130, scale: 1.1, turn: -70,
@@ -568,7 +568,7 @@ final elijahChariot = scene([
   const PenFigure(lake, y: 12),
   const PenFigure(ground, y: 4),
   ...person(commands, manHead, 110, 318, scale: 1.24, nod: -30),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M0 0C14 -10 26 2 40 -6C44 6 36 14 40 26C28 32 16 22 2 28C-4 18 4 10 0 0Z',
       width: 1.2,
@@ -576,7 +576,7 @@ final elijahChariot = scene([
       paper: true,
       tint: .16,
     ),
-  ], x: 176, y: 218, motion: const PenMotion(turns: 3, sway: 8, x: 196, y: 230)),
+  ], x: 176, y: 218, motion: PenMotion(turns: 3, sway: 8, x: 196, y: 230)),
 ]);
 
 final naamanJordan = scene([
@@ -595,7 +595,7 @@ final naamanJordan = scene([
     ),
   ]),
   ...person(raisesArms, manHead, 184, 330, scale: 1.7, nod: -20),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M-10 274C60 264 120 280 180 270C240 264 300 280 370 268L370 350L-10 350Z',
       width: 1.2,
@@ -615,7 +615,7 @@ final naamanJordan = scene([
       width: .9,
       alpha: .45,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 5)),
+  ], motion: PenMotion(turns: 2, dx: 5)),
   ...person(guard, soldierHead, 322, 250, scale: .8, flip: true),
   ...person(leans, elderHead, 92, 246, scale: .76),
   sketch(const [
@@ -822,7 +822,7 @@ final ezekielBones = scene([
   glow(206, 130, 160, .46),
 ], [
   const PenFigure(mountains, y: -10),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M20 100C70 80 100 116 150 92C190 74 210 104 250 88M60 140C110 124 140 156'
       ' 190 134C230 118 260 146 310 126M110 60C150 48 176 70 216 54',
@@ -830,7 +830,7 @@ final ezekielBones = scene([
       accent: true,
       alpha: .8,
     ),
-  ], motion: const PenMotion(turns: 3, dx: 14)),
+  ], motion: PenMotion(turns: 3, dx: 14)),
   const PenFigure(ground, y: -8),
   const PenFigure(_bones, x: 40, y: 332, scale: 1.1),
   const PenFigure(_bones, x: 132, y: 336, scale: 1.2),

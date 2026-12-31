@@ -43,11 +43,11 @@ final annunciation = scene([
 ], [
   const PenFigure(room),
   const PenFigure(archWindow, x: 190, y: 146, scale: 1.3),
-  PenFigure(spiritDove,
+  const PenFigure(spiritDove,
       x: 190,
       y: 108,
       scale: .5,
-      motion: const PenMotion(turns: 3, dy: 3)),
+      motion: PenMotion(turns: 3, dy: 3)),
   sketch(const [
     PenStroke('M200 126L250 190M192 128L236 200', width: .9, accent: true,
         alpha: .6),
@@ -190,7 +190,7 @@ final baptismOfJesus = scene([
   ]),
   ...person(stands, jesusHead, 200, 330, scale: 1.6, nod: 14),
   ...person(commands, manHead, 116, 326, scale: 1.54, nod: 0),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M-10 284C60 274 120 290 180 280C240 274 300 290 370 278L370 350L-10 350Z',
       width: 1.2,
@@ -210,7 +210,7 @@ final baptismOfJesus = scene([
       width: .9,
       alpha: .45,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 5)),
+  ], motion: PenMotion(turns: 2, dx: 5)),
 ]);
 
 final temptationInDesert = scene([
@@ -419,7 +419,7 @@ final houseOnRock = scene([
     PenStroke.hatch('M150 236L186 262L200 340L150 340L146 270Z', 3.8, -56),
   ]),
   const PenFigure(house, x: 98, y: 236, scale: 1.24),
-  PenFigure(const [
+  const PenFigure([
     PenStroke('M-46 0L-46 -78L46 -78L46 0Z', width: 1.3, paper: true),
     PenStroke('M-52 -78L-52 -87L52 -87L52 -78Z', width: 1.2, paper: true),
     PenStroke('M-10 0L-10 -34L12 -34L12 0ZM-34 -44L-20 -44L-20 -58L-34 -58Z',
@@ -428,8 +428,8 @@ final houseOnRock = scene([
         width: 1.8),
     PenStroke.hatch('M-45 -76L-34 -76L-36 -2L-45 -2Z', 3, -50),
   ], x: 286, y: 286, scale: .96, turn: 17,
-      motion: const PenMotion(turns: 4, sway: 1.6, x: 286, y: 286)),
-  PenFigure(const [
+      motion: PenMotion(turns: 4, sway: 1.6, x: 286, y: 286)),
+  const PenFigure([
     PenStroke(
       'M180 350C190 316 220 300 244 306C254 288 284 284 296 300C312 286 344 288'
       ' 372 300L372 350Z',
@@ -442,7 +442,7 @@ final houseOnRock = scene([
       width: 1,
       alpha: .6,
     ),
-  ], motion: const PenMotion(turns: 3, dx: 6, dy: 3)),
+  ], motion: PenMotion(turns: 3, dx: 6, dy: 3)),
 ]);
 
 final sowerInField = scene([
@@ -476,13 +476,13 @@ final sowerInField = scene([
       tint: .14,
     ),
   ]),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'O182 214 1.8O196 220 1.8O190 232 1.8O208 234 1.8O202 248 1.8O220 252 1.8'
       'O214 266 1.8O232 272 1.8O226 286 1.8O200 270 1.8O246 290 1.8O236 300 1.8',
       solid: true,
     ),
-  ], motion: const PenMotion(turns: 5, dx: 4, dy: 5, fade: .3)),
+  ], motion: PenMotion(turns: 5, dx: 4, dy: 5, fade: .3)),
   const PenFigure(wheat, x: 326, y: 324, scale: 1.2),
   const PenFigure(wheat, x: 290, y: 330, scale: .9),
   const PenFigure(thorns, x: 44, y: 322, scale: .6),
@@ -692,7 +692,7 @@ final walkingOnWater = scene([
   ...person(behindEdge, hoodedHead, 318, 212, scale: .76, flip: true,
       motion: _boat),
   const PenFigure(hull, x: 294, y: 226, scale: .7, motion: _boat),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M-20 236C20 218 50 226 78 240C112 222 142 226 170 240C204 222 238 226 262'
       ' 240C296 224 330 228 380 242L380 300L-20 300Z',
@@ -701,10 +701,10 @@ final walkingOnWater = scene([
     ),
     PenStroke.hatch('M-10 250L80 246L170 250L262 248L370 252L370 280L-10 280Z',
         4.6, -20, alpha: .34),
-  ], motion: const PenMotion(turns: 3, dx: 8, dy: 3)),
+  ], motion: PenMotion(turns: 3, dx: 8, dy: 3)),
   ...person(reaches, jesusHead, 98, 292, scale: 1.6, nod: 8),
   ...person(raisesArms, manHead, 214, 344, scale: 1.4, flip: true, nod: -20),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M-20 296C20 280 60 286 92 298C130 282 170 284 204 296C240 282 290 284 380'
       ' 298L380 350L-20 350Z',
@@ -715,7 +715,7 @@ final walkingOnWater = scene([
         alpha: .38),
     PenStroke('M66 292C84 300 116 300 134 292M176 292C194 302 236 302 254 292',
         width: 1.1, accent: true),
-  ], motion: const PenMotion(turns: 3, phase: .4, dx: 9, dy: 3)),
+  ], motion: PenMotion(turns: 3, phase: .4, dx: 9, dy: 3)),
 ]);
 
 final peterAndKeys = scene([
@@ -744,7 +744,7 @@ final transfiguration = scene([
 ], [
   const PenFigure(shine, x: 180, y: 118, scale: 2.4, motion: pulse),
   const PenFigure(shine, x: 180, y: 118, scale: 1.7, motion: twinkle2),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M60 230C64 214 90 212 98 222C112 208 144 210 152 224C168 210 200 210 212 224'
       'C226 210 256 212 264 224C280 214 302 218 302 234Z',
@@ -752,7 +752,7 @@ final transfiguration = scene([
       paper: true,
       tint: .06,
     ),
-  ], motion: const PenMotion(turns: 2, dx: 5)),
+  ], motion: PenMotion(turns: 2, dx: 5)),
   ...person(opensArms, jesusHead, 180, 218, scale: 1.44, nod: -4),
   ...person(reaches, elderHead, 82, 226, scale: 1.14),
   const PenFigure(tablets, x: 56, y: 194, scale: .6),
@@ -949,8 +949,8 @@ final palmSunday = scene([
   ...person(sitsUpright, jesusHead, 146, 264, scale: 1.24, nod: -2),
   ...person(commands, hoodedHead, 46, 312, scale: 1.2),
   PenFigure(palmBranch, x: 96, y: 198, scale: 1.1, motion: sways(96, 198, 6)),
-  PenFigure(palmBranch, x: 232, y: 330, turn: 84),
-  PenFigure(palmBranch, x: 90, y: 334, turn: 78),
+  const PenFigure(palmBranch, x: 232, y: 330, turn: 84),
+  const PenFigure(palmBranch, x: 90, y: 334, turn: 78),
   ...person(boy, childHead, 258, 328, scale: 1, flip: true, nod: -20),
 ]);
 
@@ -964,8 +964,8 @@ final cleansingTemple = scene([
     PenStroke('M176 172C196 150 214 170 206 190C200 206 214 214 226 206M176 172'
         'C200 160 222 180 220 196', width: 1.4),
   ], motion: sways(176, 172, 6)),
-  PenFigure(table, x: 246, y: 316, scale: 1, turn: 28),
-  PenFigure(const [
+  const PenFigure(table, x: 246, y: 316, scale: 1, turn: 28),
+  const PenFigure([
     PenStroke(
       'O214 264 3.4O232 252 3.4O250 262 3.4O268 250 3.4O226 280 3.4O290 266 3.4O206'
       ' 284 3.4',
@@ -974,7 +974,7 @@ final cleansingTemple = scene([
       paper: true,
       tint: .3,
     ),
-  ], motion: const PenMotion(turns: 5, dy: 5, dx: 2)),
+  ], motion: PenMotion(turns: 5, dy: 5, dx: 2)),
   ...person(walks, manHead, 308, 312, scale: 1.24, nod: -10),
   const PenFigure(dove,
       x: 240, y: 130, scale: .8, motion: PenMotion(turns: 3, dx: 9, dy: 6)),
@@ -1215,7 +1215,7 @@ final ascension = scene([
   const PenFigure(shine, x: 180, y: 90, scale: 2.4, motion: pulse),
   ...person(opensArms, jesusHead, 180, 178, scale: 1.4,
       motion: const PenMotion(turns: 2, dy: 5)),
-  PenFigure(const [
+  const PenFigure([
     PenStroke(
       'M104 186C106 170 132 168 140 178C154 164 184 166 192 180C206 166 236 168 242'
       ' 182C256 176 272 182 270 194C262 206 240 204 230 200C214 210 194 208 186'
@@ -1224,7 +1224,7 @@ final ascension = scene([
       paper: true,
       tint: .08,
     ),
-  ], motion: const PenMotion(turns: 2, dy: 5, dx: 2)),
+  ], motion: PenMotion(turns: 2, dy: 5, dx: 2)),
   const PenFigure(hills, y: 30),
   const PenFigure(ground),
   ...person(raisesArms, manHead, 60, 314, scale: 1.14, nod: -34),
