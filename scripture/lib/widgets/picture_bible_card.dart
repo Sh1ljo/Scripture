@@ -84,6 +84,7 @@ class _PictureBibleCardState extends State<PictureBibleCard> {
                 Expanded(
                   flex: 10,
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(

@@ -149,16 +149,22 @@ class _PictureBibleScreenState extends State<PictureBibleScreen> {
                 spot: TourSpot.biblePictures,
                 child: pages == null
                     ? const SizedBox.expand()
-                    : PageView.builder(
-                        controller: pages,
-                        itemCount: pictureSlides.length,
-                        onPageChanged: _turned,
-                        itemBuilder: (_, i) => _SlidePage(
-                          slide: pictureSlides[i],
-                          when: pictureChapters[i].when.by(hr),
-                          hr: hr,
-                          onRead: _openBible,
-                        ),
+                    : Stack(
+                        children: [
+                          PageView.builder(
+                            controller: pages,
+                            itemCount: pictureSlides.length,
+                            onPageChanged: _turned,
+                            itemBuilder: (_, i) => _SlidePage(
+                              slide: pictureSlides[i],
+                              when: pictureChapters[i].when.by(hr),
+                              hr: hr,
+                              onRead: _openBible,
+                            ),
+                          ),
+                          // Longer texts fade out where they go on.
+                          _Fade(colors.bg, top: false, height: 20),
+                        ],
                       ),
               ),
             ),
@@ -243,6 +249,35 @@ class _PictureBibleScreenState extends State<PictureBibleScreen> {
   }
 }
 
+/// Lets what lies at one edge of a [Stack] fade into the paper.
+class _Fade extends StatelessWidget {
+  final Color paper;
+  final bool top;
+  final double height;
+
+  const _Fade(this.paper, {required this.top, required this.height});
+
+  @override
+  Widget build(BuildContext context) => Positioned(
+        top: top ? 0 : null,
+        bottom: top ? null : 0,
+        left: 0,
+        right: 0,
+        height: height,
+        child: IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: top ? Alignment.topCenter : Alignment.bottomCenter,
+                end: top ? Alignment.bottomCenter : Alignment.topCenter,
+                colors: [paper, paper.withValues(alpha: 0)],
+              ),
+            ),
+          ),
+        ),
+      );
+}
+
 class _SlidePage extends StatelessWidget {
   final PictureSlide slide;
   final String when;
@@ -263,34 +298,20 @@ class _SlidePage extends StatelessWidget {
       builder: (context, space) => SingleChildScrollView(
         child: Column(
           children: [
-            // Leaves room for the text on a short screen.
+            // Leaves room for the text, so the quote is usually in sight.
             SizedBox(
               width: math.min(space.maxWidth,
-                  space.maxHeight * .54 * slide.drawing.size.aspectRatio),
+                  space.maxHeight * .45 * slide.drawing.size.aspectRatio),
               child: Stack(
                 children: [
                   PenDrawing(slide.drawing),
                   // The light ends softly below the title.
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: 36,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [colors.bg, colors.bg.withValues(alpha: 0)],
-                        ),
-                      ),
-                    ),
-                  ),
+                  _Fade(colors.bg, top: true, height: 36),
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(28, 14, 28, 16),
+              padding: const EdgeInsets.fromLTRB(28, 10, 28, 16),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
                 child: _words(context),
@@ -331,9 +352,10 @@ class _SlidePage extends StatelessWidget {
         const SizedBox(height: 10),
         Text(
           slide.text.by(hr),
-          style: theme.textTheme.bodyLarge?.copyWith(fontSize: 19, height: 1.45),
+          style: theme.textTheme.bodyLarge
+              ?.copyWith(fontSize: 18, height: 1.4, letterSpacing: .1),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         DecoratedBox(
           decoration: BoxDecoration(
             border: Border(left: BorderSide(color: colors.accent, width: 2)),
@@ -346,8 +368,9 @@ class _SlidePage extends StatelessWidget {
                 Text(
                   slide.quote.by(hr),
                   style: theme.textTheme.bodyLarge?.copyWith(
-                    fontSize: 19,
-                    height: 1.4,
+                    fontSize: 18,
+                    height: 1.35,
+                    letterSpacing: .1,
                     fontStyle: FontStyle.italic,
                   ),
                 ),
